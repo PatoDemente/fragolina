@@ -258,6 +258,8 @@ body.ingame{overflow:hidden}
 .rec-s{font-size:12px;color:var(--muted);font-weight:600}.rec-w{font-size:12px;font-weight:800;color:var(--rose-d);text-align:right;max-width:110px}
 .rec-form{display:flex;flex-direction:column;gap:8px}.rec-form input{font-family:inherit;font-size:15px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--pink2);background:#fff}
 .rec-note{font-size:12px;color:var(--muted);margin-top:8px}
+.rec-hist{margin-top:10px;padding-top:10px;border-top:1px solid var(--tint)}.rec-hist .rec-t{margin-bottom:4px}
+.rec-past{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}.rec-past span{color:var(--muted);font-weight:600}.rec-past b{color:var(--rose-d);font-weight:800}
 .small-btn{border:1.5px solid var(--pink2);background:#fff;border-radius:999px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink)}
 .wchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
 .wchips button{flex-shrink:0;border:1.5px solid var(--pink2);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
@@ -615,7 +617,7 @@ nav button.on{background:var(--rose);color:#fff;box-shadow:none}
       <button class="btn btn-ink" id="bkRestore" style="width:100%;margin-top:8px">♻️ Restaurar desde el código</button>
       <div class="msg" id="bkMsg" style="font-size:13px"></div>
     </div>
-  <div class="about"><div style="font-size:30px">🍓</div><b>Mi Fragolina</b><span>Hecha con mucho amor por Giovanni, solo para vos 💗</span><small>versión 2.2 · noviembre 2026</small></div>
+  <div class="about"><div style="font-size:30px">🍓</div><b>Mi Fragolina</b><span>Hecha con mucho amor por Giovanni, solo para vos 💗</span><small>versión 2.3 · diciembre 2026</small></div>
   <button class="btn btn-ink" id="setClose" style="width:100%;margin-top:12px">Listo</button>
 </div></div>
 <div id="splash"><canvas id="spMochi"></canvas><div class="sp-t">Mi <span>Fragolina</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
@@ -2931,7 +2933,7 @@ let SIMOFF=0;
 function NOW(){return new Date(Date.now()+SIMOFF);}
 const def={vibra:true,water:{goal:8,history:{},rewarded:{}},notes:[],game:{best:0,total:0,plays:0,bestLevel:1,caught:0,gold:0},vales:[],theme:'rosa',ach:{},
   spin:{last:'',days:0,won:0},colors:['rosa'],cumple:'',games:{jump:{best:0,plays:0},memo:{best:0,plays:0},fly:{best:0,plays:0}},
-  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[]};
+  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[],season:{id:'',best:{}}};
 let mem=null;
 /* Mezcla lo guardado con los valores por defecto: nunca borra nada de lo que ya tenía, solo agrega lo nuevo */
 function merge(d,b){if(Array.isArray(b))return Array.isArray(d)?d:b.slice();
@@ -3219,7 +3221,7 @@ function openGame(id){cur=GAMES[id];audio();GS.classList.remove('hidden');docume
   requestAnimationFrame(()=>{gsResize();cur.reset(false);cur.draw();setHud();});}
 function startGame(){audio();gsResize();cur.reset(true);gstate='play';showOv(null);setHud();last=performance.now();T=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function loop(now){if(gstate!=='play')return;const dt=Math.min(.033,Math.max(0,(now-last)/1000));last=now;T+=dt;cur.update(dt);cur.draw();if(gstate==='play')raf=requestAnimationFrame(loop);}
-function finishG(){if(gstate!=='play')return;gstate='end';cancelAnimationFrame(raf);const r=cur.end();save();updHud();if(r.rec)recSync();
+function finishG(){if(gstate!=='play')return;gstate='end';cancelAnimationFrame(raf);const r=cur.end();if(seasonGame())recSync();save();updHud();
   $('endTitle').textContent=r.title||'¡Fin del juego!';$('endScore').textContent=r.big;$('endMsg').textContent=(r.rec?'🏆 ¡Nuevo récord! · ':'')+r.label;$('endExtra').textContent=r.extra||'';
   setTimeout(()=>{if(gstate==='end'){showOv('ovEnd');(r.rec||r.good)?SFX.win():SFX.lose();}},r.delay||350);}
 function pauseG(){if(gstate!=='play')return;gstate='pause';cancelAnimationFrame(raf);save();showOv('ovPause');}
@@ -3706,9 +3708,15 @@ async function recSync(){
     if(!session){sbRole=null;recState='login';return;}
     if(!sbRole){const r=await sb.rpc('my_role');if(r.error)throw r.error;sbRole=r.data||'none';}
     if(sbRole==='none'){recState='norole';return;}
-    await pushBests((fn,args)=>sb.rpc(fn,args),S);
-    const{data,error}=await sb.from('fragolina_records').select('game,player,score,updated_at');if(error)throw error;
-    S.recCache=data||[];save();recState='ok';
+    S.season=seasonState(S,seasonId(new Date()));
+    await pushBests((fn,args)=>sb.rpc(fn,args),S.season.best);
+    const{data,error}=await sb.from('fragolina_records').select('season,game,player,score');if(error)throw error;
+    S.recCache=data||[];
+    /* Premio de las temporadas terminadas: la base decide cuánto y que se cobre una sola vez */
+    const cl=await sb.rpc('fragolina_claim');
+    if(!cl.error)(cl.data||[]).forEach(p=>{if(p.amount>0){addFresas(p.amount,0);updHud();SFX.win();
+      toast(p.amount>=1000?`🏆 ¡Ganaste ${seasonName(p.season)}! +${p.amount} 🍓`:`🤝 Empate en ${seasonName(p.season)}: +${p.amount} 🍓`);}});
+    save();recState='ok';
   }catch(e){
     /* sesión vencida: pide entrar de nuevo; cualquier otra cosa se trata como "sin conexión" */
     if(e&&(e.status===401||/jwt|refresh token/i.test(e.message||''))){try{await sb.auth.signOut({scope:'local'});}catch(_){}sbRole=null;recState='login';}
@@ -3728,15 +3736,23 @@ function renderRec(){const b=$('recBody');if(!b)return;
       <button class="btn btn-rose" type="submit">Entrar</button><div class="rec-note" id="recMsg"></div></form>`;
     $('recForm').onsubmit=e=>{e.preventDefault();recLogin($('recMail').value.trim(),$('recPass').value);};return;}
   if(recState==='norole'){b.innerHTML=`<div class="sub">Esta app es solo de Giova y Ari 💗</div><button class="small-btn" id="recOut">Cerrar sesión</button>`;$('recOut').onclick=recLogout;return;}
-  const rows=S.recCache||[],name=p=>p===sbRole?'Vos':WHO[p]||'';
+  const cur=seasonId(new Date()),all=S.recCache||[],rows=all.filter(x=>(x.season||cur)===cur),name=p=>p===sbRole?'Vos':WHO[p]||'';
   const fmt=(g,u,p)=>{const r=rows.find(x=>x.game===g&&x.player===p);return r?`${esc(name(p))} ${esc(Number(r.score).toLocaleString('es'))}${esc(u)}`:`${esc(name(p))} —`;};
-  b.innerHTML=REC_GAMES.map(([g,ic,t,u])=>{const w=recWinner(g,rows),wr=w&&w!=='tie'?rows.find(x=>x.game===g&&x.player===w):null;
+  /* Temporadas anteriores, de la más nueva a la más vieja */
+  const past=[...new Set(all.map(x=>x.season).filter(s=>s&&s<cur))].sort().reverse().map(s=>{const r=seasonResult(all.filter(x=>x.season===s));
+    const t=r.winner==='tie'?`🤝 Empate ${r.giova} a ${r.ari}`:`👑 ${esc(r.winner===sbRole?'Ganaste':(WHO[r.winner]||'')+' ganó')} ${Math.max(r.giova,r.ari)} a ${Math.min(r.giova,r.ari)}`;
+    return`<div class="rec-past"><span>${esc(seasonName(s))}</span><b>${t}</b></div>`;}).join('');
+  b.innerHTML=`<div class="sub">Temporada de <b>${esc(seasonName(cur))}</b> · se reinicia el 1 de cada mes. Quien gane más juegos se lleva <b>1.000 🍓</b> (si empatan, 500 cada uno).</div>`+
+    REC_GAMES.map(([g,ic,t,u])=>{const w=recWinner(g,rows);
     const wTxt=!w?'Todavía nadie jugó':w==='tie'?'Empate 🤝':`👑 ${esc(w===sbRole?'Vas ganando':(WHO[w]||'')+' va ganando')}`;
-    const when=wr?` · ${esc(new Date(wr.updated_at).toLocaleDateString('es-AR',{day:'numeric',month:'numeric'}))}`:'';
-    return`<div class="rec-row"><div class="rec-ic">${ic}</div><div class="rec-m"><div class="rec-t">${esc(t)}</div><div class="rec-s">${fmt(g,u,'giova')} · ${fmt(g,u,'ari')}</div></div><div class="rec-w">${wTxt}${when}</div></div>`;}).join('')+
+    return`<div class="rec-row"><div class="rec-ic">${ic}</div><div class="rec-m"><div class="rec-t">${esc(t)}</div><div class="rec-s">${fmt(g,u,'giova')} · ${fmt(g,u,'ari')}</div></div><div class="rec-w">${wTxt}</div></div>`;}).join('')+
+    (past?`<div class="rec-hist"><div class="rec-t">📜 Temporadas anteriores</div>${past}</div>`:'')+
     `<div class="rec-note">${recState==='off'?'📶 Sin conexión: estos son los últimos récords que vimos. Los tuyos se suben cuando vuelva internet. ':recState?'':'Actualizando… '}${recState==='ok'||recState==='off'?'<button class="small-btn" id="recOut" style="margin-left:4px">Cerrar sesión</button>':''}</div>`;
   const o=$('recOut');if(o)o.onclick=recLogout;}
 window.addEventListener('online',()=>{if(hasSession())recSync();});
+/* Guarda el puntaje de la partida en la temporada del mes. Devuelve true si mejoró (hay que subirlo). */
+function seasonGame(){const score={catch:()=>C.score,jump:()=>G_JUMP.meters(),memo:()=>M.moves,fly:()=>F.passed}[cur.id]();
+  const s=seasonState(S,seasonId(new Date())),before=s.best[cur.id];S.season=seasonAdd(s,cur.id,score);return S.season.best[cur.id]!==before;}
 
 /* ---------- COLORES ----------
    pink=fondo principal · pink2=bordes suaves · rose/roseD=acento · lav/peach=manchas del fondo
