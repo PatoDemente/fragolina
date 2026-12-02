@@ -252,6 +252,12 @@ body.ingame{overflow:hidden}
 .mc-r{flex:1}.mc-r h2{font-size:21px}
 .mc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .mc-row .pill{font-size:12px}
+.rec-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--tint)}
+.rec-row:first-child{border-top:none}
+.rec-ic{font-size:26px;width:34px;text-align:center}.rec-m{flex:1;min-width:0}.rec-t{font-weight:800;font-size:14px}
+.rec-s{font-size:12px;color:var(--muted);font-weight:600}.rec-w{font-size:12px;font-weight:800;color:var(--rose-d);text-align:right;max-width:110px}
+.rec-form{display:flex;flex-direction:column;gap:8px}.rec-form input{font-family:inherit;font-size:15px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--pink2);background:#fff}
+.rec-note{font-size:12px;color:var(--muted);margin-top:8px}
 .small-btn{border:1.5px solid var(--pink2);background:#fff;border-radius:999px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink)}
 .wchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
 .wchips button{flex-shrink:0;border:1.5px solid var(--pink2);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
@@ -493,6 +499,10 @@ nav button.on{background:var(--rose);color:#fff;box-shadow:none}
         <div class="mc-row"><span class="pill">🍓 <b id="gTotal">0</b></span><button class="small-btn" id="sndBtn">🔊 Sonido: sí</button></div></div>
     </div>
     <div class="games" id="gameList"></div>
+    <div class="card" id="recCard">
+      <h2>🏆 Récords de los dos</h2>
+      <div id="recBody"></div>
+    </div>
     <div class="card">
       <h2>👗 Armario de Mochita</h2>
       <div class="sub">Comprale accesorios con tus frutillas 🍓</div>
@@ -2911,6 +2921,7 @@ var qrcode = function() {
 }));
 
 </script>
+<script src="records.js"></script>
 <script>
 /* ---------- STORAGE ---------- */
 const KEY='fragolina_app_v1';
@@ -2920,7 +2931,7 @@ let SIMOFF=0;
 function NOW(){return new Date(Date.now()+SIMOFF);}
 const def={vibra:true,water:{goal:8,history:{},rewarded:{}},notes:[],game:{best:0,total:0,plays:0,bestLevel:1,caught:0,gold:0},vales:[],theme:'rosa',ach:{},
   spin:{last:'',days:0,won:0},colors:['rosa'],cumple:'',games:{jump:{best:0,plays:0},memo:{best:0,plays:0},fly:{best:0,plays:0}},
-  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true};
+  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[]};
 let mem=null;
 /* Mezcla lo guardado con los valores por defecto: nunca borra nada de lo que ya tenía, solo agrega lo nuevo */
 function merge(d,b){if(Array.isArray(b))return Array.isArray(d)?d:b.slice();
@@ -3208,7 +3219,7 @@ function openGame(id){cur=GAMES[id];audio();GS.classList.remove('hidden');docume
   requestAnimationFrame(()=>{gsResize();cur.reset(false);cur.draw();setHud();});}
 function startGame(){audio();gsResize();cur.reset(true);gstate='play';showOv(null);setHud();last=performance.now();T=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function loop(now){if(gstate!=='play')return;const dt=Math.min(.033,Math.max(0,(now-last)/1000));last=now;T+=dt;cur.update(dt);cur.draw();if(gstate==='play')raf=requestAnimationFrame(loop);}
-function finishG(){if(gstate!=='play')return;gstate='end';cancelAnimationFrame(raf);const r=cur.end();save();updHud();
+function finishG(){if(gstate!=='play')return;gstate='end';cancelAnimationFrame(raf);const r=cur.end();save();updHud();if(r.rec)recSync();
   $('endTitle').textContent=r.title||'¡Fin del juego!';$('endScore').textContent=r.big;$('endMsg').textContent=(r.rec?'🏆 ¡Nuevo récord! · ':'')+r.label;$('endExtra').textContent=r.extra||'';
   setTimeout(()=>{if(gstate==='end'){showOv('ovEnd');(r.rec||r.good)?SFX.win():SFX.lose();}},r.delay||350);}
 function pauseG(){if(gstate!=='play')return;gstate='pause';cancelAnimationFrame(raf);save();showOv('ovPause');}
@@ -3661,7 +3672,7 @@ function renderGames(){const g=$('gameList');if(!g)return;g.innerHTML='';
     b.onclick=()=>openGame(G.id);g.appendChild(b);});
   $('gTotal').textContent=S.game.total.toLocaleString('es');$('sndBtn').textContent=S.sound?'🔊 Sonido: sí':'🔇 Sonido: no';
   const c=$('mochiPrev'),x=c.getContext('2d');c.width=220;c.height=220;x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,110,110);drawMochita(x,55,68,26,{happy:true});
-  renderWardrobe();}
+  renderWardrobe();renderRec();}
 let wcat='head';
 const WCATS=[['head','Cabeza'],['face','Cara'],['neck','Cuello'],['special','Especial'],['xmas','🎄 Navidad']];
 function renderWardrobe(){const ch=$('wchips');ch.innerHTML='';WCATS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===wcat)b.className='on';b.onclick=()=>{wcat=k;renderWardrobe();};ch.appendChild(b);});
@@ -3676,6 +3687,56 @@ function renderWardrobe(){const ch=$('wchips');ch.innerHTML='';WCATS.forEach(([k
         ask(`<div style="font-size:34px">🎀</div>¿Comprar <b>${a.n}</b><br>para Mochita por <b>${a.p.toLocaleString('es')} 🍓</b>?`,'Sí, comprar',()=>{if(S.game.total<a.p)return;S.game.total-=a.p;W0.owned.push(a.id);eq[a.cat]=a.id;save();SFX.win();toast(`🎀 ¡A Mochita le encanta!`);renderGames();updHud();});};}
     d.appendChild(b);g.appendChild(d);});}
 $('sndBtn').onclick=toggleSound;
+
+/* ---------- RÉCORDS DE LOS DOS (Supabase, proyecto "fragolina") ----------
+   Los récords locales (S.game.best, S.games.*.best) siguen siendo la fuente: se suben cada vez que hay sesión e internet,
+   y la base solo los guarda si superan el récord. Si no hay internet, el juego sigue igual y se suben después. */
+const SB_URL='https://bnvehevrlvtfnlhspxvn.supabase.co',SB_KEY='sb_publishable_h63XCeucEhgz3u6QkV1zPQ_UNSIuYzc';
+const SB_TOKEN='sb-bnvehevrlvtfnlhspxvn-auth-token',WHO={giova:'Giova',ari:'Ari'};
+let sb=null,sbLoading=null,sbRole=null,recState=null,recBusy=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hasSession=()=>{try{return!!localStorage.getItem(SB_TOKEN);}catch(e){return false;}};
+function sbLoad(){if(!sbLoading)sbLoading=import('https://esm.sh/@supabase/supabase-js@2.57.4')
+  .then(m=>{sb=m.createClient(SB_URL,SB_KEY);return sb;}).catch(e=>{sbLoading=null;throw e;});return sbLoading;}
+async function recSync(){
+  if(!hasSession()){sbRole=null;recState='login';renderRec();return;}
+  if(recBusy)return;recBusy=1;
+  try{await sbLoad();
+    const{data:{session}}=await sb.auth.getSession();
+    if(!session){sbRole=null;recState='login';return;}
+    if(!sbRole){const r=await sb.rpc('my_role');if(r.error)throw r.error;sbRole=r.data||'none';}
+    if(sbRole==='none'){recState='norole';return;}
+    await pushBests((fn,args)=>sb.rpc(fn,args),S);
+    const{data,error}=await sb.from('fragolina_records').select('game,player,score,updated_at');if(error)throw error;
+    S.recCache=data||[];save();recState='ok';
+  }catch(e){
+    /* sesión vencida: pide entrar de nuevo; cualquier otra cosa se trata como "sin conexión" */
+    if(e&&(e.status===401||/jwt|refresh token/i.test(e.message||''))){try{await sb.auth.signOut({scope:'local'});}catch(_){}sbRole=null;recState='login';}
+    else recState='off';
+  }finally{recBusy=0;renderRec();}}
+async function recLogin(email,pass){const m=$('recMsg');m.textContent='Entrando…';
+  try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email,password:pass});
+    if(error){m.textContent=error.status===400?'El correo o la contraseña no coinciden 🙈':'No se pudo entrar. Probá de nuevo en un ratito';return;}
+    sbRole=null;recState=null;recSync();
+  }catch(e){m.textContent='Parece que no hay internet. Probá cuando vuelva la conexión 📶';}}
+async function recLogout(){try{await sbLoad();await sb.auth.signOut({scope:'local'});}catch(e){}sbRole=null;recState='login';renderRec();}
+function renderRec(){const b=$('recBody');if(!b)return;
+  if(recState==='login'||(!recState&&!hasSession())){
+    b.innerHTML=`<div class="sub">Entrá con tu cuenta para ver los récords de los dos y tratar de superarlos 💪</div>
+      <form class="rec-form" id="recForm"><input type="email" id="recMail" placeholder="Correo" autocomplete="username" required>
+      <input type="password" id="recPass" placeholder="Contraseña" autocomplete="current-password" required>
+      <button class="btn btn-rose" type="submit">Entrar</button><div class="rec-note" id="recMsg"></div></form>`;
+    $('recForm').onsubmit=e=>{e.preventDefault();recLogin($('recMail').value.trim(),$('recPass').value);};return;}
+  if(recState==='norole'){b.innerHTML=`<div class="sub">Esta app es solo de Giova y Ari 💗</div><button class="small-btn" id="recOut">Cerrar sesión</button>`;$('recOut').onclick=recLogout;return;}
+  const rows=S.recCache||[],name=p=>p===sbRole?'Vos':WHO[p]||'';
+  const fmt=(g,u,p)=>{const r=rows.find(x=>x.game===g&&x.player===p);return r?`${esc(name(p))} ${esc(Number(r.score).toLocaleString('es'))}${esc(u)}`:`${esc(name(p))} —`;};
+  b.innerHTML=REC_GAMES.map(([g,ic,t,u])=>{const w=recWinner(g,rows),wr=w&&w!=='tie'?rows.find(x=>x.game===g&&x.player===w):null;
+    const wTxt=!w?'Todavía nadie jugó':w==='tie'?'Empate 🤝':`👑 ${esc(w===sbRole?'Vas ganando':(WHO[w]||'')+' va ganando')}`;
+    const when=wr?` · ${esc(new Date(wr.updated_at).toLocaleDateString('es-AR',{day:'numeric',month:'numeric'}))}`:'';
+    return`<div class="rec-row"><div class="rec-ic">${ic}</div><div class="rec-m"><div class="rec-t">${esc(t)}</div><div class="rec-s">${fmt(g,u,'giova')} · ${fmt(g,u,'ari')}</div></div><div class="rec-w">${wTxt}${when}</div></div>`;}).join('')+
+    `<div class="rec-note">${recState==='off'?'📶 Sin conexión: estos son los últimos récords que vimos. Los tuyos se suben cuando vuelva internet. ':recState?'':'Actualizando… '}${recState==='ok'||recState==='off'?'<button class="small-btn" id="recOut" style="margin-left:4px">Cerrar sesión</button>':''}</div>`;
+  const o=$('recOut');if(o)o.onclick=recLogout;}
+window.addEventListener('online',()=>{if(hasSession())recSync();});
 
 /* ---------- COLORES ----------
    pink=fondo principal · pink2=bordes suaves · rose/roseD=acento · lav/peach=manchas del fondo
@@ -3913,7 +3974,7 @@ let curTab='inicio';
 function go(t){const from=TAB_ORDER.indexOf(curTab),to=TAB_ORDER.indexOf(t);document.body.dataset.dir=to>=from?'r':'l';curTab=t;
   const navT=t==='agua'?'inicio':t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===navT));
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='s-'+t));document.body.dataset.tab=t;
-  if(t==='inicio')renderInicio();if(t==='juego')renderGames();if(t==='tienda'){renderShop();renderSpin();}if(t==='color'){renderAch();renderAdvent();}if(t==='agua')renderWater();
+  if(t==='inicio')renderInicio();if(t==='juego'){renderGames();recSync();}if(t==='tienda'){renderShop();renderSpin();}if(t==='color'){renderAch();renderAdvent();}if(t==='agua')renderWater();
   window.scrollTo(0,0);mochiLoop();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
 $('backHome').onclick=()=>go('inicio');
