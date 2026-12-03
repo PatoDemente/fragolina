@@ -397,6 +397,55 @@ nav button.on{background:var(--rose);color:#fff;box-shadow:none}
 .cd-sub small{font-weight:600;opacity:.8}
 .cd-card.done .cd-row,.cd-card.done .cd-trip{display:none}
 .cd-card.done .cd-t{font-size:22px;margin:4px 0 6px}
+
+/* ===== Tanda 6: pantalla Juego (solo #s-juego) + barra de abajo más liviana ===== */
+body[data-tab=juego]{background:radial-gradient(circle at 100% 0,var(--lav) 0,transparent 45%),radial-gradient(circle at 0 60%,var(--lav) 0,transparent 40%),linear-gradient(180deg,var(--cream),#fffdf9)}
+#s-juego{--plum:var(--ink)}
+#s-juego .card{background:#fff;border:1px solid var(--lav);box-shadow:0 6px 20px var(--shadow2)}
+#s-juego .card h2,#s-juego .jg-h{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--plum)}
+.jg-head{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+#mochiPrev{width:64px;height:64px;flex-shrink:0}
+.jg-hi{flex:1;min-width:0}
+.jg-hi h2{font-family:'Quicksand',sans-serif;font-weight:700;font-size:20px;line-height:1.15;color:var(--plum);overflow-wrap:anywhere}
+.jg-sub{font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
+.jg-bal{flex-shrink:0;display:flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--plum);color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+.jg-snd{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--lav);background:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 10px var(--shadow2)}
+.jg-snd[aria-pressed=false]{opacity:.7}
+.jg-feat{display:flex;align-items:center;gap:6px;padding:16px 10px 16px 18px!important;background:linear-gradient(135deg,#fff,var(--lav))!important}
+.jf-t{flex:1;min-width:0}
+.jf-t b{display:block;font-size:20px;font-weight:700;color:var(--plum);line-height:1.2}
+.jf-t span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:4px 0 12px}
+.jf-go{min-height:44px;padding:0 20px;border:none;border-radius:999px;background:var(--rose-d);color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 12px var(--shadow)}
+.jf-go:active,.gcard:active{transform:scale(.96)}
+.jg-feat .gi{width:104px;height:104px;flex-shrink:0}
+.jg-h{font-size:19px;margin:6px 2px 10px}
+#s-juego .gcard{border:1px solid var(--lav);padding:12px 6px 14px;box-shadow:0 4px 14px var(--shadow2);transition:transform .12s,box-shadow .12s}
+#s-juego .gcard:active{box-shadow:0 2px 6px var(--shadow2)}
+#s-juego .gcard .gt{font-size:15px;font-weight:700;color:var(--plum);margin-top:4px}
+#s-juego .gcard .gb{font-size:12px;font-weight:600}
+.gi{position:relative;width:96px;height:88px;margin:0 auto}
+.gi img{position:static;width:100%;height:100%;object-fit:contain}
+.jc-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px 0 2px;text-align:center}
+.jc-p img{width:58px;height:58px;object-fit:contain}.jc-p.giova img{transform:scale(1.3)}
+.jc-p b{display:inline-block;margin-top:2px;padding:3px 14px;border-radius:999px;background:var(--lav);color:var(--plum);font-size:14px}
+.jc-sc{font-size:32px;font-weight:700;color:var(--plum);padding:6px 18px;border-radius:18px;background:var(--lav);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jc-cap{text-align:center;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.jc-tb{display:grid;grid-template-columns:minmax(0,1fr) 5.6em 5.6em;align-items:center;column-gap:4px}
+.jc-tb>div{padding:9px 0;border-top:1px solid var(--tint);font-size:13px;font-weight:600;color:var(--plum)}
+.jc-tb .hd{border-top:none;padding:6px 0;font-size:12px;font-weight:700;color:var(--muted)}
+.jc-tb .n{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.jc-tb .n i{font-style:normal;display:inline-block;min-width:100%;padding:4px 0;border-radius:999px}.jc-tb .n.w i{color:var(--plum);font-weight:700;background:var(--lav)}
+.jc-tb .g{display:flex;align-items:center;gap:6px;min-width:0;font-weight:700}.jc-tb .g span{overflow:hidden;text-overflow:ellipsis}
+.jc-prize{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:6px 6px 6px 14px;border-radius:16px;background:var(--tint);font-weight:700;color:var(--plum);font-size:14px}
+.jc-rules{min-height:44px;border:none;background:none;font-family:inherit;font-weight:700;font-size:13px;color:var(--rose-d);cursor:pointer;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+.rules-box{text-align:left!important;max-height:85vh;overflow:auto}
+.rules-box h3{font-size:19px;text-align:center;margin:4px 0 8px;color:var(--ink)}
+.rules-box>div:first-child{text-align:center}
+.rules-box ul{padding-left:18px;font-size:13px;line-height:1.45;color:var(--ink);display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.rules-box .btn{width:100%;margin-top:8px}
+nav .bar{background:rgba(255,255,255,.95);border:1px solid var(--lav);box-shadow:0 4px 16px var(--shadow2)}
+nav button.on{background:var(--lav);color:var(--ink)}
+nav button.dot::after{border-color:#fff}
 </style>
 </head>
 <body>
@@ -495,14 +544,17 @@ nav button.on{background:var(--rose);color:#fff;box-shadow:none}
 
   <!-- JUEGO -->
   <section class="section" id="s-juego">
-    <div class="card mochi-card">
-      <canvas id="mochiPrev" width="220" height="220"></canvas>
-      <div class="mc-r"><h2>Mochita 🎀</h2><div class="sub" style="margin:0">Jugá con ella, juntá 🍓 y vestila en su armario</div>
-        <div class="mc-row"><span class="pill">🍓 <b id="gTotal">0</b></span><button class="small-btn" id="sndBtn">🔊 Sonido: sí</button></div></div>
+    <div class="jg-head">
+      <canvas id="mochiPrev" width="128" height="128" aria-hidden="true"></canvas>
+      <div class="jg-hi"><h2 id="jgHi">¡A jugar!</h2><div class="jg-sub">Un ratito en el mundo de Mochita</div></div>
+      <span class="jg-bal" aria-label="Tus frutillas">🍓 <b id="gTotal">0</b></span>
+      <button class="jg-snd" id="sndBtn" aria-label="Sonido" aria-pressed="true">🔊</button>
     </div>
+    <div class="card jg-feat" id="jgFeat"></div>
+    <h2 class="jg-h">Nuestros juegos</h2>
     <div class="games" id="gameList"></div>
     <div class="card" id="recCard">
-      <h2>🏆 Récords de los dos</h2>
+      <h2 id="recTitle">🏆 La copa del mes</h2>
       <div id="recBody"></div>
     </div>
     <div class="card">
@@ -571,6 +623,14 @@ nav button.on{background:var(--rose);color:#fff;box-shadow:none}
 
 <div class="modal hidden" id="modal"><div class="box"><div style="font-size:30px">🗑️</div><p>¿Borrar esta notita?</p>
   <div class="row"><button class="btn btn-ghost" id="mNo">No</button><button class="btn btn-rose" id="mYes">Sí, borrar</button></div></div></div>
+<div class="modal hidden" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT"><div class="box rules-box"><div style="font-size:30px">🏆</div><h3 id="rulesT">Reglas de la copa</h3>
+  <ul><li>Cada mes hay una copa nueva: los récords de los dos se reinician el 1 (hora de Argentina).</li>
+  <li>En cada juego gana el mejor récord del mes. En Memotest gana <b>quien use menos movimientos</b>; en los demás, el puntaje más alto.</li>
+  <li>Si solo uno jugó, ese juego lo gana quien jugó. Si los dos hicieron lo mismo, es empate y no suma para nadie.</li>
+  <li>Quien gane más juegos del mes se lleva <b>1.000 🍓</b>. Si empatan, <b>500 🍓 cada uno</b>.</li>
+  <li>El premio se cobra solo, una única vez, la próxima vez que abras Juego con internet en el mes siguiente.</li></ul>
+  <div id="rulesHist"></div>
+  <button class="btn btn-rose" id="rulesOk">Entendido</button></div></div>
 <div class="modal hidden" id="ask"><div class="box"><p id="askTxt"></p>
   <div class="row"><button class="btn btn-ghost" id="askNo">Cancelar</button><button class="btn btn-rose" id="askYes">Sí</button></div></div></div>
 
@@ -3669,11 +3729,22 @@ const G_FLY={id:'fly',ic:'🎈',title:'Mochita vuela',help:'Tocá la pantalla pa
 const GAMES={catch:G_CATCH,jump:G_JUMP,memo:G_MEMO,fly:G_FLY};
 
 /* ---------- MENÚ DE JUEGOS + ARMARIO ---------- */
+/* Ilustración de cada juego (img/gm_*.webp) */
+const GILL={catch:'atrapa',jump:'salta',memo:'memo',fly:'vuela'};
+const gIll=id=>`<div class="gi" aria-hidden="true"><img src="img/gm_${GILL[id]}.webp" alt=""></div>`;
+const myBest=id=>({catch:S.game.best,jump:S.games.jump.best,memo:S.games.memo.best,fly:S.games.fly.best})[id]||0;
+const recUnit=id=>REC_GAMES.find(r=>r[0]===id)[3];
 function renderGames(){const g=$('gameList');if(!g)return;g.innerHTML='';
-  Object.values(GAMES).forEach(G=>{const b=document.createElement('button');b.className='gcard';b.innerHTML=`<div class="gi">${G.ic}</div><div class="gt">${G.title}</div><div class="gb">${G.bestTxt()}</div>`;
+  Object.values(GAMES).forEach(G=>{const b=document.createElement('button');b.className='gcard';const v=myBest(G.id);
+    b.innerHTML=`${gIll(G.id)}<div class="gt">${G.title}</div><div class="gb">${v?`${G.id==='memo'?'Mejor':'Récord'}: ${v.toLocaleString('es')}${recUnit(G.id)}`:'Todavía sin jugar'}</div>`;
     b.onclick=()=>openGame(G.id);g.appendChild(b);});
-  $('gTotal').textContent=S.game.total.toLocaleString('es');$('sndBtn').textContent=S.sound?'🔊 Sonido: sí':'🔇 Sonido: no';
-  const c=$('mochiPrev'),x=c.getContext('2d');c.width=220;c.height=220;x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,110,110);drawMochita(x,55,68,26,{happy:true});
+  /* Destacado: cambia de juego cada día */
+  const ids=Object.keys(GAMES),fid=ids[Math.floor(NOW()/864e5)%ids.length],F0=GAMES[fid],fv=myBest(fid);
+  $('jgFeat').innerHTML=`<div class="jf-t"><b>${fv?'¿Superás tu récord?':'¿Probamos uno nuevo?'}</b><span>${F0.title} · ${fv?`Tu mejor marca: ${fv.toLocaleString('es')}${recUnit(fid)}`:'¡Jugá tu primera partida!'}</span>
+    <button class="jf-go" id="jfGo">Jugar →</button></div>${gIll(fid)}`;$('jfGo').onclick=()=>openGame(fid);
+  $('gTotal').textContent=S.game.total.toLocaleString('es');const sn=$('sndBtn');sn.textContent=S.sound?'🔊':'🔇';sn.setAttribute('aria-pressed',S.sound?'true':'false');
+  sn.setAttribute('aria-label',S.sound?'Sonido activado':'Sonido desactivado');
+  const c=$('mochiPrev'),x=c.getContext('2d');c.width=128;c.height=128;x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,64,64);drawMochita(x,32,40,15,{happy:true});
   renderWardrobe();renderRec();}
 let wcat='head';
 const WCATS=[['head','Cabeza'],['face','Cara'],['neck','Cuello'],['special','Especial'],['xmas','🎄 Navidad']];
@@ -3689,6 +3760,7 @@ function renderWardrobe(){const ch=$('wchips');ch.innerHTML='';WCATS.forEach(([k
         ask(`<div style="font-size:34px">🎀</div>¿Comprar <b>${a.n}</b><br>para Mochita por <b>${a.p.toLocaleString('es')} 🍓</b>?`,'Sí, comprar',()=>{if(S.game.total<a.p)return;S.game.total-=a.p;W0.owned.push(a.id);eq[a.cat]=a.id;save();SFX.win();toast(`🎀 ¡A Mochita le encanta!`);renderGames();updHud();});};}
     d.appendChild(b);g.appendChild(d);});}
 $('sndBtn').onclick=toggleSound;
+$('rulesOk').onclick=()=>$('rules').classList.add('hidden');$('rules').onclick=e=>{if(e.target.id==='rules')$('rules').classList.add('hidden');};
 
 /* ---------- RÉCORDS DE LOS DOS (Supabase, proyecto "fragolina") ----------
    Los récords locales (S.game.best, S.games.*.best) siguen siendo la fuente: se suben cada vez que hay sesión e internet,
@@ -3729,6 +3801,7 @@ async function recLogin(email,pass){const m=$('recMsg');m.textContent='Entrando�
   }catch(e){m.textContent='Parece que no hay internet. Probá cuando vuelva la conexión 📶';}}
 async function recLogout(){try{await sbLoad();await sb.auth.signOut({scope:'local'});}catch(e){}sbRole=null;recState='login';renderRec();}
 function renderRec(){const b=$('recBody');if(!b)return;
+  $('jgHi').textContent=sbRole&&WHO[sbRole]?`¡A jugar, ${WHO[sbRole]}!`:'¡A jugar!';$('recTitle').textContent=`🏆 La copa de ${seasonName(seasonId(new Date())).split(' ')[0]}`;
   if(recState==='login'||(!recState&&!hasSession())){
     b.innerHTML=`<div class="sub">Entrá con tu cuenta para ver los récords de los dos y tratar de superarlos 💪</div>
       <form class="rec-form" id="recForm"><input type="email" id="recMail" placeholder="Correo" autocomplete="username" required>
@@ -3736,18 +3809,22 @@ function renderRec(){const b=$('recBody');if(!b)return;
       <button class="btn btn-rose" type="submit">Entrar</button><div class="rec-note" id="recMsg"></div></form>`;
     $('recForm').onsubmit=e=>{e.preventDefault();recLogin($('recMail').value.trim(),$('recPass').value);};return;}
   if(recState==='norole'){b.innerHTML=`<div class="sub">Esta app es solo de Giova y Ari 💗</div><button class="small-btn" id="recOut">Cerrar sesión</button>`;$('recOut').onclick=recLogout;return;}
-  const cur=seasonId(new Date()),all=S.recCache||[],rows=all.filter(x=>(x.season||cur)===cur),name=p=>p===sbRole?'Vos':WHO[p]||'';
-  const fmt=(g,u,p)=>{const r=rows.find(x=>x.game===g&&x.player===p);return r?`${esc(name(p))} ${esc(Number(r.score).toLocaleString('es'))}${esc(u)}`:`${esc(name(p))} —`;};
+  const cur=seasonId(new Date()),all=S.recCache||[],rows=all.filter(x=>(x.season||cur)===cur);
   /* Temporadas anteriores, de la más nueva a la más vieja */
   const past=[...new Set(all.map(x=>x.season).filter(s=>s&&s<cur))].sort().reverse().map(s=>{const r=seasonResult(all.filter(x=>x.season===s));
     const t=r.winner==='tie'?`🤝 Empate ${r.giova} a ${r.ari}`:`👑 ${esc(r.winner===sbRole?'Ganaste':(WHO[r.winner]||'')+' ganó')} ${Math.max(r.giova,r.ari)} a ${Math.min(r.giova,r.ari)}`;
     return`<div class="rec-past"><span>${esc(seasonName(s))}</span><b>${t}</b></div>`;}).join('');
-  b.innerHTML=`<div class="sub">Temporada de <b>${esc(seasonName(cur))}</b> · se reinicia el 1 de cada mes. Quien gane más juegos se lleva <b>1.000 🍓</b> (si empatan, 500 cada uno).</div>`+
-    REC_GAMES.map(([g,ic,t,u])=>{const w=recWinner(g,rows);
-    const wTxt=!w?'Todavía nadie jugó':w==='tie'?'Empate 🤝':`👑 ${esc(w===sbRole?'Vas ganando':(WHO[w]||'')+' va ganando')}`;
-    return`<div class="rec-row"><div class="rec-ic">${ic}</div><div class="rec-m"><div class="rec-t">${esc(t)}</div><div class="rec-s">${fmt(g,u,'giova')} · ${fmt(g,u,'ari')}</div></div><div class="rec-w">${wTxt}</div></div>`;}).join('')+
-    (past?`<div class="rec-hist"><div class="rec-t">📜 Temporadas anteriores</div>${past}</div>`:'')+
+  const res=seasonResult(rows),score=(g,p)=>{const r=rows.find(x=>x.game===g&&x.player===p);return r?Number(r.score).toLocaleString('es')+esc(u0(g)):'Sin jugar';},u0=g=>recUnit(g);
+  $('rulesHist').innerHTML=past?`<div class="rec-hist"><div class="rec-t">📜 Copas anteriores</div>${past}</div>`:'';
+  const av=p=>`<div class="jc-p ${p}"><img src="img/${p==='ari'?'avatar_ari':'mochita_feliz'}.webp" alt=""><br><b>${esc(WHO[p])}</b></div>`;
+  b.innerHTML=`<div class="jc-vs">${av('giova')}<div class="jc-sc" aria-label="Juegos ganados: ${WHO.giova} ${res.giova}, ${WHO.ari} ${res.ari}">${res.giova} – ${res.ari}</div>${av('ari')}</div>
+    <div class="jc-cap">Juegos en los que va ganando cada uno</div>
+    <div class="jc-tb"><div class="hd">Juego</div><div class="hd n">${WHO.giova}</div><div class="hd n">${WHO.ari}</div>`+
+    REC_GAMES.map(([g,ic,t])=>{const w=recWinner(g,rows);
+      return`<div class="g"><span aria-hidden="true">${ic}</span><span>${esc(t)}</span></div><div class="n${w==='giova'?' w':''}"><i>${score(g,'giova')}</i></div><div class="n${w==='ari'?' w':''}"><i>${score(g,'ari')}</i></div>`;}).join('')+
+    `</div><div class="jc-prize"><span>🎁 Premio: 1.000 🍓</span><button class="jc-rules" id="recRules">Ver reglas</button></div>`+
     `<div class="rec-note">${recState==='off'?'📶 Sin conexión: estos son los últimos récords que vimos. Los tuyos se suben cuando vuelva internet. ':recState?'':'Actualizando… '}${recState==='ok'||recState==='off'?'<button class="small-btn" id="recOut" style="margin-left:4px">Cerrar sesión</button>':''}</div>`;
+  $('recRules').onclick=()=>{$('rules').classList.remove('hidden');$('rulesOk').focus();};
   const o=$('recOut');if(o)o.onclick=recLogout;}
 window.addEventListener('online',()=>{if(hasSession())recSync();});
 /* Guarda el puntaje de la partida en la temporada del mes. Devuelve true si mejoró (hay que subirlo). */
