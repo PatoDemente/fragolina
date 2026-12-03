@@ -3000,11 +3000,15 @@ function merge(d,b){if(Array.isArray(b))return Array.isArray(d)?d:b.slice();
   if(b&&typeof b==='object'){const o=(d&&typeof d==='object'&&!Array.isArray(d))?{...d}:{};for(const k in b)o[k]=merge(o[k],b[k]);return o;}
   return(d===undefined||d===null)?b:d;}
 function load(){
-  try{const r=localStorage.getItem(KEY);if(r)return merge(JSON.parse(r),def);}catch(e){}
+  let r=null;
+  try{r=localStorage.getItem(KEY);if(r)return merge(JSON.parse(r),def);}catch(e){
+    /* Datos ilegibles: se guarda una copia aparte antes de que un guardado nuevo los pise */
+    try{if(r&&!localStorage.getItem(KEY+'_danado'))localStorage.setItem(KEY+'_danado',r);}catch(_){}}
   return mem||merge({},def);
 }
 let S=load();
-function save(){if(typeof checkAch==='function')checkAch();mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){if(typeof checkAch==='function')checkAch();mem=S;
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){if(typeof toast==='function')setTimeout(()=>toast('⚠️ No se pudo guardar. Hacé una copia en Ajustes ⚙️'),1900);return false;}}
 
 const $=id=>document.getElementById(id);
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
@@ -3767,21 +3771,21 @@ $('rulesOk').onclick=()=>$('rules').classList.add('hidden');$('rules').onclick=e
    y la base solo los guarda si superan el récord. Si no hay internet, el juego sigue igual y se suben después. */
 const SB_URL='https://bnvehevrlvtfnlhspxvn.supabase.co',SB_KEY='sb_publishable_h63XCeucEhgz3u6QkV1zPQ_UNSIuYzc';
 const SB_TOKEN='sb-bnvehevrlvtfnlhspxvn-auth-token',WHO={giova:'Giova',ari:'Ari'};
-let sb=null,sbLoading=null,sbRole=null,recState=null,recBusy=0;
+let sb=null,sbLoading=null,sbRole=null,recState=null,recBusy=0,recAgain=0,recRetry=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hasSession=()=>{try{return!!localStorage.getItem(SB_TOKEN);}catch(e){return false;}};
 function sbLoad(){if(!sbLoading)sbLoading=import('https://esm.sh/@supabase/supabase-js@2.57.4')
   .then(m=>{sb=m.createClient(SB_URL,SB_KEY);return sb;}).catch(e=>{sbLoading=null;throw e;});return sbLoading;}
 async function recSync(){
   if(!hasSession()){sbRole=null;recState='login';renderRec();return;}
-  if(recBusy)return;recBusy=1;
+  if(recBusy){recAgain=1;return;}recBusy=1;recAgain=0;clearTimeout(recRetry);
   try{await sbLoad();
     const{data:{session}}=await sb.auth.getSession();
     if(!session){sbRole=null;recState='login';return;}
     if(!sbRole){const r=await sb.rpc('my_role');if(r.error)throw r.error;sbRole=r.data||'none';}
     if(sbRole==='none'){recState='norole';return;}
     S.season=seasonState(S,seasonId(new Date()));
-    await pushBests((fn,args)=>sb.rpc(fn,args),S.season.best);
+    const sent=await pushBests((fn,args)=>sb.rpc(fn,args),S.season.best),toSend=localBests(S.season.best).length;
     const{data,error}=await sb.from('fragolina_records').select('season,game,player,score');if(error)throw error;
     S.recCache=data||[];
     /* Premio de las temporadas terminadas: la base decide cuánto y que se cobre una sola vez.
@@ -3790,12 +3794,14 @@ async function recSync(){
     const pz=await sb.from('fragolina_prizes').select('season,amount').eq('player',sbRole);
     if(!pz.error)(pz.data||[]).forEach(p=>{if(p.amount>0&&!S.prizes.includes(p.season)){S.prizes.push(p.season);addFresas(p.amount,0);updHud();SFX.win();
       toast(p.amount>=1000?`🏆 ¡Ganaste ${seasonName(p.season)}! +${p.amount} 🍓`:`🤝 Empate en ${seasonName(p.season)}: +${p.amount} 🍓`);}});
-    save();recState='ok';
+    save();recState=sent<toSend?'pend':'ok';
   }catch(e){
     /* sesión vencida: pide entrar de nuevo; cualquier otra cosa se trata como "sin conexión" */
     if(e&&(e.status===401||/jwt|refresh token/i.test(e.message||''))){try{await sb.auth.signOut({scope:'local'});}catch(_){}sbRole=null;recState='login';}
     else recState='off';
-  }finally{recBusy=0;renderRec();}}
+  }finally{recBusy=0;renderRec();
+    /* Si llegó un récord mientras sincronizaba, repite; si algo no subió, reintenta en 2 minutos */
+    if(recAgain)recSync();else if(recState==='pend'||recState==='off')recRetry=setTimeout(recSync,120000);}}
 async function recLogin(email,pass){const m=$('recMsg');m.textContent='Entrando…';
   try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email,password:pass});
     if(error){m.textContent=error.status===400?'El correo o la contraseña no coinciden 🙈':'No se pudo entrar. Probá de nuevo en un ratito';return;}
@@ -3825,7 +3831,7 @@ function renderRec(){const b=$('recBody');if(!b)return;
     REC_GAMES.map(([g,ic,t])=>{const w=recWinner(g,rows);
       return`<div class="g"><span aria-hidden="true">${ic}</span><span>${esc(t)}</span></div><div class="n${w==='giova'?' w':''}"><i>${score(g,'giova')}</i></div><div class="n${w==='ari'?' w':''}"><i>${score(g,'ari')}</i></div>`;}).join('')+
     `</div><div class="jc-prize"><span>🎁 Premio: 1.000 🍓</span><button class="jc-rules" id="recRules">Ver reglas</button></div>`+
-    `<div class="rec-note">${recState==='off'?'📶 Sin conexión: estos son los últimos récords que vimos. Los tuyos se suben cuando vuelva internet. ':recState?'':'Actualizando… '}${recState==='ok'||recState==='off'?'<button class="small-btn" id="recOut" style="margin-left:4px">Cerrar sesión</button>':''}</div>`;
+    `<div class="rec-note">${recState==='off'?'📶 Sin conexión: estos son los últimos récords que vimos. Los tuyos se suben cuando vuelva internet. ':recState==='pend'?'⏳ Algún récord tuyo todavía no se subió. Lo vuelvo a intentar en un ratito. ':recState?'':'Actualizando… '}${recState==='ok'||recState==='off'||recState==='pend'?'<button class="small-btn" id="recOut" style="margin-left:4px">Cerrar sesión</button>':''}</div>`;
   $('recRules').onclick=()=>{$('rules').classList.remove('hidden');$('rulesOk').focus();};
   const o=$('recOut');if(o)o.onclick=recLogout;}
 window.addEventListener('online',()=>{if(hasSession())recSync();});
@@ -3992,7 +3998,7 @@ $('bkRestore').onclick=()=>{let d;try{d=parseCode($('bkText').value);}catch(e){$
   const n=(Number(d.game.total)||0).toLocaleString('es');
   $('settings').classList.add('hidden');/* si no, Ajustes tapa la confirmación */
   ask(`<div style="font-size:36px">♻️</div>¿Restaurar tus datos?<br><small>${n} 🍓 · ${(d.notes||[]).length} notas · ${(d.vales||[]).length} vales · ${Object.keys(d.ach||{}).length} logros</small><br><small style="color:var(--rose-d)">Reemplaza lo que hay en este navegador</small>`,'Sí, restaurar',()=>{
-    d=merge(d,def);S=d;try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}mem=d;location.reload();});};
+    d=merge(d,def);try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){toast('⚠️ No se pudo restaurar: no hay lugar para guardar');return;}S=d;mem=d;location.reload();});};
 /* ---------- TEMPORADAS: NAVIDAD Y ANIVERSARIO ---------- */
 function isXmas(d){d=d||NOW();return d.getMonth()===11;}
 function isAnniv(d){d=d||NOW();return d.getMonth()===1&&d.getDate()>=14&&d.getDate()<=18;}
@@ -4131,6 +4137,11 @@ $('setColor').onclick=()=>{$('settings').classList.add('hidden');go('color');set
 applySeason();renderGames();
 renderWater();renderInicio();mochiLoop();renderNotes();renderShop();updHud();
 setInterval(()=>{if(document.querySelector('#s-agua.active'))renderWater();},60000);
+/* Si la app quedó abierta de un día para otro (ej. del 17 al 18/02), actualiza Navidad, aniversario y cumple */
+let lastDay=dkey(NOW());
+function dayCheck(){const k=dkey(NOW());if(k===lastDay)return;lastDay=k;applySeason();renderInicio();renderWater();renderSpin();renderAch();renderGames();renderShop();}
+setInterval(dayCheck,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck();});
 </script>
 </body>
 </html>
