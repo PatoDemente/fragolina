@@ -3684,9 +3684,10 @@ const G_MEMO={id:'memo',ic:'🃏',title:'Memotest',help:'Dá vuelta las cartas y
   pointer(t,x,y){if(t!=='down'||M.lock>0||M.done||M.sel.length>=2)return; /* con 2 cartas dadas vuelta no se puede tocar una tercera */const c=M.cards.find(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);if(!c||c.up||c.done)return;
     c.up=1;SFX.flip();M.sel.push(c);if(M.sel.length===2){M.moves++;const[a,b]=M.sel;
       if(a.e===b.e){a.done=b.done=1;M.matched++;M.sel=[];setTimeout(()=>{SFX.pop();sparkle(a.x+a.w/2,a.y+a.h/2);sparkle(b.x+b.w/2,b.y+b.h/2);},220);
-        if(M.matched===8){M.done=1;M.fres=Math.max(20,90-(M.moves-8)*4);addFresas(M.fres,0);save();setTimeout(finishG,900);}}
+        if(M.matched===8){M.done=1;M.endT=.9;M.fres=Math.max(20,90-(M.moves-8)*4);addFresas(M.fres,0);save();}}
       else M.lock=.85;}setHud();},
-  update(dt){M.cards.forEach(c=>{c.f+=((c.up?1:0)-c.f)*Math.min(1,dt*12);});if(M.lock>0){M.lock-=dt;if(M.lock<=0){M.sel.forEach(c=>c.up=0);M.sel=[];}}stepParts(dt);stepFx(dt);},
+  update(dt){M.cards.forEach(c=>{c.f+=((c.up?1:0)-c.f)*Math.min(1,dt*12);});if(M.lock>0){M.lock-=dt;if(M.lock<=0){M.sel.forEach(c=>c.up=0);M.sel=[];}}stepParts(dt);stepFx(dt);
+     if(M.done&&(M.endT-=dt)<=0)finishG();},
   draw(){drawSky(0,0);M.cards.forEach(c=>{const sx=Math.abs(Math.cos(c.f*Math.PI)),front=c.f>.5,lift=Math.sin(c.f*Math.PI)*4;ctx.save();ctx.translate(c.x+c.w/2,c.y+c.h/2-lift);ctx.scale(Math.max(.02,sx),1);
       ctx.fillStyle='rgba(90,40,80,.12)';ctx.beginPath();ctx.ellipse(0,c.h/2+3+lift,c.w*.42,4,0,0,7);ctx.fill();
       if(!front){if(hasImg('carta_dorso'))ctx.drawImage(IMG.carta_dorso,-c.w/2,-c.h/2,c.w,c.h);else{ctx.fillStyle='#e8a3bd';ctx.beginPath();ctx.roundRect?ctx.roundRect(-c.w/2,-c.h/2,c.w,c.h,10):ctx.rect(-c.w/2,-c.h/2,c.w,c.h);ctx.fill();}}
@@ -3784,7 +3785,7 @@ async function recSync(){
     if(!session){sbRole=null;recState='login';return;}
     if(!sbRole){const r=await sb.rpc('my_role');if(r.error)throw r.error;sbRole=r.data||'none';}
     if(sbRole==='none'){recState='norole';return;}
-    S.season=seasonState(S,seasonId(new Date()));
+    S.season=seasonState(S,seasonId(NOW()));
     const sent=await pushBests((fn,args)=>sb.rpc(fn,args),S.season.best),toSend=localBests(S.season.best).length;
     const{data,error}=await sb.from('fragolina_records').select('season,game,player,score');if(error)throw error;
     S.recCache=data||[];
@@ -3809,7 +3810,7 @@ async function recLogin(email,pass){const m=$('recMsg');m.textContent='Entrando�
   }catch(e){m.textContent='Parece que no hay internet. Probá cuando vuelva la conexión 📶';}}
 async function recLogout(){try{await sbLoad();await sb.auth.signOut({scope:'local'});}catch(e){}sbRole=null;recState='login';renderRec();}
 function renderRec(){const b=$('recBody');if(!b)return;
-  $('jgHi').textContent=sbRole&&WHO[sbRole]?`¡A jugar, ${WHO[sbRole]}!`:'¡A jugar!';$('recTitle').textContent=`🏆 La copa de ${seasonName(seasonId(new Date())).split(' ')[0]}`;
+  $('jgHi').textContent=sbRole&&WHO[sbRole]?`¡A jugar, ${WHO[sbRole]}!`:'¡A jugar!';$('recTitle').textContent=`🏆 La copa de ${seasonName(seasonId(NOW())).split(' ')[0]}`;
   if(recState==='login'||(!recState&&!hasSession())){
     b.innerHTML=`<div class="sub">Entrá con tu cuenta para ver los récords de los dos y tratar de superarlos 💪</div>
       <form class="rec-form" id="recForm"><input type="email" id="recMail" placeholder="Correo" autocomplete="username" required>
@@ -3817,7 +3818,7 @@ function renderRec(){const b=$('recBody');if(!b)return;
       <button class="btn btn-rose" type="submit">Entrar</button><div class="rec-note" id="recMsg"></div></form>`;
     $('recForm').onsubmit=e=>{e.preventDefault();recLogin($('recMail').value.trim(),$('recPass').value);};return;}
   if(recState==='norole'){b.innerHTML=`<div class="sub">Esta app es solo de Giova y Ari 💗</div><button class="small-btn" id="recOut">Cerrar sesión</button>`;$('recOut').onclick=recLogout;return;}
-  const cur=seasonId(new Date()),all=S.recCache||[],rows=all.filter(x=>(x.season||cur)===cur);
+  const cur=seasonId(NOW()),all=S.recCache||[],rows=all.filter(x=>(x.season||cur)===cur);
   /* Temporadas anteriores, de la más nueva a la más vieja */
   const past=[...new Set(all.map(x=>x.season).filter(s=>s&&s<cur))].sort().reverse().map(s=>{const r=seasonResult(all.filter(x=>x.season===s));
     const t=r.winner==='tie'?`🤝 Empate ${r.giova} a ${r.ari}`:`👑 ${esc(r.winner===sbRole?'Ganaste':(WHO[r.winner]||'')+' ganó')} ${Math.max(r.giova,r.ari)} a ${Math.min(r.giova,r.ari)}`;
@@ -3837,7 +3838,7 @@ function renderRec(){const b=$('recBody');if(!b)return;
 window.addEventListener('online',()=>{if(hasSession())recSync();});
 /* Guarda el puntaje de la partida en la temporada del mes. Devuelve true si mejoró (hay que subirlo). */
 function seasonGame(){const score={catch:()=>C.score,jump:()=>G_JUMP.meters(),memo:()=>M.moves,fly:()=>F.passed}[cur.id]();
-  const s=seasonState(S,seasonId(new Date())),before=s.best[cur.id];S.season=seasonAdd(s,cur.id,score);return S.season.best[cur.id]!==before;}
+  const s=seasonState(S,seasonId(NOW())),before=s.best[cur.id];S.season=seasonAdd(s,cur.id,score);return S.season.best[cur.id]!==before;}
 
 /* ---------- COLORES ----------
    pink=fondo principal · pink2=bordes suaves · rose/roseD=acento · lav/peach=manchas del fondo
@@ -3989,13 +3990,20 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.ser
 const BK_PREFIX='FRAGOLINA1:';
 function exportCode(){return BK_PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(S))));}
 function parseCode(t){t=(t||'').trim().replace(/\s+/g,'');if(!t.startsWith(BK_PREFIX))throw 0;
-  const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(BK_PREFIX.length)))));if(!d||!d.game||!d.water)throw 0;return d;}
+  const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(BK_PREFIX.length)))));
+  /* Revisa lo que después se dibuja, así una copia rota o manipulada no rompe la app ni mete HTML */
+  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),list=(x,f)=>x===undefined||(Array.isArray(x)&&x.every(f)),txt=x=>typeof x==='string'&&!/[<>]/.test(x);
+  if(!obj(d)||!obj(d.game)||!obj(d.water))throw 0;
+  if(d.game.total!==undefined&&!(Number.isFinite(d.game.total)&&d.game.total>=0))throw 0;
+  if(!list(d.notes,n=>obj(n)&&typeof n.t==='string')||!list(d.vales,v=>obj(v)&&txt(v.e)&&txt(v.t)&&txt(v.code)))throw 0;
+  if(obj(d.spin))delete d.spin.lastTxt;/* es solo el cartel de la ruleta de hoy */
+  return d;}
 $('bkCopy').onclick=async()=>{save();const code=exportCode();$('bkText').value=code;let ok=false;
   try{await navigator.clipboard.writeText(code);ok=true;}catch(e){}
   if(!ok){try{$('bkText').select();ok=document.execCommand('copy');}catch(e){}}
   $('bkMsg').textContent=ok?'✅ ¡Copiado! Ahora pegalo en el otro navegador':'Mantené presionado el código de arriba y copialo a mano';};
 $('bkRestore').onclick=()=>{let d;try{d=parseCode($('bkText').value);}catch(e){$('bkMsg').textContent='🙈 Ese código no es válido';return;}
-  const n=(Number(d.game.total)||0).toLocaleString('es');
+  const n=(d.game.total||0).toLocaleString('es');
   $('settings').classList.add('hidden');/* si no, Ajustes tapa la confirmación */
   ask(`<div style="font-size:36px">♻️</div>¿Restaurar tus datos?<br><small>${n} 🍓 · ${(d.notes||[]).length} notas · ${(d.vales||[]).length} vales · ${Object.keys(d.ach||{}).length} logros</small><br><small style="color:var(--rose-d)">Reemplaza lo que hay en este navegador</small>`,'Sí, restaurar',()=>{
     d=merge(d,def);try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){toast('⚠️ No se pudo restaurar: no hay lugar para guardar');return;}S=d;mem=d;location.reload();});};
@@ -4054,14 +4062,14 @@ function renderAnniv(){const box=$('anniv');if(!box)return;if(!isAnniv()){box.cl
 if(TEST){const b=document.createElement('button');b.id='testBtn';b.textContent='🧪';document.body.appendChild(b);
   const p=document.createElement('div');p.id='testPanel';p.className='hidden';
   p.innerHTML=`<b>🧪 Modo prueba</b><small>Solo existe en tu versión de prueba. Sus datos no se tocan.</small><div id="testDate"></div>
-  <div class="tp-row"><button data-d="">Hoy real</button><button data-d="2026-12-01">1 dic</button><button data-d="2026-12-14">14 dic</button><button data-d="2026-12-24">24 dic</button><button data-d="2026-12-25">25 dic</button>
+  <div class="tp-row"><button data-d="">Hoy real</button><button data-d="2026-12-01">1 dic</button><button data-d="2026-12-14">14 dic</button><button data-d="2026-12-24">24 dic</button><button data-d="2026-12-25">25 dic</button><button data-d="2026-12-31">31 dic</button><button data-d="2027-01-01">1 ene</button>
   <button data-d="2027-02-14">14 feb</button><button data-d="2027-02-18">18 feb</button></div>
   <div class="tp-row"><button id="tpF">+5.000 🍓</button><button id="tpL">Nivel 12</button><button id="tpR">Borrar datos de prueba</button></div>
   <div class="tp-row"><button id="tpC">Ver colisiones: no</button></div><small>Verde = donde se puede pisar/atrapar · rojo = Mochita · naranja = resorte</small>`;document.body.appendChild(p);
   b.onclick=()=>p.classList.toggle('hidden');
   const showD=()=>{$('testDate').textContent='Fecha de la app: '+NOW().toLocaleDateString('es')+(SIMOFF?' (simulada)':'');};showD();
   p.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const v=x.dataset.d;if(!v)SIMOFF=0;else{const[y,m,d]=v.split('-').map(Number),n=new Date();SIMOFF=new Date(y,m-1,d,n.getHours(),n.getMinutes(),n.getSeconds())-n;}
-    applySeason();renderWater();tickTogether();renderSpin();renderAch();renderGames();renderShop();showD();toast('📅 '+NOW().toLocaleDateString('es'));});
+    lastDay=dkey(NOW());refreshAll();tickTogether();renderRec();showD();toast('📅 '+NOW().toLocaleDateString('es'));});
   $('tpF').onclick=()=>{S.game.total+=5000;save();updHud();renderGames();renderShop();toast('+5.000 🍓');};
   $('tpC').onclick=()=>{window.SHOWCOL=!window.SHOWCOL;$('tpC').textContent='Ver colisiones: '+(window.SHOWCOL?'sí':'no');};
   $('tpL').onclick=()=>{S.game.bestLevel=Math.max(12,S.game.bestLevel||1);save();renderShop();toast('Nivel 12 desbloqueado');};
@@ -4139,7 +4147,10 @@ renderWater();renderInicio();mochiLoop();renderNotes();renderShop();updHud();
 setInterval(()=>{if(document.querySelector('#s-agua.active'))renderWater();},60000);
 /* Si la app quedó abierta de un día para otro (ej. del 17 al 18/02), actualiza Navidad, aniversario y cumple */
 let lastDay=dkey(NOW());
-function dayCheck(){const k=dkey(NOW());if(k===lastDay)return;lastDay=k;applySeason();renderInicio();renderWater();renderSpin();renderAch();renderGames();renderShop();}
+function refreshAll(){applySeason();renderInicio();renderWater();renderSpin();renderAch();renderGames();renderShop();renderNotes();updHud();}
+function dayCheck(){const k=dkey(NOW());if(k===lastDay)return;lastDay=k;refreshAll();}
+/* Si la app está abierta en dos lugares (ej. instalada y en una pestaña de Chrome), toma lo que guardó la otra en vez de pisarlo */
+window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=merge(JSON.parse(e.newValue),def);}catch(_){return;}mem=S;refreshAll();});
 setInterval(dayCheck,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck();});
 </script>
