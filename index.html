@@ -2993,7 +2993,7 @@ let SIMOFF=0;
 function NOW(){return new Date(Date.now()+SIMOFF);}
 const def={vibra:true,water:{goal:8,history:{},rewarded:{}},notes:[],game:{best:0,total:0,plays:0,bestLevel:1,caught:0,gold:0},vales:[],theme:'rosa',ach:{},
   spin:{last:'',days:0,won:0},colors:['rosa'],cumple:'',games:{jump:{best:0,plays:0},memo:{best:0,plays:0},fly:{best:0,plays:0}},
-  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[],season:{id:'',best:{}}};
+  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[],season:{id:'',best:{}},prizes:[]};
 let mem=null;
 /* Mezcla lo guardado con los valores por defecto: nunca borra nada de lo que ya tenía, solo agrega lo nuevo */
 function merge(d,b){if(Array.isArray(b))return Array.isArray(d)?d:b.slice();
@@ -3784,9 +3784,11 @@ async function recSync(){
     await pushBests((fn,args)=>sb.rpc(fn,args),S.season.best);
     const{data,error}=await sb.from('fragolina_records').select('season,game,player,score');if(error)throw error;
     S.recCache=data||[];
-    /* Premio de las temporadas terminadas: la base decide cuánto y que se cobre una sola vez */
-    const cl=await sb.rpc('fragolina_claim');
-    if(!cl.error)(cl.data||[]).forEach(p=>{if(p.amount>0){addFresas(p.amount,0);updHud();SFX.win();
+    /* Premio de las temporadas terminadas: la base decide cuánto y que se cobre una sola vez.
+       Se acredita leyendo fragolina_prizes (no la respuesta del cobro), así un cobro cuya respuesta se perdió se recupera después. */
+    await sb.rpc('fragolina_claim');
+    const pz=await sb.from('fragolina_prizes').select('season,amount').eq('player',sbRole);
+    if(!pz.error)(pz.data||[]).forEach(p=>{if(p.amount>0&&!S.prizes.includes(p.season)){S.prizes.push(p.season);addFresas(p.amount,0);updHud();SFX.win();
       toast(p.amount>=1000?`🏆 ¡Ganaste ${seasonName(p.season)}! +${p.amount} 🍓`:`🤝 Empate en ${seasonName(p.season)}: +${p.amount} 🍓`);}});
     save();recState='ok';
   }catch(e){
@@ -3987,7 +3989,8 @@ $('bkCopy').onclick=async()=>{save();const code=exportCode();$('bkText').value=c
   if(!ok){try{$('bkText').select();ok=document.execCommand('copy');}catch(e){}}
   $('bkMsg').textContent=ok?'✅ ¡Copiado! Ahora pegalo en el otro navegador':'Mantené presionado el código de arriba y copialo a mano';};
 $('bkRestore').onclick=()=>{let d;try{d=parseCode($('bkText').value);}catch(e){$('bkMsg').textContent='🙈 Ese código no es válido';return;}
-  const n=(d.game.total||0).toLocaleString('es');
+  const n=(Number(d.game.total)||0).toLocaleString('es');
+  $('settings').classList.add('hidden');/* si no, Ajustes tapa la confirmación */
   ask(`<div style="font-size:36px">♻️</div>¿Restaurar tus datos?<br><small>${n} 🍓 · ${(d.notes||[]).length} notas · ${(d.vales||[]).length} vales · ${Object.keys(d.ach||{}).length} logros</small><br><small style="color:var(--rose-d)">Reemplaza lo que hay en este navegador</small>`,'Sí, restaurar',()=>{
     d=merge(d,def);S=d;try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}mem=d;location.reload();});};
 /* ---------- TEMPORADAS: NAVIDAD Y ANIVERSARIO ---------- */
