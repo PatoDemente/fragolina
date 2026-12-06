@@ -258,6 +258,21 @@ body.ingame{overflow:hidden}
 .rec-s{font-size:12px;color:var(--muted);font-weight:600}.rec-w{font-size:12px;font-weight:800;color:var(--rose-d);text-align:right;max-width:110px}
 .rec-form{display:flex;flex-direction:column;gap:8px}.rec-form input{font-family:inherit;font-size:15px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--pink2);background:#fff}
 .rec-note{font-size:12px;color:var(--muted);margin-top:8px}
+.rec-late{font-size:12px;color:var(--muted);margin-top:8px;padding:8px 12px;border-radius:14px;background:var(--tint)}
+.row-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.bind-sum{display:flex;flex-direction:column;gap:3px;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--tint);font-size:13px;text-align:left}
+.me-card{display:flex;gap:12px;align-items:center}
+.me-card canvas{width:80px;height:80px;flex:none}
+.me-b{flex:1;min-width:0}.me-n{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink)}
+.me-l{font-size:13px;font-weight:700;color:var(--rose-d)}
+.me-bar{height:8px;border-radius:999px;background:var(--tint);overflow:hidden;margin:6px 0 4px}.me-bar i{display:block;height:100%;background:var(--rose);border-radius:999px}
+.me-x{font-size:12px;color:var(--muted)}.me-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prof-box{max-height:86vh;overflow:auto;text-align:center}.prof-box canvas{width:100px;height:100px}
+.pf-t{font-weight:700;font-size:13px;color:var(--ink);margin:12px 0 4px;text-align:left}
+.pf-g{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;text-align:left}.pf-g b{color:var(--rose-d)}
+.pf-s{font-size:13px;color:var(--muted);text-align:left}
+.out-rej{font-size:12px;color:var(--rose-d);margin:6px 0}
+button.jc-p{border:none;background:none;font-family:inherit;cursor:pointer;padding:0;color:inherit}
 .rec-hist{margin-top:10px;padding-top:10px;border-top:1px solid var(--tint)}.rec-hist .rec-t{margin-bottom:4px}
 .rec-past{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}.rec-past span{color:var(--muted);font-weight:600}.rec-past b{color:var(--rose-d);font-weight:800}
 .small-btn{border:1.5px solid var(--pink2);background:#fff;border-radius:999px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink)}
@@ -446,6 +461,110 @@ body[data-tab=juego]{background:radial-gradient(circle at 100% 0,var(--lav) 0,tr
 nav .bar{background:rgba(255,255,255,.95);border:1px solid var(--lav);box-shadow:0 4px 16px var(--shadow2)}
 nav button.on{background:var(--lav);color:var(--ink)}
 nav button.dot::after{border-color:#fff}
+
+/* ===== Modo pololo · Juego: negro y dorado (referencia "D") ===== */
+.jg-lvl{display:none}
+nav .ic2{display:none}
+.jc-p canvas{width:58px;height:58px;vertical-align:bottom}
+.wr-soon{grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted);padding:18px 8px;border:1.5px dashed var(--pg-line,var(--pink2));border-radius:16px}
+body.pololo{--pg-bg:#0f0e0d;--pg-s1:#1a1917;--pg-s2:#24221f;--pg-ivory:#f3ead8;--pg-muted:#b8ad99;--pg-dark:#1a1610;
+  --plum:var(--pg-ivory);--ink:var(--pg-ivory);--muted:var(--pg-muted);background:radial-gradient(circle at 50% 0,#1f1c18 0,transparent 70%) no-repeat fixed,var(--pg-bg);color:var(--pg-ivory)}
+body.pololo .hearts:not(.snow){display:none}
+body.pololo .hearts.snow i{filter:grayscale(1) brightness(1.6);opacity:.35}
+body.pololo header .small{color:var(--pg-gold)}
+body.pololo header h1{color:var(--pg-ivory)}
+body.pololo header h1 span{color:var(--pg-gold)}
+body.pololo .goldline{background:linear-gradient(90deg,transparent,var(--pg-gold),transparent);opacity:.8}
+body.pololo .gear{background:var(--pg-s1);border-color:var(--pg-line);box-shadow:none}
+body.pololo .card{background:linear-gradient(160deg,var(--pg-s2),var(--pg-s1));border:1.5px solid var(--pg-line);box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:none}
+body.pololo .card h2,body.pololo #s-juego .jg-h,body.pololo .jg-hi h2{color:var(--pg-ivory);font-weight:700}
+body.pololo .sub,body.pololo .jg-sub{color:var(--pg-muted)}
+body.pololo #mochiPrev{border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a342b,#1a1917);box-shadow:0 0 0 2px var(--pg-gold2)}
+body.pololo .jg-bal{background:transparent;border:1.5px solid var(--pg-gold);color:var(--pg-ivory);font-weight:700}
+body.pololo .jg-snd{background:transparent;border:none;box-shadow:none;color:var(--pg-gold);filter:grayscale(1) sepia(.8) saturate(1.6) brightness(1.2)}
+body.pololo .gear{filter:grayscale(1) sepia(.6) brightness(1.3)}
+body.pololo .jg-lvl{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border:1.5px solid var(--pg-line);border-radius:18px;background:var(--pg-s1);font-size:13px;font-variant-numeric:tabular-nums}
+body.pololo .jg-lvl b{font-size:16px;color:var(--pg-ivory);white-space:nowrap}
+body.pololo .jg-lvl i{flex:1;height:10px;border-radius:999px;background:#0b0a09;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(217,178,95,.2)}
+body.pololo .jg-lvl s{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pg-gold2),var(--pg-gold))}
+body.pololo .jg-lvl span{color:var(--pg-muted);white-space:nowrap}
+body.pololo .jg-feat{background:linear-gradient(135deg,var(--pg-s2),var(--pg-s1))!important;position:relative;overflow:hidden}
+body.pololo .jf-t b{color:var(--pg-ivory);font-size:22px}
+body.pololo .jf-t span{color:var(--pg-muted)}
+body.pololo .jf-go,body.pololo .btn-rose{background:linear-gradient(135deg,var(--pg-goldl),var(--pg-gold2));color:#1a1610;box-shadow:0 4px 14px rgba(217,178,95,.25)}
+body.pololo #s-juego .gcard{display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px;text-align:left;padding:12px 10px 12px 6px;min-height:96px;
+  background:linear-gradient(160deg,var(--pg-s2),var(--pg-s1));border:1.5px solid var(--pg-line);box-shadow:none}
+body.pololo #s-juego .gcard .gi{grid-row:1/3;width:68px;height:68px;margin:0 0 0 -4px}
+body.pololo #s-juego .gcard .gt{align-self:end;margin:0;font-size:14px;line-height:1.15;color:var(--pg-ivory)}
+body.pololo #s-juego .gcard .gb{align-self:start;margin-top:3px;color:var(--pg-muted)}
+body.pololo #s-juego .gi canvas{width:100%;height:100%}
+body.pololo .jc-p canvas,body.pololo .jc-p img{width:58px;height:58px;vertical-align:bottom}body.pololo .jc-p.giova img{transform:none}
+body.pololo .jc-p b{background:transparent;color:var(--pg-ivory)}
+body.pololo .jc-sc{background:transparent;border:1.5px solid var(--pg-gold);color:var(--pg-gold)}
+body.pololo .jc-tb>div{border-top-color:rgba(243,234,216,.1)}
+body.pololo .jc-tb .n.w i{background:rgba(217,178,95,.16);color:var(--pg-gold)}
+body.pololo .jc-prize{background:rgba(217,178,95,.1);color:var(--pg-ivory)}
+body.pololo .jc-rules{color:var(--pg-gold)}
+body.pololo .small-btn,body.pololo .wchips button{background:transparent;border-color:var(--pg-line);color:var(--pg-ivory)}
+body.pololo .wchips button.on{background:var(--pg-gold);color:#1a1610;border-color:var(--pg-gold)}
+body.pololo .witem{background:var(--pg-s1);border-color:rgba(217,178,95,.25)}
+body.pololo .witem.eq{background:var(--pg-s2);border-color:var(--pg-gold);box-shadow:0 0 0 1.5px var(--pg-gold)}
+body.pololo .witem .wn{color:var(--pg-ivory)}
+body.pololo .witem canvas{border-radius:50%;background:radial-gradient(circle at 50% 50%,#4a4339 0,#2a2622 62%,transparent 72%)}
+body.pololo .witem button{background:linear-gradient(135deg,var(--pg-goldl),var(--pg-gold2));color:#1a1610}
+body.pololo .witem button.own{background:transparent;color:var(--pg-gold);box-shadow:inset 0 0 0 1.5px var(--pg-gold)}
+body.pololo .witem button.off{background:rgba(255,255,255,.06);color:var(--pg-muted)}
+body.pololo .witem button.soon{background:transparent;color:var(--pg-ivory);box-shadow:inset 0 0 0 1px var(--pg-line);display:flex;flex-direction:column;gap:1px;line-height:1.15}
+body.pololo .witem button.soon small{font-size:9.5px;font-weight:600;color:var(--pg-muted)}
+body.pololo .rec-late{background:rgba(217,178,95,.08)}
+body.pololo input,body.pololo textarea{background:#0f0e0d;color:var(--pg-ivory);border-color:var(--pg-line)}
+
+/* ===== Modo pololo: el resto de las pantallas, Ajustes y ventanas ===== */
+body.pololo header h1{font-size:29px;letter-spacing:-.2px}
+body.pololo header h1 span{font-style:italic}
+body.pololo .together,body.pololo .mood,body.pololo .balance,body.pololo .bubble{background:var(--pg-s1);color:var(--pg-ivory);border:1.5px solid var(--pg-line)}
+body.pololo .tg-big,body.pololo .tg-big b{color:var(--pg-ivory)}
+body.pololo .tg-live{color:var(--pg-muted)}
+body.pololo .btn-ink,body.pololo .gs-btn,body.pololo .pill,body.pololo .item .ribbon,body.pololo .vprize,body.pololo .ach-count,body.pololo .adv.op,body.pololo .witem button.own{background:var(--pg-s1);color:var(--pg-gold)}
+body.pololo .btn-ghost,body.pololo .set-row,body.pololo .sw,body.pololo .tile,body.pololo .vale,body.pololo .ach,body.pololo .achr,body.pololo .chips button,body.pololo .stepper button,
+body.pololo .pill.p,body.pololo .cd-row div,body.pololo .vclose,body.pololo .adv.lock{background:var(--pg-s2);color:var(--pg-ivory);border-color:var(--pg-line)}
+body.pololo .tile .ts,body.pololo .achr .ad,body.pololo .ach .ad{color:var(--pg-muted)}
+body.pololo .chips button.on,body.pololo .item .buy,body.pololo .vale .vs{background:linear-gradient(135deg,var(--pg-goldl),var(--pg-gold2));color:var(--pg-dark);border-color:transparent}
+body.pololo .item{background:linear-gradient(160deg,var(--pg-s2),var(--pg-s1))!important;border:1.5px solid var(--pg-line)}
+body.pololo .item .t,body.pololo .item .e{color:var(--pg-ivory)}
+body.pololo .item .prog{background:#0b0a09;border-color:rgba(255,255,255,.08)}
+body.pololo .item .buy.off{background:rgba(255,255,255,.06);color:var(--pg-muted)}
+body.pololo .hello,body.pololo .cd-card,body.pololo .anniv-card,body.pololo .xmas-card,body.pololo .about,body.pololo .ach.on,body.pololo .gs-card{background:linear-gradient(160deg,var(--pg-s2),var(--pg-s1));color:var(--pg-ivory);border-color:var(--pg-line)}
+body.pololo .modal .box,body.pololo .sheet-box{background:var(--pg-s1);color:var(--pg-ivory);border:1.5px solid var(--pg-line)}
+body.pololo .modal{background:rgba(0,0,0,.6)}
+body.pololo .sheet-grab{background:var(--pg-line)}
+body.pololo .sw2{background:#3a3631}body.pololo .set-row.on .sw2{background:var(--pg-gold)}
+body.pololo .bottle .glass{background:#141311;border-color:var(--pg-ivory)}
+body.pololo .vbox{background:radial-gradient(circle at 20% 0%,#3a342b 0,transparent 45%),linear-gradient(170deg,var(--pg-s2),var(--pg-s1));box-shadow:0 0 0 6px rgba(0,0,0,.4),0 20px 50px rgba(0,0,0,.6)}
+body.pololo .vtitle{text-shadow:none;color:var(--pg-gold)}
+body.pololo .gear{background:var(--pg-s1);border-color:var(--pg-line);box-shadow:none;filter:grayscale(1) sepia(.6) brightness(1.3)}
+body.pololo .toast{background:var(--pg-s1);color:var(--pg-ivory);border:1px solid var(--pg-line)}
+body.pololo .hearts:not(.snow){display:none}
+body.pololo .wheel-btn{background:var(--pg-s1);color:var(--pg-gold);border-color:var(--pg-gold)}
+body.pololo .adv.av{box-shadow:inset 0 0 0 2px var(--pg-gold)}
+/* Notitas: conservan un toque de su color, oscurecidas para que el texto marfil se lea */
+body.pololo .note{color:var(--pg-ivory);box-shadow:inset 0 0 0 999px rgba(20,19,17,.8),0 0 0 1px rgba(255,255,255,.06)}
+body.pololo .note .date{color:var(--pg-muted)}body.pololo .note .del{color:var(--pg-ivory)}
+body.pololo .tile.hot::after,body.pololo .tile .dot{background:var(--pg-gold)}
+/* Navidad: pinos y lomas de nieve en la paleta oscura */
+body.pololo.xmas .jg-feat::after,body.pololo.xmas #recCard::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 46' preserveAspectRatio='none'%3E%3Cpath fill='%232c2a26' d='M8 40 18 14 28 40Z M30 40 44 4 58 40Z M236 40 250 10 264 40Z M260 40 272 18 284 40Z'/%3E%3Cpath fill='%23353230' d='M0 46 C60 30 120 30 170 40 C220 30 270 32 300 40 V46Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+body.pololo.xmas #recCard{position:relative;overflow:hidden}
+body.pololo.xmas #recCard>*,body.pololo.xmas .jg-feat>*{position:relative;z-index:1}
+/* Barra de abajo compacta: íconos de línea, la pestaña activa en dorado con una rayita arriba */
+body.pololo nav{padding:0 10px calc(6px + env(safe-area-inset-bottom))}
+body.pololo nav .bar{background:#141311;border:1px solid rgba(217,178,95,.35);border-radius:20px;padding:2px 4px;box-shadow:0 6px 20px rgba(0,0,0,.5);backdrop-filter:none}
+body.pololo nav button{position:relative;min-height:50px;padding:6px 0 5px;gap:3px;border-radius:14px;color:var(--pg-muted);font-size:10.5px;font-weight:600;background:none;box-shadow:none}
+body.pololo nav .ic{display:none}
+body.pololo nav .ic2{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.pololo nav button.on{color:var(--pg-gold);background:rgba(217,178,95,.1)}
+body.pololo nav button.on::before{content:'';position:absolute;top:0;left:calc(50% - 10px);width:20px;height:2px;border-radius:2px;background:var(--pg-gold)}
+body.pololo nav button.dot::after{top:4px;right:calc(50% - 15px);width:7px;height:7px;border:1.5px solid #141311;background:var(--pg-gold);animation:none}
 </style>
 </head>
 <body>
@@ -455,7 +574,7 @@ nav button.dot::after{border-color:#fff}
     <button class="gear" id="gear" aria-label="Ajustes">⚙️</button>
     <div class="garland" id="garland"></div>
     <div class="small" id="hdSmall">✦ un regalito para ✦</div>
-    <h1>Mi <span>Fragolina</span> 🍓</h1>
+    <h1 id="hdTitle">Mi <span>Fragolina</span> 🍓</h1>
     <div class="goldline"></div>
     <div class="together" id="together">
       <div class="tg-l">💞</div>
@@ -546,10 +665,11 @@ nav button.dot::after{border-color:#fff}
   <section class="section" id="s-juego">
     <div class="jg-head">
       <canvas id="mochiPrev" width="128" height="128" aria-hidden="true"></canvas>
-      <div class="jg-hi"><h2 id="jgHi">¡A jugar!</h2><div class="jg-sub">Un ratito en el mundo de Mochita</div></div>
+      <div class="jg-hi"><h2 id="jgHi">¡A jugar!</h2><div class="jg-sub" id="jgSub">Un ratito en el mundo de Mochita</div></div>
       <span class="jg-bal" aria-label="Tus frutillas">🍓 <b id="gTotal">0</b></span>
       <button class="jg-snd" id="sndBtn" aria-label="Sonido" aria-pressed="true">🔊</button>
     </div>
+    <div class="jg-lvl" id="jgLvl"></div>
     <div class="card jg-feat" id="jgFeat"></div>
     <h2 class="jg-h">Nuestros juegos</h2>
     <div class="games" id="gameList"></div>
@@ -558,8 +678,8 @@ nav button.dot::after{border-color:#fff}
       <div id="recBody"></div>
     </div>
     <div class="card">
-      <h2>👗 Armario de Mochita</h2>
-      <div class="sub">Comprale accesorios con tus frutillas 🍓</div>
+      <h2 id="wrTitle">👗 Armario de Mochita</h2>
+      <div class="sub" id="wrSub">Comprale accesorios con tus frutillas 🍓</div>
       <div class="wchips" id="wchips"></div>
       <div class="wgrid" id="wgrid"></div>
     </div>
@@ -569,7 +689,7 @@ nav button.dot::after{border-color:#fff}
   <section class="section" id="s-tienda">
     <div class="balance">
       <div><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3d6e1">Tus frutillas</div><div class="n" id="sBal">0</div>
-        <div style="font-size:12px;color:#f3d6e1;margin-top:2px">Nivel máximo alcanzado: <b style="color:var(--gold-l)" id="sLvl">1</b></div></div>
+        <div style="font-size:12px;color:#f3d6e1;margin-top:2px">Tu nivel: <b style="color:var(--gold-l)" id="sLvl">1</b></div></div>
       <div style="font-size:44px">🍓</div>
     </div>
     <div class="card" style="text-align:center">
@@ -593,6 +713,12 @@ nav button.dot::after{border-color:#fff}
 
   <!-- COLOR -->
   <section class="section" id="s-color">
+    <div class="card me-card" id="meCard">
+      <canvas id="meCv" width="160" height="160" aria-hidden="true"></canvas>
+      <div class="me-b"><div class="me-n" id="meName"></div><div class="me-l" id="meLvl"></div>
+        <div class="me-bar"><i id="meBar"></i></div><div class="me-x" id="meXp"></div>
+        <div class="me-btns"><button class="small-btn" id="meMine">Mi perfil</button><button class="small-btn hidden" id="mePeer"></button></div></div>
+    </div>
     <div class="card xmas-card hidden" id="advent">
       <h2 id="advTitle">🎁 Calendario de adviento</h2>
       <div class="sub" id="advSub"></div>
@@ -614,11 +740,11 @@ nav button.dot::after{border-color:#fff}
 </div>
 
 <nav><div class="bar">
-  <button class="on" data-s="inicio"><span class="ic">🏠</span>Inicio</button>
-  <button data-s="notas"><span class="ic">💌</span>Notas</button>
-  <button data-s="juego"><span class="ic">🎮</span>Juego</button>
-  <button data-s="tienda"><span class="ic">🎁</span>Premios</button>
-  <button data-s="color"><span class="ic">🎀</span>Yo</button>
+  <button class="on" data-s="inicio"><span class="ic">🏠</span><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>Inicio</button>
+  <button data-s="notas"><span class="ic">💌</span><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14 3.5V7.5h4"/><path d="M9 12h6M9 15.5h6"/></svg>Notas</button>
+  <button data-s="juego"><span class="ic">🎮</span><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-.6 2a2.5 2.5 0 0 1-4.3.8L15 15H9l-1.4 1.6a2.5 2.5 0 0 1-4.3-.8l-.6-2A4.5 4.5 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg>Juego</button>
+  <button data-s="tienda"><span class="ic">🎁</span><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11h15v9.5h-15z"/><path d="M3.5 7.5h17V11h-17z"/><path d="M12 7.5v13"/><path d="M12 7.5C10.5 4 7 4 7.5 6.3 8 7.5 12 7.5 12 7.5zM12 7.5c1.5-3.5 5-3.5 4.5-1.2-.5 1.2-4.5 1.2-4.5 1.2z"/></svg>Premios</button>
+  <button data-s="color"><span class="ic">🎀</span><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>Yo</button>
 </div></nav>
 
 <div class="modal hidden" id="modal"><div class="box"><div style="font-size:30px">🗑️</div><p>¿Borrar esta notita?</p>
@@ -628,9 +754,16 @@ nav button.dot::after{border-color:#fff}
   <li>En cada juego gana el mejor récord del mes. En Memotest gana <b>quien use menos movimientos</b>; en los demás, el puntaje más alto.</li>
   <li>Si solo uno jugó, ese juego lo gana quien jugó. Si los dos hicieron lo mismo, es empate y no suma para nadie.</li>
   <li>Quien gane más juegos del mes se lleva <b>1.000 🍓</b>. Si empatan, <b>500 🍓 cada uno</b>.</li>
-  <li>El premio se cobra solo, una única vez, la próxima vez que abras Juego con internet en el mes siguiente.</li></ul>
+  <li>El premio se cobra solo, una única vez, la próxima vez que abras Juego con internet en el mes siguiente.</li>
+  <li><b>Solo compiten las marcas que llegan antes del cierre</b> (00:00 del día 1, hora de Argentina). Si jugaste sin internet y tu marca no llegó a tiempo, queda guardada en tu celular como “fuera de la copa”, pero no pasa al mes siguiente.</li></ul>
   <div id="rulesHist"></div>
   <button class="btn btn-rose" id="rulesOk">Entendido</button></div></div>
+<div class="modal hidden" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfName"><div class="box prof-box">
+  <canvas id="pfCv" width="200" height="200" aria-hidden="true"></canvas>
+  <h3 id="pfName"></h3><div class="me-l" id="pfLvl"></div><div class="me-bar"><i id="pfBar"></i></div>
+  <div id="pfBody"></div>
+  <div class="rec-note" id="pfState"></div>
+  <button class="btn btn-rose" id="pfOk" style="width:100%;margin-top:10px">Listo</button></div></div>
 <div class="modal hidden" id="ask"><div class="box"><p id="askTxt"></p>
   <div class="row"><button class="btn btn-ghost" id="askNo">Cancelar</button><button class="btn btn-rose" id="askYes">Sí</button></div></div></div>
 
@@ -669,6 +802,7 @@ nav button.dot::after{border-color:#fff}
   <button class="set-row" id="setSnd"><span>🔊 Sonidos</span><i class="sw2"></i></button>
   <button class="set-row" id="setVib"><span>📳 Vibración</span><i class="sw2"></i></button>
   <button class="set-row" id="setColor"><span>🎨 Cambiar color de la app</span><b>›</b></button>
+    <div class="set-card" id="acctCard"></div>
     <div class="set-card">
       <h2>💾 Copia de seguridad</h2>
       <div class="sub">Guardá todo (frutillas, logros, notas, vales) en un código para pasarlo a otro navegador o celular</div>
@@ -677,7 +811,7 @@ nav button.dot::after{border-color:#fff}
       <button class="btn btn-ink" id="bkRestore" style="width:100%;margin-top:8px">♻️ Restaurar desde el código</button>
       <div class="msg" id="bkMsg" style="font-size:13px"></div>
     </div>
-  <div class="about"><div style="font-size:30px">🍓</div><b>Mi Fragolina</b><span>Hecha con mucho amor por Giovanni, solo para vos 💗</span><small>versión 2.4 · diciembre 2026</small></div>
+  <div class="about"><div style="font-size:30px">🍓</div><b id="abT">Mi Fragolina</b><span id="abS">Hecha con mucho amor por Giovanni, solo para vos 💗</span><small>versión 2.5 · diciembre 2026</small></div>
   <button class="btn btn-ink" id="setClose" style="width:100%;margin-top:12px">Listo</button>
 </div></div>
 <div id="splash"><canvas id="spMochi"></canvas><div class="sp-t">Mi <span>Fragolina</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
@@ -2984,6 +3118,7 @@ var qrcode = function() {
 
 </script>
 <script src="records.js"></script>
+<script src="progress.js"></script>
 <script>
 /* ---------- STORAGE ---------- */
 const KEY='fragolina_app_v1';
@@ -2993,7 +3128,9 @@ let SIMOFF=0;
 function NOW(){return new Date(Date.now()+SIMOFF);}
 const def={vibra:true,water:{goal:8,history:{},rewarded:{}},notes:[],game:{best:0,total:0,plays:0,bestLevel:1,caught:0,gold:0},vales:[],theme:'rosa',ach:{},
   spin:{last:'',days:0,won:0},colors:['rosa'],cumple:'',games:{jump:{best:0,plays:0},memo:{best:0,plays:0},fly:{best:0,plays:0}},
-  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[],season:{id:'',best:{}},prizes:[]};
+  wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[],season:{id:'',best:{},sent:{}},prizes:[],
+  /* 2.5: dueño del celular (solo con confirmación), pendientes con su cuenta, experiencia, tema del modo pololo, marcas fuera de la copa */
+  wardrobeP:{owned:[],equipped:{}},owner:'',deviceId:'',bindAt:0,outbox:[],outSeq:0,xp:{owner:'',total:0,at:0},xpAll:{},peer:{},themeG:'dorado',seasonLate:[],match:null,profSent:''};
 let mem=null;
 /* Mezcla lo guardado con los valores por defecto: nunca borra nada de lo que ya tenía, solo agrega lo nuevo */
 function merge(d,b){if(Array.isArray(b))return Array.isArray(d)?d:b.slice();
@@ -3011,6 +3148,20 @@ function save(){if(typeof checkAch==='function')checkAch();mem=S;
   try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){if(typeof toast==='function')setTimeout(()=>toast('⚠️ No se pudo guardar. Hacé una copia en Ajustes ⚙️'),1900);return false;}}
 
 const $=id=>document.getElementById(id);
+/* Modo pololo: depende del dueño del celular, que solo se fija con una sesión confirmada (no hay botón para cambiarlo) */
+const isPololo=()=>S.owner==='giova',gx=(f,m)=>isPololo()?m:f;
+/* En el modo de Giovanni su personaje es Panchito: solo cambia el texto visible, nunca los ids de juegos ni los récords */
+const pz=t=>isPololo()?String(t).replace(/Mochita/g,'Panchito'):t;
+document.body.classList.toggle('pololo',isPololo());
+/* Encabezado del modo de Giovanni (el de Ari sigue siendo "Mi Fragolina") */
+if(isPololo()){$('hdTitle').innerHTML='El mundo de <span>Panchito</span>';$('abT').textContent='El mundo de Panchito';
+  $('abS').textContent='Un rincón para jugar, compartir y construir nuestra historia.';}
+/* Identidad estable para partidas y pendientes (randomUUID no existe fuera de https/localhost) */
+function uuid(){try{return crypto.randomUUID();}catch(e){const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}}
+/* Pendientes: cada uno guarda desde que nace la cuenta a la que pertenece (owner) y nunca se reasigna en silencio */
+function enqueue(kind,id,data,owner){if(S.outbox.some(e=>e.id===id))return;S.outSeq=(S.outSeq||0)+1;
+  S.outbox.push({id,kind,owner:owner||'',seq:S.outSeq,st:'pend',at:Date.now(),data});}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800);}
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
@@ -3103,14 +3254,14 @@ function sha256(t){const K=[],H=[];let p=2;const fr=x=>(x-Math.floor(x))*4294967
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');}
 const PIN_SALT='5d0ab8b81c98d6a3', PIN_HASH='29a4622cc61de04603b02df3b01089d5b50bb4f52cc1c3d1f467a18d1c453637'; // PIN del pololo, guardado cifrado
 function renderShop(){
-  const bal=S.game.total, bl=S.game.bestLevel||1;
+  const bal=S.game.total, bl=Math.max(S.game.bestLevel||1,myLevel());
   $('sBal').textContent=bal.toLocaleString('es'); $('sLvl').textContent=bl; const s=$('shop'); s.innerHTML='';
   ITEMS.forEach((it,idx)=>{const [e,t,c,lv,bg]=it;const d=document.createElement('div');d.className='item'+(idx===ITEMS.length-1?' vip':'');d.style.background=['var(--tint)','var(--lav)','var(--peach)'][idx%3];
     const p=Math.min(100,Math.round(bal/c*100)), lvOk=bl>=lv, can=lvOk&&bal>=c;
     d.innerHTML=`${idx===ITEMS.length-1?'<div class="ribbon">✦ Premio máximo ✦</div>':''}<div class="e">${e}</div><div class="t">${t}</div><div class="c">🍓 ${c.toLocaleString('es')}</div>
       <div class="need ${bal>=c?'ok':''}"><span>🍓 Frutillas</span><span>${Math.min(bal,c).toLocaleString('es')} / ${c.toLocaleString('es')}</span></div>
       <div class="prog"><i style="width:${p}%"></i></div>
-      <div class="need ${lvOk?'ok':''}"><span>${lvOk?'✓':'🔒'} Nivel en Atrapa</span><span>${Math.min(bl,lv)} / ${lv}</span></div>`;
+      <div class="need ${lvOk?'ok':''}"><span>${lvOk?'✓':'🔒'} Nivel</span><span>${Math.min(bl,lv)} / ${lv}</span></div>`;
     const b=document.createElement('button');b.className='buy'+(can?'':' off');
     b.textContent=can?'Canjear':!lvOk?'Nivel '+lv+' 🔒':'Faltan '+(c-bal).toLocaleString('es');
     b.onclick=()=>{if(!can){toast(!lvOk?`Primero llegá al nivel ${lv} 🎮`:`Te faltan ${(c-bal).toLocaleString('es')} 🍓`);return;}askBuy(it);};
@@ -3243,20 +3394,84 @@ function antler(c,r){c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(r*.05,-r*.5,
 function scarf(c,r,a,b){c.lineWidth=r*.06;c.beginPath();c.roundRect?c.roundRect(-r*.8,r*.5,r*1.6,r*.24,r*.12):c.rect(-r*.8,r*.5,r*1.6,r*.24);c.fillStyle=a;c.fill();c.stroke();
   c.beginPath();c.roundRect?c.roundRect(r*.28,r*.6,r*.24,r*.5,r*.06):c.rect(r*.28,r*.6,r*.24,r*.5);c.fillStyle=a;c.fill();c.stroke();
   c.fillStyle=b;c.fillRect(r*.3,r*.8,r*.2,r*.07);c.fillRect(r*.3,r*.96,r*.2,r*.07);c.fillRect(-r*.5,r*.56,r*.12,r*.12);c.fillRect(-r*.1,r*.56,r*.12,r*.12);}
-function equipped(){const e={...(S.wardrobe&&S.wardrobe.equipped||{})};if(isXmas()&&!e.head)e.head='santa';return e;}
+/* ---------- Armario de Panchito: catálogo propio (ids p_*), dibujos provisionales por código ----------
+   shortcut: compras deshabilitadas hasta la entrega 2 (inventario confirmado en el servidor). Lo de Mochita no se toca. */
+const ACCP=[
+  {id:'p_gorra',   n:'Gorra negra con frutilla',  cat:'head',   p:200},
+  {id:'p_gorrar',  n:'Gorra al revés dorada',     cat:'head',   p:350},
+  {id:'p_lana',    n:'Gorro de lana grafito',     cat:'head',   p:300},
+  {id:'p_lanap',   n:'Gorro negro con pompón',    cat:'head',   p:450},
+  {id:'p_capucha', n:'Capucha del buzo',          cat:'head',   p:250},
+  {id:'p_sol',     n:'Anteojos de sol',           cat:'face',   p:250},
+  {id:'p_aviador', n:'Anteojos aviador dorados',  cat:'face',   p:600},
+  {id:'p_bandana', n:'Bandana negra',             cat:'neck',   p:150},
+  {id:'p_bufg',    n:'Bufanda grafito',           cat:'neck',   p:200},
+  {id:'p_bufr',    n:'Bufanda negra y dorada',    cat:'neck',   p:400},
+  {id:'p_cadena',  n:'Cadena dorada',             cat:'neck',   p:1000},
+  {id:'p_auri',    n:'Auriculares negros',        cat:'special',p:800},
+  {id:'p_aurig',   n:'Auriculares dorados',       cat:'special',p:1500},
+  {id:'p_santa',   n:'Gorro navideño negro',      cat:'head',   p:250,x:1},
+  {id:'p_bufnav',  n:'Bufanda navideña',          cat:'neck',   p:200,x:1}];
+const ACCPBY=Object.fromEntries(ACCP.map(a=>[a.id,a]));
+const PG='#d9b25f',PK='#1d1b19';
+/* Lo del cuello va un poco más arriba y con contorno claro, para que se vea sobre el buzo negro */
+const neckP=f=>function(c,r){c.save();c.translate(0,-r*.1);c.strokeStyle='#6b645a';f(c,r);c.restore();};
+function cap(c,r,col,rev){c.lineWidth=r*.07;c.beginPath();c.moveTo(-r*.82,-r*.5);c.bezierCurveTo(-r*.82,-r*1.22,r*.82,-r*1.22,r*.82,-r*.5);c.closePath();c.fillStyle=col;c.fill();c.stroke();
+  c.beginPath();c.ellipse(rev?-r*.7:r*.62,-r*.5,r*.5,r*.11,rev?.25:-.12,0,7);c.fillStyle=col;c.fill();c.stroke();ell(c,0,-r*1.06,r*.07,r*.05,0,col,1);}
+function beanie(c,r,col,pom){c.lineWidth=r*.07;c.beginPath();c.moveTo(-r*.86,-r*.4);c.bezierCurveTo(-r*.86,-r*1.2,r*.86,-r*1.2,r*.86,-r*.4);c.closePath();c.fillStyle=col;c.fill();c.stroke();
+  c.beginPath();c.roundRect?c.roundRect(-r*.9,-r*.52,r*1.8,r*.22,r*.08):c.rect(-r*.9,-r*.52,r*1.8,r*.22);c.fillStyle=col;c.fill();c.stroke();
+  c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=r*.03;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*r*.24,-r*.5);c.lineTo(i*r*.24,-r*.33);c.stroke();}c.strokeStyle=INK;
+  if(pom){c.lineWidth=r*.06;ell(c,0,-r*1.16,r*.17,r*.17,0,pom,1);}}
+function phones(c,r,col,pad){c.lineWidth=r*.12;c.strokeStyle=INK;c.beginPath();c.arc(0,-r*.1,r*1.02,Math.PI*1.08,Math.PI*1.92);c.stroke();c.lineWidth=r*.07;c.strokeStyle=col;c.stroke();c.strokeStyle=INK;
+  c.lineWidth=r*.06;[-1,1].forEach(s=>{c.beginPath();c.roundRect?c.roundRect(s*r*1.02-r*.14,-r*.32,r*.28,r*.42,r*.1):c.rect(s*r*1.02-r*.14,-r*.32,r*.28,r*.42);c.fillStyle=col;c.fill();c.stroke();
+    ell(c,s*r*1.02,-r*.11,r*.06,r*.11,0,pad);});}
+const ACCPD={
+  p_gorra(c,r){cap(c,r,PK);c.save();c.translate(-r*.05,-r*.82);c.fillStyle='#e0394b';c.beginPath();c.moveTo(-r*.08,-r*.04);c.quadraticCurveTo(0,-r*.09,r*.08,-r*.04);c.quadraticCurveTo(r*.07,r*.07,0,r*.11);c.quadraticCurveTo(-r*.07,r*.07,-r*.08,-r*.04);c.fill();c.restore();},
+  p_gorrar(c,r){cap(c,r,PG,1);c.fillStyle=PK;c.fillRect(r*.2,-r*.62,r*.34,r*.06);},
+  p_lana(c,r){beanie(c,r,'#4b4f55');},
+  p_lanap(c,r){beanie(c,r,PK,PG);},
+  p_capucha(c,r){c.save();c.beginPath();c.rect(-r*1.4,-r*1.4,r*2.8,r*1.82);c.clip();c.beginPath();c.ellipse(0,-r*.05,r*1.18,r*1.06,0,0,7);c.ellipse(0,r*.15,r*.8,r*.7,0,0,7);
+    c.fillStyle=PK;c.fill('evenodd');c.lineWidth=r*.06;c.strokeStyle='#4a453e';c.stroke();c.restore();},
+  p_sol(c,r){c.lineWidth=r*.05;[-1,1].forEach(s=>{c.beginPath();c.roundRect?c.roundRect(s*r*.36-r*.21,-r*.25,r*.42,r*.26,r*.1):c.rect(s*r*.36-r*.21,-r*.25,r*.42,r*.26);c.fillStyle='#111';c.fill();c.stroke();});
+    c.beginPath();c.moveTo(-r*.15,-r*.16);c.lineTo(r*.15,-r*.16);c.stroke();star4(c,-r*.44,-r*.18,r*.04,'rgba(255,255,255,.7)');},
+  p_aviador(c,r){c.lineWidth=r*.04;c.strokeStyle=PG;[-1,1].forEach(s=>{c.beginPath();c.moveTo(s*r*.16,-r*.26);c.lineTo(s*r*.58,-r*.26);c.quadraticCurveTo(s*r*.58,r*.04,s*r*.36,r*.04);c.quadraticCurveTo(s*r*.16,r*.04,s*r*.16,-r*.26);
+    c.fillStyle='rgba(60,45,20,.82)';c.fill();c.stroke();});c.beginPath();c.moveTo(-r*.16,-r*.24);c.lineTo(r*.16,-r*.24);c.stroke();c.strokeStyle=INK;},
+  p_bandana:neckP((c,r)=>{c.lineWidth=r*.06;c.beginPath();c.moveTo(-r*.7,r*.42);c.lineTo(r*.7,r*.42);c.lineTo(0,r*.95);c.closePath();c.fillStyle='#2a2724';c.fill();c.stroke();
+    c.fillStyle='rgba(243,234,216,.75)';[[-.3,.52],[.3,.52],[0,.62],[-.12,.78],[.12,.78]].forEach(([x,y])=>{c.beginPath();c.arc(x*r,y*r,r*.035,0,7);c.fill();});}),
+  p_bufg:neckP((c,r)=>scarf(c,r,'#5a5f66','#7c818a')),
+  p_bufr:neckP((c,r)=>scarf(c,r,'#2a2724',PG)),
+  p_cadena:neckP((c,r)=>{c.lineWidth=r*.025;for(let i=0;i<11;i++){const a=Math.PI*(.2+i*.06),x=Math.cos(a)*r*.6,y=r*.2+Math.sin(a)*r*.48;ell(c,x,y,r*.045,r*.035,a,PG,1);}}),
+  p_auri(c,r){phones(c,r,'#2b2926','#3f3b36');},
+  p_aurig(c,r){phones(c,r,PG,'#8a6d2f');},
+  p_santa(c,r){c.lineWidth=r*.07;c.beginPath();c.moveTo(-r*.72,-r*.7);c.bezierCurveTo(-r*.6,-r*1.35,r*.2,-r*1.55,r*.85,-r*1.25);c.lineTo(r*.72,-r*.7);c.closePath();c.fillStyle=PK;c.fill();c.stroke();
+    ell(c,0,-r*.7,r*.84,r*.17,0,'#f3ead8',1);ell(c,r*.9,-r*1.22,r*.17,r*.17,0,PG,1);},
+  p_bufnav:neckP((c,r)=>scarf(c,r,'#2f6b4a',PG))};
+const accBy=id=>ACCBY[id]||ACCPBY[id],accDraw=id=>ACCD[id]||ACCPD[id];
+/* En diciembre Mochita lleva gorro de Papá Noel. Panchito no: así se le ven las orejas, y la Navidad de su modo va en el decorado. */
+function equipped(ch){const pol=(ch||myChar())==='pololo',w=pol?S.wardrobeP:S.wardrobe,e={...(w&&w.equipped||{})};if(isXmas()&&!e.head&&!pol)e.head='santa';return e;}
 /* Mochita: o = {sq, happy, eq} */
-function drawMochitaVec(c,x,y,r,o){o=o||{};const eq=o.eq||equipped(),sq=o.sq||0;
+const CHARV={mochita:{ear:'#fbe3ea',earIn:'#f4a7c1',body0:'#fff5f8',body1:'#f8c9d8',earL:.62,cheek:'rgba(232,69,107,.35)',crown:1},
+  pololo:{ear:'#efe7dc',earIn:'#d6c6b2',body0:'#fbf7f1',body1:'#ddd0bf',earL:.56,cheek:'rgba(214,120,96,.28)',crown:0,hoodie:1}};
+/* Buzo negro con una frutilla en el pecho (personaje del pololo, dibujo provisional) */
+function hoodie(c,r){c.save();c.beginPath();c.ellipse(0,0,r*1.08,r*.95,0,0,7);c.clip();
+  c.fillStyle='#1d1b19';c.beginPath();c.moveTo(-r*1.2,r*.42);c.quadraticCurveTo(0,r*.3,r*1.2,r*.42);c.lineTo(r*1.2,r*1.2);c.lineTo(-r*1.2,r*1.2);c.closePath();c.fill();
+  c.strokeStyle='#3a3631';c.lineWidth=Math.max(1,r*.04);c.beginPath();c.moveTo(-r*.16,r*.38);c.lineTo(-r*.2,r*.62);c.moveTo(r*.16,r*.38);c.lineTo(r*.2,r*.62);c.stroke();c.restore();
+  c.save();c.translate(r*.42,r*.62);c.fillStyle='#e0394b';c.beginPath();c.moveTo(-r*.09,-r*.05);c.quadraticCurveTo(0,-r*.1,r*.09,-r*.05);c.quadraticCurveTo(r*.08,r*.08,0,r*.12);
+  c.quadraticCurveTo(-r*.08,r*.08,-r*.09,-r*.05);c.fill();c.fillStyle='#5cb87a';c.beginPath();c.ellipse(0,-r*.07,r*.07,r*.03,0,0,7);c.fill();c.restore();}
+const myChar=()=>isPololo()?'pololo':'mochita';
+function drawMochitaVec(c,x,y,r,o){o=o||{};const eq=o.eq||equipped(o.char),sq=o.sq||0,P=CHARV[o.char||myChar()];
   c.save();c.translate(x,y);c.scale(1+sq,1-sq);c.lineWidth=Math.max(1.5,r*.085);c.strokeStyle=INK;c.lineJoin='round';
-  Object.values(eq).forEach(id=>{const a=ACCBY[id];if(a&&a.back&&ACCD[id]){c.save();ACCD[id](c,r);c.restore();}});
-  [-1,1].forEach(s=>{c.save();c.translate(s*r*.42,-r*.75);c.rotate(s*.22);ell(c,0,-r*.55,r*.24,r*.62,0,'#fbe3ea',1);ell(c,0,-r*.5,r*.11,r*.42,0,'#f4a7c1');c.restore();});
-  const g=c.createRadialGradient(-r*.3,-r*.4,r*.2,0,0,r*1.1);g.addColorStop(0,'#fff5f8');g.addColorStop(1,'#f8c9d8');ell(c,0,0,r*1.08,r*.95,0,g,1);
-  if(!eq.head){c.fillStyle='#d4af37';c.beginPath();c.moveTo(-r*.32,-r*.82);c.lineTo(-r*.32,-r*1.12);c.lineTo(-r*.16,-r*.95);c.lineTo(0,-r*1.2);c.lineTo(r*.16,-r*.95);c.lineTo(r*.32,-r*1.12);c.lineTo(r*.32,-r*.82);c.closePath();c.fill();c.stroke();}
+  Object.values(eq).forEach(id=>{const a=accBy(id);if(a&&a.back&&accDraw(id)){c.save();accDraw(id)(c,r);c.restore();}});
+  [-1,1].forEach(s=>{c.save();c.translate(s*r*.42,-r*.75);c.rotate(s*.22);ell(c,0,-r*.55*P.earL/.62,r*.24,r*P.earL,0,P.ear,1);ell(c,0,-r*.5*P.earL/.62,r*.11,r*.42*P.earL/.62,0,P.earIn);c.restore();});
+  const g=c.createRadialGradient(-r*.3,-r*.4,r*.2,0,0,r*1.1);g.addColorStop(0,P.body0);g.addColorStop(1,P.body1);ell(c,0,0,r*1.08,r*.95,0,g,1);
+  if(P.hoodie){hoodie(c,r);ell(c,0,0,r*1.08,r*.95,0,null,1);}
+  if(!eq.head&&P.crown){c.fillStyle='#d4af37';c.beginPath();c.moveTo(-r*.32,-r*.82);c.lineTo(-r*.32,-r*1.12);c.lineTo(-r*.16,-r*.95);c.lineTo(0,-r*1.2);c.lineTo(r*.16,-r*.95);c.lineTo(r*.32,-r*1.12);c.lineTo(r*.32,-r*.82);c.closePath();c.fill();c.stroke();}
   c.fillStyle=INK;const now=performance.now(),bl=(Math.floor(now/2600)%2===0&&now%2600<140);
   if(o.happy){c.lineWidth=Math.max(1.5,r*.09);[-1,1].forEach(s=>{c.beginPath();c.arc(s*r*.36,-r*.05,r*.11,Math.PI*1.1,Math.PI*1.9);c.stroke();});}
   else [-1,1].forEach(s=>{if(bl){c.fillRect(s*r*.36-r*.12,-r*.1,r*.24,Math.max(1.5,r*.06));}else{ell(c,s*r*.36,-r*.1,r*.1,r*.13,0,INK);ell(c,s*r*.36+r*.05,-r*.15,r*.04,r*.04,0,'#fff');}});
-  [-1,1].forEach(s=>ell(c,s*r*.62,r*.12,r*.15,r*.09,0,'rgba(232,69,107,.35)'));
+  [-1,1].forEach(s=>ell(c,s*r*.62,r*.12,r*.15,r*.09,0,P.cheek));
   c.lineWidth=Math.max(1.2,r*.07);c.beginPath();c.arc(-r*.08,r*.1,r*.09,0,Math.PI);c.arc(r*.08,r*.1,r*.09,0,Math.PI);c.stroke();
-  ['neck','face','head','special'].forEach(k=>{const id=eq[k],a=ACCBY[id];if(a&&!a.back&&ACCD[id]){c.save();c.lineWidth=Math.max(1.5,r*.07);c.strokeStyle=INK;ACCD[id](c,r);c.restore();}});
+  ['neck','face','head','special'].forEach(k=>{const id=eq[k],a=accBy(id);if(a&&!a.back&&accDraw(id)){c.save();c.lineWidth=Math.max(1.5,r*.07);c.strokeStyle=INK;accDraw(id)(c,r);c.restore();}});
   c.restore();}
 /* Mochita ilustrada en toda la app (si las imágenes no cargaron, usa el dibujo vectorial) */
 function drawMochita(c,x,y,r,o){o=o||{};let pose=o.pose;if(!pose){const now=performance.now();pose=o.happy?'feliz':(now%3400<150?'parpadeo':'base');}
@@ -3281,16 +3496,23 @@ function updHud(){setHud();const t=$('gTotal');if(t)t.textContent=S.game.total.t
 function showOv(id){['ovStart','ovPause','ovEnd'].forEach(k=>$(k).classList.toggle('hidden',k!==id));$('gsPause').style.visibility=id?'hidden':'visible';}
 function openGame(id){cur=GAMES[id];audio();GS.classList.remove('hidden');document.body.classList.add('ingame');
   try{if(location.hash!=='#jugando')location.hash='jugando';}catch(e){}
-  gstate='ready';$('ovIc').textContent=cur.ic;$('ovTitle').textContent=cur.title;$('ovHelp').innerHTML=cur.help;showOv('ovStart');
+  gstate='ready';$('ovIc').textContent=cur.ic;$('ovTitle').textContent=pz(cur.title);$('ovHelp').innerHTML=pz(cur.help);showOv('ovStart');
   requestAnimationFrame(()=>{gsResize();cur.reset(false);cur.draw();setHud();});}
-function startGame(){audio();gsResize();cur.reset(true);gstate='play';showOv(null);setHud();last=performance.now();T=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+/* Cada partida tiene su id y su cuenta desde que empieza. La experiencia solo se registra si termina naturalmente (finishG):
+   salir, reiniciar o cerrar la app no la dan. T = tiempo activo (el loop se frena en pausa y en segundo plano). */
+function startGame(){audio();gsResize();S.match={id:uuid(),game:cur.id,owner:S.owner};cur.reset(true);gstate='play';showOv(null);setHud();last=performance.now();T=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function loop(now){if(gstate!=='play')return;const dt=Math.min(.033,Math.max(0,(now-last)/1000));last=now;T+=dt;cur.update(dt);cur.draw();if(gstate==='play')raf=requestAnimationFrame(loop);}
-function finishG(){if(gstate!=='play')return;gstate='end';cancelAnimationFrame(raf);const r=cur.end();if(seasonGame())recSync();save();updHud();
+const matchScore=()=>({catch:()=>C.score,jump:()=>G_JUMP.meters(),memo:()=>M.moves,fly:()=>F.passed})[cur.id]();
+function matchXpEntry(){const m=S.match;S.match=null;if(!m||m.game!==cur.id)return;
+  const d={match:m.id,game:m.game,score:matchScore(),secs:Math.floor(T)};enqueue('xp','xp:'+m.id,d,m.owner);
+  if(TEST)try{const k='fragolina_calib',l=JSON.parse(localStorage.getItem(k)||'[]');
+    l.push({...d,fres:({catch:()=>C.score,jump:()=>J.fresas,memo:()=>M.fres,fly:()=>F.fresas})[m.game](),xp:matchXp(d.game,d.score,d.secs)});localStorage.setItem(k,JSON.stringify(l));}catch(e){}}
+function finishG(){if(gstate!=='play')return;gstate='end';cancelAnimationFrame(raf);const r=cur.end();matchXpEntry();seasonGame();recSync();save();updHud();
   $('endTitle').textContent=r.title||'¡Fin del juego!';$('endScore').textContent=r.big;$('endMsg').textContent=(r.rec?'🏆 ¡Nuevo récord! · ':'')+r.label;$('endExtra').textContent=r.extra||'';
   setTimeout(()=>{if(gstate==='end'){showOv('ovEnd');(r.rec||r.good)?SFX.win():SFX.lose();}},r.delay||350);}
 function pauseG(){if(gstate!=='play')return;gstate='pause';cancelAnimationFrame(raf);save();showOv('ovPause');}
 function resumeG(){if(gstate!=='pause')return;showOv(null);gstate='play';last=performance.now();raf=requestAnimationFrame(loop);}
-function exitG(fromHash){if(gstate==='off')return;cancelAnimationFrame(raf);gstate='off';GS.classList.add('hidden');document.body.classList.remove('ingame');
+function exitG(fromHash){if(gstate==='off')return;cancelAnimationFrame(raf);gstate='off';S.match=null;GS.classList.add('hidden');document.body.classList.remove('ingame');
   try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
   save();renderGames();updHud();if(!fromHash&&location.hash==='#jugando'){try{history.back();}catch(e){}}}
 window.addEventListener('hashchange',()=>{if(location.hash!=='#jugando'&&gstate!=='off')exitG(true);});
@@ -3478,13 +3700,14 @@ const hasImg=n=>!!(IMG[n]&&IMG[n].naturalWidth);
    El cuerpo dibujado por código mide 2,16·r de ancho, así los accesorios caen en el mismo lugar. */
 const MSPR={foot:230,body:139,size:256};
 function drawMochitaSprite(c,x,y,r,o){o=o||{};const pose='mochita_'+(o.pose||'base');
-  if(!hasImg(pose))return drawMochitaVec(c,x,y,r,o);
-  const eq=o.eq||equipped(),k=2.16*r/MSPR.body,s=MSPR.size*k,sq=o.sq||0;
+  /* shortcut: el personaje del pololo se dibuja por código hasta que lleguen pololo_*.webp (mismo encuadre que mochita_*) */
+  if((o.char||myChar())==='pololo'||!hasImg(pose))return drawMochitaVec(c,x,y,r,o);
+  const eq=o.eq||equipped(o.char),k=2.16*r/MSPR.body,s=MSPR.size*k,sq=o.sq||0;
   c.save();c.translate(x,y+.95*r);c.rotate(o.tilt||0);c.scale(1+sq,1-sq);c.translate(0,-.95*r);c.lineJoin='round';
-  Object.values(eq).forEach(id=>{const a=ACCBY[id];if(a&&a.back&&ACCD[id]){c.save();c.lineWidth=Math.max(1.5,r*.07);c.strokeStyle=INK;ACCD[id](c,r);c.restore();}});
+  Object.values(eq).forEach(id=>{const a=accBy(id);if(a&&a.back&&accDraw(id)){c.save();c.lineWidth=Math.max(1.5,r*.07);c.strokeStyle=INK;accDraw(id)(c,r);c.restore();}});
   c.drawImage(IMG[pose],-s/2,.95*r-MSPR.foot*k,s,s);
   if(!eq.head&&hasImg('acc_corona')){const cw=.78*r;c.drawImage(IMG.acc_corona,-cw/2,-.78*r-cw,cw,cw);}
-  ['neck','face','head','special'].forEach(kk=>{const id=eq[kk],a=ACCBY[id];if(a&&!a.back&&ACCD[id]){c.save();c.lineWidth=Math.max(1.5,r*.07);c.strokeStyle=INK;ACCD[id](c,r);c.restore();}});
+  ['neck','face','head','special'].forEach(kk=>{const id=eq[kk],a=accBy(id);if(a&&!a.back&&accDraw(id)){c.save();c.lineWidth=Math.max(1.5,r*.07);c.strokeStyle=INK;accDraw(id)(c,r);c.restore();}});
   c.restore();}
 /* Nubes teñidas por zona: se pintan una sola vez y se reutilizan */
 const TINTS={};
@@ -3736,24 +3959,49 @@ const GAMES={catch:G_CATCH,jump:G_JUMP,memo:G_MEMO,fly:G_FLY};
 /* ---------- MENÚ DE JUEGOS + ARMARIO ---------- */
 /* Ilustración de cada juego (img/gm_*.webp) */
 const GILL={catch:'atrapa',jump:'salta',memo:'memo',fly:'vuela'};
-const gIll=id=>`<div class="gi" aria-hidden="true"><img src="img/gm_${GILL[id]}.webp" alt=""></div>`;
+const gIll=id=>isPololo()?`<div class="gi" aria-hidden="true"><canvas data-gch="${id}" width="176" height="176"></canvas></div>`
+  :`<div class="gi" aria-hidden="true"><img src="img/gm_${GILL[id]}.webp" alt=""></div>`;
+/* shortcut: escenas del pololo dibujadas por código hasta que lleguen sus ilustraciones (gm_*_pololo.webp) */
+function drawGch(root){root.querySelectorAll('canvas[data-gch]').forEach(cv=>{const x=cv.getContext('2d'),w=cv.width,k=cv.dataset.gch;x.clearRect(0,0,w,w);
+  if(k==='giova'){drawMochita(x,w/2,w*.62,w*.3,{char:'pololo',happy:true});return;}
+  const big=cv.closest('.jg-feat')?1.12:1,R=w*(k==='jump'?.25:.3)*big,cx=w*.47,cy=w*(k==='jump'?.52:.64);
+  if(k==='jump'){x.fillStyle='#f3ead8';[[-.18,.84,.11],[0,.81,.14],[.18,.84,.1]].forEach(([a,b,c])=>{x.beginPath();x.arc(w*(.47+a),w*b,w*c,0,7);x.fill();});}
+  if(k==='fly'){x.strokeStyle='#d9b25f';x.lineWidth=w*.014;x.beginPath();x.moveTo(cx+R*.7,cy-R*.1);x.quadraticCurveTo(w*.8,w*.32,w*.8,w*.2);x.stroke();ell(x,w*.8,w*.13,w*.11,w*.13,0,'#d9b25f');}
+  drawMochita(x,cx,cy,R,{char:'pololo',happy:true});
+  x.font=`${Math.round(w*.24)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  if(k==='catch')x.fillText('🍓',cx+R*.95,cy+R*.45);if(k==='memo')x.fillText('🃏',cx+R*1.0,cy+R*.45);});}
 const myBest=id=>({catch:S.game.best,jump:S.games.jump.best,memo:S.games.memo.best,fly:S.games.fly.best})[id]||0;
 const recUnit=id=>REC_GAMES.find(r=>r[0]===id)[3];
 function renderGames(){const g=$('gameList');if(!g)return;g.innerHTML='';
   Object.values(GAMES).forEach(G=>{const b=document.createElement('button');b.className='gcard';const v=myBest(G.id);
-    b.innerHTML=`${gIll(G.id)}<div class="gt">${G.title}</div><div class="gb">${v?`${G.id==='memo'?'Mejor':'Récord'}: ${v.toLocaleString('es')}${recUnit(G.id)}`:'Todavía sin jugar'}</div>`;
+    b.innerHTML=`${gIll(G.id)}<div class="gt">${pz(G.title)}</div><div class="gb">${v?`${isPololo()?'':G.id==='memo'?'Mejor: ':'Récord: '}${v.toLocaleString('es')}${recUnit(G.id)}`:'Todavía sin jugar'}</div>`;
     b.onclick=()=>openGame(G.id);g.appendChild(b);});
   /* Destacado: cambia de juego cada día */
   const ids=Object.keys(GAMES),fid=ids[Math.floor(NOW()/864e5)%ids.length],F0=GAMES[fid],fv=myBest(fid);
-  $('jgFeat').innerHTML=`<div class="jf-t"><b>${fv?'¿Superás tu récord?':'¿Probamos uno nuevo?'}</b><span>${F0.title} · ${fv?`Tu mejor marca: ${fv.toLocaleString('es')}${recUnit(fid)}`:'¡Jugá tu primera partida!'}</span>
+  $('jgFeat').innerHTML=`<div class="jf-t"><b>${fv?'¿Superás tu récord?':'¿Probamos uno nuevo?'}</b><span>${pz(F0.title)} · ${fv?`Tu mejor marca: ${fv.toLocaleString('es')}${recUnit(fid)}`:'¡Jugá tu primera partida!'}</span>
     <button class="jf-go" id="jfGo">Jugar →</button></div>${gIll(fid)}`;$('jfGo').onclick=()=>openGame(fid);
+  if(isPololo()){const L=levelOf(myXp());$('jgSub').textContent='Tu próximo récord empieza acá';$('jgLvl').innerHTML=`<b>Nivel ${L.level}</b><i><s style="width:${Math.round(L.into/L.step*100)}%"></s></i><span>${L.into.toLocaleString('es')} / ${L.step.toLocaleString('es')} XP</span>`;
+    $('jgLvl').setAttribute('aria-label',`Nivel ${L.level}: ${L.into} de ${L.step} de experiencia`);drawGch($('s-juego'));}
   $('gTotal').textContent=S.game.total.toLocaleString('es');const sn=$('sndBtn');sn.textContent=S.sound?'🔊':'🔇';sn.setAttribute('aria-pressed',S.sound?'true':'false');
   sn.setAttribute('aria-label',S.sound?'Sonido activado':'Sonido desactivado');
-  const c=$('mochiPrev'),x=c.getContext('2d');c.width=128;c.height=128;x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,64,64);drawMochita(x,32,40,15,{happy:true});
+  const c=$('mochiPrev'),x=c.getContext('2d');c.width=128;c.height=128;x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,64,64);
+  if(isPololo())drawMochita(x,32,42,19,{happy:true});else drawMochita(x,32,40,15,{happy:true});
   renderWardrobe();renderRec();}
-let wcat='head';
+let wcat='head',wcatP='head';
 const WCATS=[['head','Cabeza'],['face','Cara'],['neck','Cuello'],['special','Especial'],['xmas','🎄 Navidad']];
-function renderWardrobe(){const ch=$('wchips');ch.innerHTML='';WCATS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===wcat)b.className='on';b.onclick=()=>{wcat=k;renderWardrobe();};ch.appendChild(b);});
+function renderWardrobe(){
+  /* Armario de Panchito: propio y separado (S.wardrobeP). Sin compras hasta aprobar el catálogo. Lo comprado para Mochita queda intacto. */
+  if(isPololo()){$('wrTitle').textContent='🧢 Armario de Panchito';$('wrSub').textContent='Vista previa: las compras se habilitan en la próxima actualización';
+    const ch=$('wchips');ch.innerHTML='';WCATS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===wcatP)b.className='on';b.onclick=()=>{wcatP=k;renderWardrobe();};ch.appendChild(b);});
+    const g=$('wgrid');g.innerHTML='';
+    ACCP.filter(a=>wcatP==='xmas'?a.x:(a.cat===wcatP&&!a.x)).forEach(a=>{const d=document.createElement('div');d.className='witem';
+      const cvs=document.createElement('canvas');cvs.width=128;cvs.height=128;const x=cvs.getContext('2d');x.setTransform(2,0,0,2,0,0);drawMochita(x,32,43,19,{char:'pololo',eq:{[a.cat]:a.id},happy:true});
+      d.appendChild(cvs);const nm=document.createElement('div');nm.className='wn';nm.textContent=a.n;d.appendChild(nm);
+      const b=document.createElement('button');b.className='soon';b.innerHTML=`🍓 ${a.p.toLocaleString('es')}<small>Muy pronto</small>`;b.setAttribute('aria-disabled','true');
+      b.onclick=()=>toast('🧢 Las compras del armario de Panchito llegan en la próxima actualización');d.appendChild(b);g.appendChild(d);});
+    return;}
+  $('wrTitle').textContent='👗 Armario de Mochita';$('wrSub').textContent='Comprale accesorios con tus frutillas 🍓';
+  const ch=$('wchips');ch.innerHTML='';WCATS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===wcat)b.className='on';b.onclick=()=>{wcat=k;renderWardrobe();};ch.appendChild(b);});
   const g=$('wgrid');g.innerHTML='';const W0=S.wardrobe,eq=W0.equipped;
   ACC.filter(a=>wcat==='xmas'?a.x:(a.cat===wcat&&!a.x)).forEach(a=>{const own=W0.owned.includes(a.id),on=eq[a.cat]===a.id,d=document.createElement('div');d.className='witem'+(on?' eq':'');
     const cvs=document.createElement('canvas');cvs.width=128;cvs.height=128;const x=cvs.getContext('2d');x.setTransform(2,0,0,2,0,0);drawMochita(x,32,40,15,{eq:{[a.cat]:a.id},happy:true});
@@ -3771,11 +4019,12 @@ $('rulesOk').onclick=()=>$('rules').classList.add('hidden');$('rules').onclick=e
    Los récords locales (S.game.best, S.games.*.best) siguen siendo la fuente: se suben cada vez que hay sesión e internet,
    y la base solo los guarda si superan el récord. Si no hay internet, el juego sigue igual y se suben después. */
 const SB_URL='https://bnvehevrlvtfnlhspxvn.supabase.co',SB_KEY='sb_publishable_h63XCeucEhgz3u6QkV1zPQ_UNSIuYzc';
-const SB_TOKEN='sb-bnvehevrlvtfnlhspxvn-auth-token',WHO={giova:'Giova',ari:'Ari'};
+/* En la versión de prueba se usa un servidor simulado (fake-sb.js): nunca toca las cuentas ni los datos reales */
+const SB_TOKEN=TEST?'fragolina_fake_auth':'sb-bnvehevrlvtfnlhspxvn-auth-token',WHO={giova:'Giova',ari:'Ari'};
 let sb=null,sbLoading=null,sbRole=null,recState=null,recBusy=0,recAgain=0,recRetry=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hasSession=()=>{try{return!!localStorage.getItem(SB_TOKEN);}catch(e){return false;}};
-function sbLoad(){if(!sbLoading)sbLoading=import('https://esm.sh/@supabase/supabase-js@2.57.4')
+function sbLoad(){if(!sbLoading)sbLoading=import(TEST?'./fake-sb.js':'https://esm.sh/@supabase/supabase-js@2.57.4')
   .then(m=>{sb=m.createClient(SB_URL,SB_KEY);return sb;}).catch(e=>{sbLoading=null;throw e;});return sbLoading;}
 async function recSync(){
   if(!hasSession()){sbRole=null;recState='login';renderRec();return;}
@@ -3785,8 +4034,11 @@ async function recSync(){
     if(!session){sbRole=null;recState='login';return;}
     if(!sbRole){const r=await sb.rpc('my_role');if(r.error)throw r.error;sbRole=r.data||'none';}
     if(sbRole==='none'){recState='norole';return;}
-    S.season=seasonState(S,seasonId(NOW()));
-    const sent=await pushBests((fn,args)=>sb.rpc(fn,args),S.season.best),toSend=localBests(S.season.best).length;
+    /* Este celular se vincula a una cuenta solo con confirmación. Si es de otra cuenta, no se manda nada desde acá. */
+    if(!S.owner){recState='bind';if(!bindAsked){bindAsked=1;askBind();}return;}
+    if(S.owner!==sbRole){recState='mismatch';return;}
+    seasonNow();
+    const pr=await pushBests((fn,args)=>sb.rpc(fn,args),S.season);pr.late.forEach(([g,v])=>addLate(S.season.id,g,v));
     const{data,error}=await sb.from('fragolina_records').select('season,game,player,score');if(error)throw error;
     S.recCache=data||[];
     /* Premio de las temporadas terminadas: la base decide cuánto y que se cobre una sola vez.
@@ -3795,7 +4047,10 @@ async function recSync(){
     const pz=await sb.from('fragolina_prizes').select('season,amount').eq('player',sbRole);
     if(!pz.error)(pz.data||[]).forEach(p=>{if(p.amount>0&&!S.prizes.includes(p.season)){S.prizes.push(p.season);addFresas(p.amount,0);updHud();SFX.win();
       toast(p.amount>=1000?`🏆 ¡Ganaste ${seasonName(p.season)}! +${p.amount} 🍓`:`🤝 Empate en ${seasonName(p.season)}: +${p.amount} 🍓`);}});
-    save();recState=sent<toSend?'pend':'ok';
+    queueProfile();await outSync();
+    const xt=await sb.rpc('fragolina_xp_totals');
+    if(!xt.error&&Array.isArray(xt.data)){S.xpAll={at:Date.now()};xt.data.forEach(r=>{S.xpAll[r.player]=Number(r.xp)||0;});S.xp={owner:sbRole,total:S.xpAll[sbRole]||0,at:Date.now()};}
+    save();recState=pr.ok<pr.todo||sendable(S.outbox,sbRole,S.owner).length?'pend':'ok';renderMe();
   }catch(e){
     /* sesión vencida: pide entrar de nuevo; cualquier otra cosa se trata como "sin conexión" */
     if(e&&(e.status===401||/jwt|refresh token/i.test(e.message||''))){try{await sb.auth.signOut({scope:'local'});}catch(_){}sbRole=null;recState='login';}
@@ -3808,6 +4063,60 @@ async function recLogin(email,pass){const m=$('recMsg');m.textContent='Entrando�
     if(error){m.textContent=error.status===400?'El correo o la contraseña no coinciden 🙈':'No se pudo entrar. Probá de nuevo en un ratito';return;}
     sbRole=null;recState=null;recSync();
   }catch(e){m.textContent='Parece que no hay internet. Probá cuando vuelva la conexión 📶';}}
+/* ---------- VINCULACIÓN DEL CELULAR Y PENDIENTES ---------- */
+let bindAsked=0;
+const advTotal=()=>Object.values(S.advent||{}).reduce((n,l)=>n+(Array.isArray(l)?l.length:0),0);
+/* Resumen de CANTIDADES que se muestra antes de vincular y se guarda en la base (nunca notas ni códigos) */
+function bindSummary(){return{frutillas:Math.floor(S.game.total||0),notas:S.notes.length,vales:S.vales.length,vales_usados:S.vales.filter(v=>v.used).length,
+  accesorios:S.wardrobe.owned.length,logros:Object.keys(S.ach).length,nivel_atrapa:S.game.bestLevel||1,adviento:advTotal(),
+  partidas_sin_cuenta:S.outbox.filter(e=>e.kind==='xp'&&e.st==='pend'&&!e.owner).length};}
+function askBind(){if(!sbRole||sbRole==='none'||S.owner)return;const b=bindSummary(),n=v=>Number(v).toLocaleString('es');
+  ask(`<div style="font-size:34px">📱</div><b>¿Este progreso es tuyo?</b><br><small>Entraste como <b>${esc(WHO[sbRole])}</b>. Este celular tiene:</small>
+    <span class="bind-sum"><span>🍓 ${n(b.frutillas)} frutillas</span><span>💌 ${n(b.notas)} notas (no se suben)</span><span>🎟️ ${n(b.vales)} vales (${n(b.vales_usados)} usados)</span>
+    <span>🎀 ${n(b.accesorios)} accesorios</span><span>🏅 ${n(b.logros)} logros</span><span>⭐ Nivel ${n(b.nivel_atrapa)} en Atrapa</span><span>🎁 ${n(b.adviento)} cajitas abiertas</span>
+    ${b.partidas_sin_cuenta?`<span>🎮 ${n(b.partidas_sin_cuenta)} partidas jugadas sin cuenta: se suman a ${esc(WHO[sbRole])}</span>`:''}</span>
+    <small>Si es de ${esc(WHO[sbRole==='ari'?'giova':'ari'])}, tocá Cancelar y cerrá la sesión. No se borra nada.</small>`,`Sí, es mío`,doBind);}
+function doBind(){if(!sbRole||sbRole==='none'||S.owner)return;const bind=uuid();
+  S.owner=sbRole;S.deviceId=S.deviceId||uuid();S.bindAt=Date.now();
+  /* Las partidas jugadas sin cuenta en ESTE celular se suman a la cuenta confirmada (el resumen lo decía). Las de otra cuenta no se tocan. */
+  S.outbox.forEach(e=>{if(!e.owner)e.owner=sbRole;});
+  enqueue('bind','bind:'+bind,{bind,device:S.deviceId,summary:bindSummary()},sbRole);
+  if(save())location.reload();}
+/* Desvincular: solo con la sesión del dueño. No borra ni reasigna nada: los pendientes siguen a nombre del dueño
+   y se mandan recién cuando ese dueño vuelva a vincular este celular con su cuenta. */
+function askUnbind(){if(!S.owner||sbRole!==S.owner)return;const n=S.outbox.filter(e=>e.st==='pend'&&e.owner===S.owner).length;
+  $('settings').classList.add('hidden');
+  ask(`<div style="font-size:34px">🔓</div>¿Desvincular este celular de <b>${esc(WHO[S.owner])}</b>?<br><small>No se borra nada.${n?` Tus ${n} pendientes quedan guardados a tu nombre y se envían cuando vuelvas a vincularlo con tu cuenta.`:''}</small>`,
+    'Sí, desvincular',()=>{S.owner='';S.bindAt=0;if(save())location.reload();});}
+const OUTRPC={xp:d=>['fragolina_xp',{p_match:d.match,p_game:d.game,p_score:d.score,p_secs:d.secs}],
+  bind:d=>['fragolina_bind',{p_bind:d.bind,p_device:d.device,p_summary:d.summary}],
+  profile:d=>['fragolina_set_profile',{p_character:d.c,p_highlights:d.h,p_ach_count:d.n}]};
+/* Manda los pendientes de la cuenta de la sesión, de a uno y en orden. Sin conexión: se detiene y reintenta después.
+   Si la base rechaza uno (datos no válidos), queda visible en Ajustes con su motivo y se puede reintentar: nunca se borra. */
+async function outSync(){for(const e of sendable(S.outbox,sbRole,S.owner)){const f=OUTRPC[e.kind];if(!f){e.st='rej';e.why='Tipo desconocido';continue;}
+    let r;try{const[fn,args]=f(e.data);r=await sb.rpc(fn,args);}catch(x){r={error:{message:String(x&&x.message||x),code:''}};}
+    if(!r.error){e.st='ok';e.done=Date.now();if(e.kind==='profile')S.profSent=JSON.stringify(e.data);}
+    else if(r.error.code==='P0001'||r.error.code==='22P02'){e.st='rej';e.why=String(r.error.message||'').slice(0,120);}
+    else break;
+    save();}
+  /* Los enviados se guardan un tiempo como registro; los pendientes y rechazados, siempre */
+  const ok=S.outbox.filter(e=>e.st==='ok');if(ok.length>40){const drop=new Set(ok.slice(0,ok.length-40));S.outbox=S.outbox.filter(e=>!drop.has(e));}}
+/* Perfil compartido: solo personaje, logros destacados (los 3 últimos) y cuántos logros tiene. Nada de notas, vales ni copias. */
+function profileData(){const h=Object.entries(S.ach).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).filter(id=>/^[a-z0-9_]{1,24}$/.test(id));
+  return{c:myChar(),h,n:Math.min(500,Object.keys(S.ach).length)};}
+function queueProfile(){if(!S.owner)return;const d=profileData(),k=JSON.stringify(d);if(k===S.profSent)return;
+  if(S.outbox.some(e=>e.kind==='profile'&&e.st==='pend'&&e.owner===S.owner&&JSON.stringify(e.data)===k))return;
+  /* un perfil nuevo reemplaza al pendiente anterior (es el mismo dato, más nuevo; no es una ganancia) */
+  S.outbox=S.outbox.filter(e=>!(e.kind==='profile'&&e.st==='pend'&&e.owner===S.owner));enqueue('profile','profile:'+uuid(),d,S.owner);}
+/* Experiencia: la confirmada por la base + la de partidas que todavía no llegaron */
+const myXpPend=()=>pendingXp(S.outbox,S.owner);
+const myXp=()=>(S.xp&&S.xp.owner===S.owner&&S.owner?S.xp.total:0)+myXpPend();
+const myLevel=()=>levelOf(myXp()).level;
+/* Temporada del mes: al cambiar de mes, lo que no llegó a la base queda "fuera de la copa" y nunca pasa al mes nuevo */
+function addLate(season,g,v){let l=S.seasonLate.find(x=>x.season===season);if(!l)S.seasonLate.push(l={season,best:{}});
+  if(recBetter(g,v,l.best[g]))l.best[g]=v;}
+function seasonNow(){const r=seasonRoll(S,seasonId(NOW()),S.owner,S.recCache);
+  if(r.late)Object.entries(r.late.best).forEach(([g,v])=>addLate(r.late.season,g,v));S.season=r.season;return S.season;}
 async function recLogout(){try{await sbLoad();await sb.auth.signOut({scope:'local'});}catch(e){}sbRole=null;recState='login';renderRec();}
 function renderRec(){const b=$('recBody');if(!b)return;
   $('jgHi').textContent=sbRole&&WHO[sbRole]?`¡A jugar, ${WHO[sbRole]}!`:'¡A jugar!';$('recTitle').textContent=`🏆 La copa de ${seasonName(seasonId(NOW())).split(' ')[0]}`;
@@ -3818,6 +4127,12 @@ function renderRec(){const b=$('recBody');if(!b)return;
       <button class="btn btn-rose" type="submit">Entrar</button><div class="rec-note" id="recMsg"></div></form>`;
     $('recForm').onsubmit=e=>{e.preventDefault();recLogin($('recMail').value.trim(),$('recPass').value);};return;}
   if(recState==='norole'){b.innerHTML=`<div class="sub">Esta app es solo de Giova y Ari 💗</div><button class="small-btn" id="recOut">Cerrar sesión</button>`;$('recOut').onclick=recLogout;return;}
+  if(recState==='bind'){b.innerHTML=`<div class="sub">Entraste como <b>${esc(WHO[sbRole]||'')}</b>. Antes de compartir récords y experiencia, confirmá que este celular es tuyo.</div>
+      <div class="row-btns"><button class="btn btn-rose" id="recBind">📱 Vincular este celular</button><button class="small-btn" id="recOut">Cerrar sesión</button></div>`;
+    $('recBind').onclick=askBind;$('recOut').onclick=recLogout;return;}
+  if(recState==='mismatch'){b.innerHTML=`<div class="sub">Este celular está vinculado a <b>${esc(WHO[S.owner]||'')}</b> y entraste como <b>${esc(WHO[sbRole]||'')}</b>.
+      No se envía nada de este celular a tu cuenta. Cerrá la sesión y entrá con la cuenta de ${esc(WHO[S.owner]||'')}.</div><button class="small-btn" id="recOut">Cerrar sesión</button>`;
+    $('recOut').onclick=recLogout;return;}
   const cur=seasonId(NOW()),all=S.recCache||[],rows=all.filter(x=>(x.season||cur)===cur);
   /* Temporadas anteriores, de la más nueva a la más vieja */
   const past=[...new Set(all.map(x=>x.season).filter(s=>s&&s<cur))].sort().reverse().map(s=>{const r=seasonResult(all.filter(x=>x.season===s));
@@ -3825,20 +4140,23 @@ function renderRec(){const b=$('recBody');if(!b)return;
     return`<div class="rec-past"><span>${esc(seasonName(s))}</span><b>${t}</b></div>`;}).join('');
   const res=seasonResult(rows),score=(g,p)=>{const r=rows.find(x=>x.game===g&&x.player===p);return r?Number(r.score).toLocaleString('es')+esc(u0(g)):'Sin jugar';},u0=g=>recUnit(g);
   $('rulesHist').innerHTML=past?`<div class="rec-hist"><div class="rec-t">📜 Copas anteriores</div>${past}</div>`:'';
-  const av=p=>`<div class="jc-p ${p}"><img src="img/${p==='ari'?'avatar_ari':'mochita_feliz'}.webp" alt=""><br><b>${esc(WHO[p])}</b></div>`;
+  const av=p=>`<button class="jc-p ${p}" data-prof="${p}" aria-label="Ver el perfil de ${esc(WHO[p])}">${p==='giova'?'<canvas data-gch="giova" width="116" height="116"></canvas>':'<img src="img/avatar_ari.webp" alt="">'}<br><b>${esc(WHO[p])}</b></button>`;
+  const late=(S.seasonLate||[]).slice().sort((x,y)=>x.season<y.season?1:-1).map(l=>`<div class="rec-late">📦 No llegaron a la copa de ${esc(seasonName(l.season))}: `+
+    Object.entries(l.best).map(([g,v])=>`${esc(pz(REC_GAMES.find(r=>r[0]===g)[2]))} ${Number(v).toLocaleString('es')}${esc(recUnit(g))}`).join(' · ')+`</div>`).join('');
   b.innerHTML=`<div class="jc-vs">${av('giova')}<div class="jc-sc" aria-label="Juegos ganados: ${WHO.giova} ${res.giova}, ${WHO.ari} ${res.ari}">${res.giova} – ${res.ari}</div>${av('ari')}</div>
     <div class="jc-cap">Juegos en los que va ganando cada uno</div>
     <div class="jc-tb"><div class="hd">Juego</div><div class="hd n">${WHO.giova}</div><div class="hd n">${WHO.ari}</div>`+
     REC_GAMES.map(([g,ic,t])=>{const w=recWinner(g,rows);
-      return`<div class="g"><span aria-hidden="true">${ic}</span><span>${esc(t)}</span></div><div class="n${w==='giova'?' w':''}"><i>${score(g,'giova')}</i></div><div class="n${w==='ari'?' w':''}"><i>${score(g,'ari')}</i></div>`;}).join('')+
-    `</div><div class="jc-prize"><span>🎁 Premio: 1.000 🍓</span><button class="jc-rules" id="recRules">Ver reglas</button></div>`+
+      return`<div class="g"><span aria-hidden="true">${ic}</span><span>${esc(pz(t))}</span></div><div class="n${w==='giova'?' w':''}"><i>${score(g,'giova')}</i></div><div class="n${w==='ari'?' w':''}"><i>${score(g,'ari')}</i></div>`;}).join('')+
+    `</div><div class="jc-prize"><span>🎁 Premio: 1.000 🍓</span><button class="jc-rules" id="recRules">Ver reglas</button></div>`+late+
     `<div class="rec-note">${recState==='off'?'📶 Sin conexión: estos son los últimos récords que vimos. Los tuyos se suben cuando vuelva internet. ':recState==='pend'?'⏳ Algún récord tuyo todavía no se subió. Lo vuelvo a intentar en un ratito. ':recState?'':'Actualizando… '}${recState==='ok'||recState==='off'||recState==='pend'?'<button class="small-btn" id="recOut" style="margin-left:4px">Cerrar sesión</button>':''}</div>`;
   $('recRules').onclick=()=>{$('rules').classList.remove('hidden');$('rulesOk').focus();};
+  b.querySelectorAll('[data-prof]').forEach(x=>x.onclick=()=>openProfile(x.dataset.prof));drawGch(b);
   const o=$('recOut');if(o)o.onclick=recLogout;}
 window.addEventListener('online',()=>{if(hasSession())recSync();});
 /* Guarda el puntaje de la partida en la temporada del mes. Devuelve true si mejoró (hay que subirlo). */
-function seasonGame(){const score={catch:()=>C.score,jump:()=>G_JUMP.meters(),memo:()=>M.moves,fly:()=>F.passed}[cur.id]();
-  const s=seasonState(S,seasonId(NOW())),before=s.best[cur.id];S.season=seasonAdd(s,cur.id,score);return S.season.best[cur.id]!==before;}
+function seasonGame(){const score=matchScore();
+  const s=seasonNow(),before=s.best[cur.id];seasonAdd(s,cur.id,score);return s.best[cur.id]!==before;}
 
 /* ---------- COLORES ----------
    pink=fondo principal · pink2=bordes suaves · rose/roseD=acento · lav/peach=manchas del fondo
@@ -3852,18 +4170,31 @@ const THEMES={
   marron: {n:'Marrón', e:'☕',m:'cálido como un cafecito', ink:'#33241a',pink:'#ead9c8',pink2:'#d6bca2',rose:'#a47551',roseD:'#7f5539',lav:'#f2e6da',peach:'#f6e2cc',cream:'#fbf6f0',tint:'#f5ebe0',muted:'#74604f'},
   violeta:{n:'Violeta',e:'🔮',m:'mágico como un atardecer',              ink:'#271c3a',pink:'#e3d5f5',pink2:'#c9b0ec',rose:'#9b6fd0',roseD:'#7a4fb0',lav:'#f3dcef',peach:'#dde3fa',cream:'#faf6ff',tint:'#efe6fa',muted:'#6d5d80'},
   naranja:{n:'Naranja',e:'🍊',m:'alegre como una mandarina',     ink:'#3a2416',pink:'#fde0c8',pink2:'#f8c49b',rose:'#e47a36',roseD:'#bf5c1d',lav:'#fff0c9',peach:'#ffd9d0',cream:'#fff8f2',tint:'#fff0e4',muted:'#80614c'}};
+/* Temas del modo pololo: independientes de los de Ari (S.themeG no pisa S.theme) */
+const THEMES_G={
+  dorado:   {n:'Dorado',   e:'✨',m:'elegante como una noche de fiesta',a:'#d9b25f',a2:'#b8903f',al:'#e8c77d'},
+  plata:    {n:'Plata',    e:'🌙',m:'sereno como la luna',             a:'#c9ccd1',a2:'#9aa0a8',al:'#e2e4e8'},
+  cobre:    {n:'Cobre',    e:'🔥',m:'cálido como un fogón',            a:'#d08b5b',a2:'#a8643a',al:'#e6a77c'},
+  esmeralda:{n:'Esmeralda',e:'🌲',m:'tranquilo como un bosque',        a:'#5fbf8f',a2:'#3d8f66',al:'#8fd8b2'},
+  zafiro:   {n:'Zafiro',   e:'🌌',m:'profundo como el cielo de noche', a:'#6f9bd9',a2:'#4a74b0',al:'#9cbbe8'},
+  vino:     {n:'Vino',     e:'🍷',m:'intenso como un buen tinto',      a:'#c96b7c',a2:'#9c4556',al:'#dc97a4'}};
+/* Cada tema del pololo se arma sobre la misma base negra; solo cambia el acento */
+for(const t of Object.values(THEMES_G))Object.assign(t,{ink:'#f3ead8',pink:'#0f0e0d',pink2:t.a2,rose:t.a,roseD:t.a2,lav:'#2a2724',peach:'#24221f',cream:'#0f0e0d',tint:'#24221f',muted:'#b8ad99'});
+const TH=()=>isPololo()?THEMES_G:THEMES,themeKey=()=>isPololo()?(THEMES_G[S.themeG]?S.themeG:'dorado'):(THEMES[S.theme]?S.theme:'rosa');
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;};
-function applyTheme(k){setTimeout(()=>{try{drawWheel()}catch(e){}},0);const t=THEMES[k]||THEMES.rosa,r=document.documentElement.style;
+function applyTheme(k){setTimeout(()=>{try{drawWheel()}catch(e){}},0);const t=TH()[k]||TH()[themeKey()],r=document.documentElement.style;
   r.setProperty('--pink',t.pink);r.setProperty('--pink2',t.pink2);r.setProperty('--rose',t.rose);r.setProperty('--rose-d',t.roseD);
   r.setProperty('--lav',t.lav);r.setProperty('--peach',t.peach);r.setProperty('--cream',t.cream);r.setProperty('--tint',t.tint);r.setProperty('--muted',t.muted);r.setProperty('--ink',t.ink||'#1c1418');r.setProperty('--ink2',t.ink||'#2b2026');
+  if(t.a){r.setProperty('--pg-gold',t.a);r.setProperty('--pg-gold2',t.a2);r.setProperty('--pg-goldl',t.al);r.setProperty('--pg-line',rgba(t.a,.45));
+    r.setProperty('--gold',t.a);r.setProperty('--gold-l',t.al);r.setProperty('--gold-d',t.a2);}
   r.setProperty('--overlay',rgba(t.tint,.9));r.setProperty('--shadow',rgba(t.roseD,.35));r.setProperty('--shadow2',rgba(t.roseD,.15));
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',t.pink);}
-function renderThemes(){const g=$('themes');g.innerHTML='';const cur=THEMES[S.theme]?S.theme:'rosa';
-  Object.entries(THEMES).forEach(([k,t])=>{const b=document.createElement('button');b.className='sw'+(k===cur?' on':'');
+function renderThemes(){const g=$('themes');g.innerHTML='';const cur=themeKey();
+  Object.entries(TH()).forEach(([k,t])=>{const b=document.createElement('button');b.className='sw'+(k===cur?' on':'');
     b.innerHTML=`<span class="dot" style="background:linear-gradient(135deg,${t.pink} 0%,${t.rose} 60%,${t.roseD} 100%)"></span>${t.n}${k===cur?'<span class="ck">✦</span>':''}`;
-    b.onclick=()=>{S.theme=k;if(!S.colors.includes(k))S.colors.push(k);save();applyTheme(k);renderThemes();toast(`${t.e} Color de hoy: ${t.n}`);};g.appendChild(b);});
-  const t=THEMES[cur];$('mood').innerHTML=`Color de hoy<b>${t.n} ${t.e}</b><small style="display:block;margin-top:4px;color:var(--pink2)">${t.m}</small>`;}
-applyTheme(S.theme);renderThemes();
+    b.onclick=()=>{const ck=isPololo()?'g_'+k:k;if(isPololo())S.themeG=k;else S.theme=k;if(!S.colors.includes(ck))S.colors.push(ck);save();applyTheme(k);renderThemes();toast(`${t.e} Color de hoy: ${t.n}`);};g.appendChild(b);});
+  const t=TH()[cur];$('mood').innerHTML=`Color de hoy<b>${t.n} ${t.e}</b><small style="display:block;margin-top:4px;color:var(--pink2)">${t.m}</small>`;}
+applyTheme(themeKey());renderThemes();
 
 
 /* ---------- JUNTOS DESDE ---------- */
@@ -3892,7 +4223,7 @@ function drawWheel(){const c=$('wheel'),x=c.getContext('2d'),R=280,n=SEG.length,
   for(let i=0;i<n;i++){x.beginPath();x.moveTo(R,R);x.arc(R,R,R-2,-Math.PI/2+i*a,-Math.PI/2+(i+1)*a);x.closePath();x.fillStyle=cssVar(SEG_COL[i]);x.fill();
     x.strokeStyle='#d4af37';x.lineWidth=4;x.stroke();
     x.save();x.translate(R,R);x.rotate(-Math.PI/2+(i+.5)*a+Math.PI/2);x.textAlign='center';
-    const dark=SEG_COL[i]==='var(--rose)'||SEG_COL[i]==='var(--gold)';x.fillStyle=dark?'#fff':'#1c1418';
+    const dark=SEG_COL[i]==='var(--rose)'||SEG_COL[i]==='var(--gold)';x.fillStyle=isPololo()?(dark?'#1a1610':'#f3ead8'):(dark?'#fff':'#1c1418');
     if(SEG[i].f){x.font='54px sans-serif';x.fillText('💌',0,-R+100);}
     else{x.font='800 46px Quicksand,sans-serif';x.fillText(SEG[i].v,0,-R+92);x.font='34px sans-serif';x.fillText('🍓',0,-R+140);}
     x.restore();}
@@ -3924,25 +4255,25 @@ const ACH=[
  ['vaso1','💧','Primer vasito','Tomá tu primer vaso',()=>totalGlasses(),1,10],
  ['meta1','👑','Meta cumplida','Cumplí la meta de agua',goalDays,1,20],
  ['racha7','🔥','Semana hidratada','7 días seguidos cumpliendo',()=>streak(),7,100],
- ['agua30','🧜‍♀️','Sirenita','30 días con la meta cumplida',goalDays,30,300],
+ ['agua30',gx('🧜‍♀️','🧜‍♂️'),gx('Sirenita','Tritón'),'30 días con la meta cumplida',goalDays,30,300],
  ['nota1','💌','Primera notita','Guardá tu primera nota',()=>S.notes.length,1,10],
  ['nota25','📚','Diario de amor','Tené 25 notas guardadas',()=>S.notes.length,25,100],
  ['fresa1','🍓','Primera frutilla','Atrapá tu primera frutilla',()=>S.game.caught||0,1,5],
  ['fresa500','🧺','Canasta llena','Atrapá 500 frutillas',()=>S.game.caught||0,500,100],
- ['fresa5k','🍰','Reina de las frutillas','Atrapá 5.000 frutillas',()=>S.game.caught||0,5000,500],
+ ['fresa5k','🍰',gx('Reina de las frutillas','Rey de las frutillas'),'Atrapá 5.000 frutillas',()=>S.game.caught||0,5000,500],
  ['lv5','⭐','Nivel 5','Llegá al nivel 5',()=>S.game.bestLevel||1,5,50],
  ['lv10','🌟','Nivel 10','Llegá al nivel 10',()=>S.game.bestLevel||1,10,200],
  ['lv15','💫','Leyenda','Llegá al nivel 15',()=>S.game.bestLevel||1,15,500],
  ['jugar50','🎮','Gamer','Jugá 50 partidas',()=>S.game.plays||0,50,100],
  ['canje1','🎟️','Primer canje','Canjeá tu primer premio',()=>S.vales.length,1,50],
  ['ruleta30','🎰','Fiel a la ruleta','Girá la ruleta 30 días',()=>S.spin.days||0,30,200],
- ['jackpot','🍀','Suertuda','Sacá 100 en la ruleta',()=>S.spin.jackpot?1:0,1,50],
- ['colores','🌈','Camaleona','Probá 4 colores distintos',()=>S.colors.length,4,30],
+ ['jackpot','🍀',gx('Suertuda','Suertudo'),'Sacá 100 en la ruleta',()=>S.spin.jackpot?1:0,1,50],
+ ['colores','🌈',gx('Camaleona','Camaleón'),'Probá 4 colores distintos',()=>S.colors.length,4,30],
  ['cumple','💞','Cumplemes','Entrá un día 14',()=>S.cumpleCount||0,1,50],
  ['dorada','✨','Frutilla dorada','Atrapá una frutilla dorada',()=>S.game.gold||0,1,20],
  ['salta100','☁️','Hasta las nubes','Llegá a 100 m en Mochita salta',()=>S.games.jump.best||0,100,100],
  ['memo','🃏','Memoria de elefante','Memotest en 12 movimientos o menos',()=>S.games.memo.best&&S.games.memo.best<=12?1:0,1,100],
- ['vuela20','🎈','Pilota de globo','Pasá 20 columnas en Mochita vuela',()=>S.games.fly.best||0,20,100],
+ ['vuela20','🎈',gx('Pilota de globo','Piloto de globo'),'Pasá 20 columnas en Mochita vuela',()=>S.games.fly.best||0,20,100],
  ['armario1','🎀','Mochita a la moda','Comprale su primer accesorio',()=>S.wardrobe.owned.length,1,30],
  ['adviento','🎄','Espíritu navideño','Abrí las 24 cajitas del adviento',()=>advCount(),24,500],
  ['aniv','💍','Un año juntos','Abrí la sorpresa del aniversario',()=>Object.keys(S.anniv||{}).filter(k=>k[0]==='a').length,1,100]];
@@ -3952,6 +4283,47 @@ function checkAch(){if(achBusy||!S.ach)return;achBusy=true;const news=[];
   achBusy=false;
   news.forEach((t,i)=>setTimeout(()=>{toast(t);try{SFX.level()}catch(e){}if(typeof updHud==='function')updHud();},900+i*2000));}
 let ACHF='todos';
+/* ---------- PERFIL ---------- */
+function drawChar(id,ch,scale){const c=$(id);if(!c)return;const x=c.getContext('2d'),w=c.width;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,w);
+  drawMochita(x,w/2,w*.62,w*.24*(scale||1),{char:ch,eq:ch===myChar()?undefined:{},happy:true});}
+function renderMe(){if(!$('meCard'))return;const own=S.owner,xp=myXp(),L=levelOf(xp),pend=myXpPend();
+  $('meName').textContent=own?WHO[own]:'Este celular';$('meLvl').textContent=`Nivel ${L.level} · ${rankOf(L.level)}`;
+  $('meBar').style.width=Math.round(L.into/L.step*100)+'%';
+  $('meXp').textContent=`${L.into.toLocaleString('es')} / ${L.step.toLocaleString('es')} de experiencia`+(pend?` · +${pend.toLocaleString('es')} por sincronizar`:'')+(own?'':' · Vinculalo en Juego');
+  const peer=own==='giova'?'ari':own==='ari'?'giova':null,pb=$('mePeer');pb.classList.toggle('hidden',!peer);if(peer){pb.textContent=`Ver el perfil de ${WHO[peer]}`;pb.onclick=()=>openProfile(peer);}
+  $('meMine').classList.toggle('hidden',!own);$('meMine').onclick=()=>openProfile(own);
+  drawChar('meCv',myChar());}
+const ago=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/6e4));return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`;};
+/* Se actualiza al abrirlo. Sin conexión muestra lo último que se vio, con la fecha. Cada uno solo puede modificar su propio perfil. */
+async function openProfile(p){if(!WHO[p])return;$('prof').classList.remove('hidden');$('pfOk').focus();showProfile(p,S.peer[p],'Actualizando…');
+  let st='';try{if(!hasSession()||!sbRole||S.owner!==sbRole)throw 0;await sbLoad();
+    const[xt,pf,rc,pz]=await Promise.all([sb.rpc('fragolina_xp_totals'),sb.from('fragolina_profiles').select('player,character,highlights,ach_count,updated_at').eq('player',p),
+      sb.from('fragolina_records').select('season,game,player,score').eq('player',p),sb.from('fragolina_prizes').select('season,player,amount').eq('player',p)]);
+    if(xt.error||pf.error||rc.error||pz.error)throw 0;
+    const row=(xt.data||[]).find(r=>r.player===p);
+    S.peer[p]={xp:row?Number(row.xp)||0:0,prof:(pf.data||[])[0]||null,rec:rc.data||[],prizes:pz.data||[],at:Date.now()};save();
+  }catch(e){st=S.peer[p]?`📶 Sin conexión: datos de ${ago(S.peer[p].at)}`:(S.owner&&sbRole===S.owner?'📶 Sin conexión y todavía sin datos guardados':'Entrá con tu cuenta en Juego para ver los perfiles');}
+  showProfile(p,S.peer[p],st);}
+/* En un perfil, los nombres siguen a su dueño (Panchito / Mochita, logros en femenino o masculino), no a quién lo mira */
+const ACH_G={agua30:[['🧜‍♀️','Sirenita'],['🧜‍♂️','Tritón']],fresa5k:[['🍰','Reina de las frutillas'],['🍰','Rey de las frutillas']],
+  jackpot:[['🍀','Suertuda'],['🍀','Suertudo']],colores:[['🌈','Camaleona'],['🌈','Camaleón']],vuela20:[['🎈','Pilota de globo'],['🎈','Piloto de globo']]};
+const achFor=(a,p)=>{const g=ACH_G[a[0]];return g?g[p==='giova'?1:0]:[a[1],a[2]];};
+function showProfile(p,d,st){const mine=p===S.owner,ch=p==='giova'?'pololo':'mochita',cur=seasonId(NOW());d=d||{};
+  const gname=t=>p==='giova'?String(t).replace(/Mochita/g,'Panchito'):t;
+  const xp=mine?myXp():(d.xp||0),L=levelOf(xp);
+  $('pfName').textContent=WHO[p];$('pfLvl').textContent=`Nivel ${L.level} · ${rankOf(L.level)}`;$('pfBar').style.width=Math.round(L.into/L.step*100)+'%';
+  const rows=(d.rec||[]).filter(r=>r.season===cur),hl=((d.prof&&d.prof.highlights)||[]).map(id=>ACH.find(a=>a[0]===id)).filter(Boolean);
+  const won=(d.prizes||[]).filter(x=>x.amount>=1000).length,tie=(d.prizes||[]).filter(x=>x.amount===500).length;
+  $('pfBody').innerHTML=`<div class="pf-t">🏆 Copa de ${esc(seasonName(cur).split(' ')[0])}</div><div class="pf-g">`+
+    REC_GAMES.map(([g,ic,t,u])=>{const r=rows.find(x=>x.game===g);return`<span>${ic} ${esc(gname(t))}</span><b>${r?Number(r.score).toLocaleString('es')+esc(u):'Sin jugar'}</b>`;}).join('')+`</div>`+
+    (mine?`<div class="pf-t">📱 Récords en este celular</div><div class="pf-g">`+REC_GAMES.map(([g,ic,t,u])=>{const v=myBest(g),ok=g==='memo'?v>=8:v>0;
+      return`<span>${ic} ${esc(gname(t))}</span><b>${ok?Number(v).toLocaleString('es')+esc(u):'Sin marca'}</b>`;}).join('')+`</div>`:'')+
+    `<div class="pf-t">👑 Copas</div><div class="pf-s">${won} ${won===1?'ganada':'ganadas'} · ${tie} ${tie===1?'empate':'empates'}</div>`+
+    `<div class="pf-t">🏅 Logros${d.prof?` · ${Number(d.prof.ach_count)||0}`:''}</div><div class="pf-s">${hl.length?hl.map(a=>{const[e,n]=achFor(a,p);return`${e} ${esc(n)}`;}).join(' · '):'Todavía sin logros destacados'}</div>`;
+  $('pfState').textContent=st||(d.prof?`Perfil actualizado ${ago(Date.parse(d.prof.updated_at))}`:d.at?'Todavía no compartió su perfil':'');
+  drawChar('pfCv',ch);}
+$('pfOk').onclick=()=>$('prof').classList.add('hidden');
+$('prof').onclick=e=>{if(e.target.id==='prof')$('prof').classList.add('hidden');};
 function renderAch(){const g=$('achs');g.innerHTML='';let on=0;
   const rows=ACH.map(([id,e,n,d,f,goal,rw])=>{const done=!!S.ach[id];if(done)on++;let v=0;try{v=Math.min(goal,f()||0);}catch(_){}return{e,n,d,goal,rw,done,v,r:done?2:v/goal};});
   rows.sort((a,b)=>a.done-b.done||(b.r-a.r));
@@ -3988,25 +4360,33 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.ser
 
 /* ---------- COPIA DE SEGURIDAD ---------- */
 const BK_PREFIX='FRAGOLINA1:';
-function exportCode(){return BK_PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(S))));}
+/* Las copias hechas en la versión de prueba llevan una marca y la app real las rechaza: así datos o premios ficticios nunca entran a la app de ella */
+function exportCode(){return BK_PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(TEST?{...S,_prueba:1}:S))));}
 function parseCode(t){t=(t||'').trim().replace(/\s+/g,'');if(!t.startsWith(BK_PREFIX))throw 0;
   const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(BK_PREFIX.length)))));
   /* Revisa lo que después se dibuja, así una copia rota o manipulada no rompe la app ni mete HTML */
   const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),list=(x,f)=>x===undefined||(Array.isArray(x)&&x.every(f)),txt=x=>typeof x==='string'&&!/[<>]/.test(x);
   if(!obj(d)||!obj(d.game)||!obj(d.water))throw 0;
+  if(d._prueba&&!TEST)throw 'prueba';
   if(d.game.total!==undefined&&!(Number.isFinite(d.game.total)&&d.game.total>=0))throw 0;
   if(!list(d.notes,n=>obj(n)&&typeof n.t==='string')||!list(d.vales,v=>obj(v)&&txt(v.e)&&txt(v.t)&&txt(v.code)))throw 0;
   if(obj(d.spin))delete d.spin.lastTxt;/* es solo el cartel de la ruleta de hoy */
+  const who=x=>x===undefined||x===''||x==='giova'||x==='ari';
+  if(!who(d.owner)||!list(d.outbox,e=>obj(e)&&typeof e.id==='string'&&e.id.length<=80&&['xp','bind','profile'].includes(e.kind)&&who(e.owner)&&['pend','ok','rej'].includes(e.st)&&obj(e.data)))throw 0;
   return d;}
 $('bkCopy').onclick=async()=>{save();const code=exportCode();$('bkText').value=code;let ok=false;
   try{await navigator.clipboard.writeText(code);ok=true;}catch(e){}
   if(!ok){try{$('bkText').select();ok=document.execCommand('copy');}catch(e){}}
   $('bkMsg').textContent=ok?'✅ ¡Copiado! Ahora pegalo en el otro navegador':'Mantené presionado el código de arriba y copialo a mano';};
-$('bkRestore').onclick=()=>{let d;try{d=parseCode($('bkText').value);}catch(e){$('bkMsg').textContent='🙈 Ese código no es válido';return;}
+$('bkRestore').onclick=()=>{let d;try{d=parseCode($('bkText').value);}catch(e){$('bkMsg').textContent=e==='prueba'?'🧪 Esa copia es de la versión de prueba: acá no se puede restaurar':'🙈 Ese código no es válido';return;}
   const n=(d.game.total||0).toLocaleString('es');
   $('settings').classList.add('hidden');/* si no, Ajustes tapa la confirmación */
-  ask(`<div style="font-size:36px">♻️</div>¿Restaurar tus datos?<br><small>${n} 🍓 · ${(d.notes||[]).length} notas · ${(d.vales||[]).length} vales · ${Object.keys(d.ach||{}).length} logros</small><br><small style="color:var(--rose-d)">Reemplaza lo que hay en este navegador</small>`,'Sí, restaurar',()=>{
-    d=merge(d,def);try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){toast('⚠️ No se pudo restaurar: no hay lugar para guardar');return;}S=d;mem=d;location.reload();});};
+  const ow=d.owner||'',chg=ow!==S.owner;
+  ask(`<div style="font-size:36px">♻️</div>¿Restaurar tus datos?<br><small>${n} 🍓 · ${(d.notes||[]).length} notas · ${(d.vales||[]).length} vales · ${Object.keys(d.ach||{}).length} logros</small><br><small style="color:var(--rose-d)">Reemplaza lo que hay en este navegador</small>`+
+    (chg?`<br><small>Esta copia es ${ow?'de <b>'+esc(WHO[ow])+'</b>':'de antes de vincular'}: el celular va a quedar ${ow?'vinculado a '+esc(WHO[ow]):'sin vincular y te va a pedir confirmar de nuevo'}.</small>`:''),'Sí, restaurar',()=>{
+    d=merge(d,def);
+    /* Los pendientes que había en este celular no se pierden: se suman a los de la copia (cada uno con su cuenta y su id) */
+    const ids=new Set(d.outbox.map(e=>e.id));S.outbox.forEach(e=>{if(!ids.has(e.id))d.outbox.push(e);});try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){toast('⚠️ No se pudo restaurar: no hay lugar para guardar');return;}S=d;mem=d;location.reload();});};
 /* ---------- TEMPORADAS: NAVIDAD Y ANIVERSARIO ---------- */
 function isXmas(d){d=d||NOW();return d.getMonth()===11;}
 function isAnniv(d){d=d||NOW();return d.getMonth()===1&&d.getDate()>=14&&d.getDate()<=18;}
@@ -4065,12 +4445,19 @@ if(TEST){const b=document.createElement('button');b.id='testBtn';b.textContent='
   <div class="tp-row"><button data-d="">Hoy real</button><button data-d="2026-12-01">1 dic</button><button data-d="2026-12-14">14 dic</button><button data-d="2026-12-24">24 dic</button><button data-d="2026-12-25">25 dic</button><button data-d="2026-12-31">31 dic</button><button data-d="2027-01-01">1 ene</button>
   <button data-d="2027-02-14">14 feb</button><button data-d="2027-02-18">18 feb</button></div>
   <div class="tp-row"><button id="tpF">+5.000 🍓</button><button id="tpL">Nivel 12</button><button id="tpR">Borrar datos de prueba</button></div>
-  <div class="tp-row"><button id="tpC">Ver colisiones: no</button></div><small>Verde = donde se puede pisar/atrapar · rojo = Mochita · naranja = resorte</small>`;document.body.appendChild(p);
+  <div class="tp-row"><button id="tpC">Ver colisiones: no</button></div><small>Verde = donde se puede pisar/atrapar · rojo = Mochita · naranja = resorte</small>
+  <small>Servidor simulado (no toca las cuentas reales). Correo con "giova" o "ari", cualquier contraseña.</small>
+  <div class="tp-row"><button id="tpOff">Sin conexión: no</button><button id="tpLose">Perder la próxima respuesta</button><button id="tpCal">Copiar calibración</button><button id="tpSrv">Borrar servidor simulado</button></div>`;document.body.appendChild(p);
   b.onclick=()=>p.classList.toggle('hidden');
   const showD=()=>{$('testDate').textContent='Fecha de la app: '+NOW().toLocaleDateString('es')+(SIMOFF?' (simulada)':'');};showD();
   p.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const v=x.dataset.d;if(!v)SIMOFF=0;else{const[y,m,d]=v.split('-').map(Number),n=new Date();SIMOFF=new Date(y,m-1,d,n.getHours(),n.getMinutes(),n.getSeconds())-n;}
     lastDay=dkey(NOW());refreshAll();tickTogether();renderRec();showD();toast('📅 '+NOW().toLocaleDateString('es'));});
   $('tpF').onclick=()=>{S.game.total+=5000;save();updHud();renderGames();renderShop();toast('+5.000 🍓');};
+  const fk=k=>localStorage.getItem('fragolina_fake_'+k)==='1',showOff=()=>{$('tpOff').textContent='Sin conexión: '+(fk('off')?'sí':'no');};showOff();
+  $('tpOff').onclick=()=>{localStorage.setItem('fragolina_fake_off',fk('off')?'0':'1');showOff();if(!fk('off'))recSync();};
+  $('tpLose').onclick=()=>{localStorage.setItem('fragolina_fake_lose','1');toast('La próxima respuesta se pierde');};
+  $('tpCal').onclick=async()=>{const t=localStorage.getItem('fragolina_calib')||'[]';try{await navigator.clipboard.writeText(t);toast(`📋 ${JSON.parse(t).length} partidas copiadas`);}catch(e){prompt('Copiá esto',t);}};
+  $('tpSrv').onclick=()=>ask('¿Borrar el <b>servidor simulado</b>?','Borrar',()=>{['fragolina_fake_srv','fragolina_fake_auth'].forEach(k=>localStorage.removeItem(k));location.reload();});
   $('tpC').onclick=()=>{window.SHOWCOL=!window.SHOWCOL;$('tpC').textContent='Ver colisiones: '+(window.SHOWCOL?'sí':'no');};
   $('tpL').onclick=()=>{S.game.bestLevel=Math.max(12,S.game.bestLevel||1);save();renderShop();toast('Nivel 12 desbloqueado');};
   $('tpR').onclick=()=>ask('¿Borrar todos los datos de <b>esta versión de prueba</b>?','Borrar',()=>{S=merge({},def);try{localStorage.removeItem(KEY);}catch(e){}mem=null;location.reload();});}
@@ -4084,21 +4471,22 @@ let curTab='inicio';
 function go(t){const from=TAB_ORDER.indexOf(curTab),to=TAB_ORDER.indexOf(t);document.body.dataset.dir=to>=from?'r':'l';curTab=t;
   const navT=t==='agua'?'inicio':t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===navT));
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='s-'+t));document.body.dataset.tab=t;
-  if(t==='inicio')renderInicio();if(t==='juego'){renderGames();recSync();}if(t==='tienda'){renderShop();renderSpin();}if(t==='color'){renderAch();renderAdvent();}if(t==='agua')renderWater();
+  if(t==='inicio')renderInicio();if(t==='juego'){renderGames();recSync();}if(t==='tienda'){renderShop();renderSpin();}if(t==='color'){renderAch();renderAdvent();renderMe();}if(t==='agua')renderWater();
   window.scrollTo(0,0);mochiLoop();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
 $('backHome').onclick=()=>go('inicio');
 
 function updBadges(){const p=document.querySelector('nav button[data-s=tienda]'),y=document.querySelector('nav button[data-s=color]');
   if(p)p.classList.toggle('dot',S.spin.last!==dkey(NOW()));if(y)y.classList.toggle('dot',typeof advPending==='function'&&advPending());}
-function greet(){const h=NOW().getHours();return h<6?['¡Hola, trasnochadora','🌙']:h<13?['Buenos días','☀️']:h<20?['Buenas tardes','🌤️']:['Buenas noches','🌙'];}
+function greet(){const h=NOW().getHours();return h<6?[gx('¡Hola, trasnochadora','¡Hola, trasnochador'),'🌙']:h<13?['Buenos días','☀️']:h<20?['Buenas tardes','🌤️']:['Buenas noches','🌙'];}
 function mochiSays(){const k=dkey(NOW()),c=S.water.history[k]||0,g=S.water.goal;
   if(isXmas()&&advPending())return'¡Hay una cajita del adviento para vos! 🎁';
   if(S.spin.last!==k)return'¡La ruleta de hoy te está esperando! 🎰';
   if(c===0)return'¿Arrancamos el día con un vasito de agua? 💧';
   if(c<g)return`¡Vas ${c} de ${g} vasos, seguí así! 💪`;
-  return['Te quiero mucho, Fragolina 💗','¡Sos la mejor! ✨','¿Jugamos un ratito? 🎮','Hoy estás hermosa 🌸'][new Date().getDate()%4];}
-function renderInicio(){const[g,e]=greet();$('hiTitle').innerHTML=`${g}, <span>Fragolina</span> ${e}`;$('hiBubble').textContent=mochiSays();
+  return(isPololo()?['Te quiero mucho, Gio 💙','¡Sos el mejor! ✨','¿Jugamos un ratito? 🎮','Hoy estás re facha 😎']
+    :['Te quiero mucho, Fragolina 💗','¡Sos la mejor! ✨','¿Jugamos un ratito? 🎮','Hoy estás hermosa 🌸'])[new Date().getDate()%4];}
+function renderInicio(){const[g,e]=greet();$('hiTitle').innerHTML=`${g}, <span>${gx('Fragolina','Gio')}</span> ${e}`;$('hiBubble').textContent=mochiSays();
   const k=dkey(NOW()),c=S.water.history[k]||0,gl=S.water.goal;$('hiW').textContent=`${c} / ${gl}`;$('hiWBar').style.width=Math.min(100,c/gl*100)+'%';
   $('hiWSub').textContent=c>=gl?'¡Meta cumplida! 👑':`Te faltan ${gl-c} ${gl-c===1?'vaso':'vasos'}`;
   const spinOk=S.spin.last!==k,st=streak(),onAch=Object.keys(S.ach).length;
@@ -4127,7 +4515,17 @@ $('hiMochi').onclick=()=>{$('hiMochi').dataset.jump=performance.now();SFX.pop();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mochiLoop();});
 
 /* Ajustes */
-function renderSettings(){$('setSnd').classList.toggle('on',!!S.sound);$('setVib').classList.toggle('on',S.vibra!==false);}
+function renderSettings(){$('setSnd').classList.toggle('on',!!S.sound);$('setVib').classList.toggle('on',S.vibra!==false);renderAcct();}
+const KLBL={xp:'partida',bind:'vínculo',profile:'perfil'};
+function renderAcct(){const o=S.owner,box=S.outbox||[],mine=box.filter(e=>e.owner===o&&o),pend=mine.filter(e=>e.st==='pend').length,rej=mine.filter(e=>e.st==='rej');
+  const others={};box.filter(e=>e.st!=='ok'&&e.owner!==o).forEach(e=>{const k=e.owner||'';others[k]=(others[k]||0)+1;});
+  $('acctCard').innerHTML=`<h2>📱 Este celular</h2><div class="sub">${o?`Vinculado a <b>${esc(WHO[o])}</b> desde el ${fmt(S.bindAt)}`:'Sin vincular. Se vincula entrando con tu cuenta en Juego.'}</div>`+
+    `<div class="sub">${pend?`⏳ ${pend} ${pend===1?'pendiente':'pendientes'} por enviar`:'✓ Nada pendiente por enviar'}</div>`+
+    rej.map(e=>`<div class="out-rej">⚠️ No se aceptó (${esc(KLBL[e.kind]||e.kind)}): ${esc(e.why||'')} <button class="small-btn" data-retry="${esc(e.id)}">Reintentar</button></div>`).join('')+
+    Object.entries(others).map(([k,n])=>`<div class="sub">🔒 ${n} sin enviar de ${k?esc(WHO[k]||k):'antes de vincular'}: no se envían con esta cuenta.</div>`).join('')+
+    (o&&sbRole===o?`<button class="small-btn" id="unbind">Desvincular este celular</button>`:'');
+  $('acctCard').querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>{const e=S.outbox.find(x=>x.id===b.dataset.retry);if(e){e.st='pend';delete e.why;save();renderAcct();recSync();}});
+  const u=$('unbind');if(u)u.onclick=askUnbind;}
 $('gear').onclick=()=>{renderSettings();$('settings').classList.remove('hidden');};
 $('setClose').onclick=()=>$('settings').classList.add('hidden');
 $('settings').onclick=e=>{if(e.target.id==='settings')$('settings').classList.add('hidden');};
@@ -4143,11 +4541,13 @@ $('setColor').onclick=()=>{$('settings').classList.add('hidden');go('color');set
 
 /* init */
 applySeason();renderGames();
-renderWater();renderInicio();mochiLoop();renderNotes();renderShop();updHud();
+renderWater();renderInicio();mochiLoop();renderNotes();renderShop();updHud();renderMe();
+/* Una partida que quedó abierta (app cerrada a mitad) no da experiencia: las frutillas ya quedaron guardadas como siempre */
+if(S.match){S.match=null;save();}
 setInterval(()=>{if(document.querySelector('#s-agua.active'))renderWater();},60000);
 /* Si la app quedó abierta de un día para otro (ej. del 17 al 18/02), actualiza Navidad, aniversario y cumple */
 let lastDay=dkey(NOW());
-function refreshAll(){applySeason();renderInicio();renderWater();renderSpin();renderAch();renderGames();renderShop();renderNotes();updHud();}
+function refreshAll(){applySeason();renderInicio();renderWater();renderSpin();renderAch();renderGames();renderShop();renderNotes();updHud();renderMe();}
 function dayCheck(){const k=dkey(NOW());if(k===lastDay)return;lastDay=k;refreshAll();}
 /* Si la app está abierta en dos lugares (ej. instalada y en una pestaña de Chrome), toma lo que guardó la otra en vez de pisarlo */
 window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=merge(JSON.parse(e.newValue),def);}catch(_){return;}mem=S;refreshAll();});

@@ -21,14 +21,32 @@
   function seasonAdd(season,game,score){if(recBetter(game,score,season.best[game]))season.best[game]=score;return season;}
   /* Puntajes que vale la pena subir (los vacíos o imposibles no se mandan). */
   function localBests(best){return Object.keys(best||{}).filter(k=>validScore(k,best[k])).map(k=>[k,best[k]]);}
-  /* Sube cada puntaje con rpc(nombre, args). Si uno falla, sigue con los demás. Devuelve cuántos se subieron. */
-  async function pushBests(rpc,best){let ok=0;for(const[game,score]of localBests(best)){try{const r=await rpc('fragolina_submit',{p_game:game,p_score:score});if(r&&!r.error)ok++;}catch(e){}}return ok;}
+  /* Sube los puntajes de la temporada que la base todavía no confirmó, diciendo de qué mes son.
+     season.sent[juego] = último puntaje que la base recibió. Si uno falla, sigue con los demás.
+     Si la base contesta que ese mes ya cerró, la marca queda "fuera de la copa" (late) y no se vuelve a mandar.
+     Devuelve {ok, todo, late:[[juego, puntaje]]}. */
+  async function pushBests(rpc,season){const sent=season.sent||(season.sent={}),late=[];let ok=0,todo=0;
+    for(const[game,score]of localBests(season.best)){if(sent[game]===score)continue;todo++;
+      try{const r=await rpc('fragolina_submit',{p_game:game,p_score:score,p_season:season.id});
+        if(r&&!r.error){ok++;sent[game]=score;}
+        else if(r&&r.error&&/temporada cerrada/i.test(r.error.message||'')){late.push([game,score]);sent[game]=score;}}catch(e){}}
+    return{ok,todo,late};}
+  /* Cambio de mes: la temporada nueva arranca vacía y nunca recibe marcas del mes anterior.
+     Las marcas del mes anterior que la base no confirmó quedan aparte, como "fuera de la copa".
+     rows (opcional) = récords que la app vio de la base: solo sirven para no marcar como "fuera" algo que ya estaba subido. */
+  function seasonRoll(S,cur,me,rows){const old=S.season||{},season=seasonState(S,cur);let late=null;
+    if(old.id&&old.id!==cur){const sent=old.sent||{},b={};
+      localBests(old.best).forEach(([g,v])=>{if(sent[g]===v)return;
+        const r=(rows||[]).find(x=>x.season===old.id&&x.game===g&&x.player===me);if(r&&!recBetter(g,v,Number(r.score)))return;
+        b[g]=v;});
+      if(Object.keys(b).length)late={season:old.id,best:b};}
+    return{season,late};}
   /* Quién va ganando en un juego: 'giova', 'ari', 'tie' o null si nadie jugó. */
   function recWinner(game,rows){const by={};rows.filter(r=>r.game===game).forEach(r=>by[r.player]=r.score);
     const g=by.giova,a=by.ari;if(g==null&&a==null)return null;if(recBetter(game,g,a))return'giova';if(recBetter(game,a,g))return'ari';return'tie';}
   /* Resultado de una temporada: juegos ganados por cada uno y quién ganó ('giova', 'ari' o 'tie'). */
   function seasonResult(rows){const n={giova:0,ari:0};REC_GAMES.forEach(([g])=>{const w=recWinner(g,rows);if(w==='giova'||w==='ari')n[w]++;});
     return{giova:n.giova,ari:n.ari,winner:n.giova>n.ari?'giova':n.ari>n.giova?'ari':'tie'};}
-  const api={REC_GAMES,recBetter,seasonId,seasonName,seasonState,seasonAdd,localBests,pushBests,recWinner,seasonResult};
+  const api={REC_GAMES,recBetter,seasonId,seasonName,seasonState,seasonRoll,seasonAdd,localBests,pushBests,recWinner,seasonResult};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else Object.assign(root,api);
 })(this);
