@@ -116,7 +116,8 @@ const E2 = {
   fragolina_buy_acc(a, me, db) {
     migrated(db, me);
     if (!/^acc:[0-9a-f-]{36}$/.test(a.p_op || '')) throw Error('Datos no válidos.');
-    if (db.ledger.some(l => l.player === me && l.op_id === a.p_op)) return bal(db, me);
+    const prev = db.ledger.find(l => l.player === me && l.op_id === a.p_op);
+    if (prev) { if ((prev.meta || {}).item !== a.p_item) throw Error('Esa compra ya existe con otros datos.'); return bal(db, me); }
     const mine = me === 'giova' ? null : ACC_M[a.p_item];   /* los de Panchito siguen desactivados */
     if (!mine) throw Error('Ese accesorio no está disponible.');
     if (ACC_X[a.p_item] && today(me).slice(5, 7) !== '12') throw Error('Se compra solo en diciembre.');
@@ -127,7 +128,7 @@ const E2 = {
   fragolina_order_request(a, me, db) {
     migrated(db, me);
     if (!uuidOk(a.p_id)) throw Error('Datos no válidos.');
-    const o0 = db.orders.find(o => o.id === a.p_id); if (o0) { if (o0.buyer !== me) throw Error('Sin permiso.'); return o0; }
+    const o0 = db.orders.find(o => o.id === a.p_id); if (o0) { if (o0.buyer !== me) throw Error('Sin permiso.'); if (o0.item_id !== a.p_item || o0.qty !== (a.p_qty || 1)) throw Error('Ese pedido ya existe con otros datos.'); return o0; }
     const it = catalog().find(c => c.id === a.p_item), q = a.p_qty || 1;
     if (!it || it.buyer !== me) throw Error('Ese canje no está en tu catálogo.');
     if ((!it.per_unit && q !== 1) || q < 1 || q > it.max_qty) throw Error('Cantidad no válida.');
