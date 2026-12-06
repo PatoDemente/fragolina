@@ -15,8 +15,8 @@
   const stepXp=L=>100+25*(L-1);
   function levelOf(xp){xp=Math.max(0,Math.floor(xp||0));let L=1,base=0;while(xp>=base+stepXp(L)){base+=stepXp(L);L++;}
     return{level:L,into:xp-base,step:stepXp(L)};}
-  /* Un rango cada 5 niveles. shortcut: nombres provisionales hasta que Giovanni y Ari los elijan. */
-  const RANKS=['Rango I','Rango II','Rango III','Rango IV','Rango V','Rango VI'];
+  /* Un rango cada 5 niveles (los mismos para los dos). Desde el 26 es Leyenda y el nivel sigue subiendo. */
+  const RANKS=['Bronce','Plata','Oro','Platino','Diamante','Leyenda'];
   const rankOf=level=>RANKS[Math.min(RANKS.length-1,Math.floor((Math.max(1,level)-1)/5))];
   /* Pendientes que se pueden enviar: solo los de la cuenta con sesión, y solo si este celular está vinculado a esa misma cuenta.
      Los de otra cuenta nunca se mandan con esta sesión: esperan a su dueño. */
