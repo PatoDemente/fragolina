@@ -260,6 +260,13 @@ body.ingame{overflow:hidden}
 .rec-note{font-size:12px;color:var(--muted);margin-top:8px}
 .rec-late{font-size:12px;color:var(--muted);margin-top:8px;padding:8px 12px;border-radius:14px;background:var(--tint)}
 .row-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.order{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff;border:1.5px solid var(--pink2);margin-bottom:8px}
+.order.done{opacity:.65}.order .ve{font-size:24px}.order .vt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.order .vt small{font-size:11.5px;color:var(--muted)}
+.order .who{color:var(--rose-d)!important;font-weight:700}.o-btns{display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:flex-end}
+.item{position:relative}.info-btn{position:absolute;top:6px;right:8px;border:none;background:none;font-size:16px;cursor:pointer;color:var(--muted);min-width:32px;min-height:32px}
+.qty{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 2px}.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--pink2);background:#fff;font-size:18px;font-weight:700;cursor:pointer;color:var(--ink)}
+body.pololo .order{background:var(--pg-s2);border-color:var(--pg-line)}body.pololo .order .who{color:var(--pg-gold)!important}
+body.pololo .qty button{background:var(--pg-s2);color:var(--pg-ivory);border-color:var(--pg-line)}body.pololo .info-btn{color:var(--pg-muted)}
 .bind-sum{display:flex;flex-direction:column;gap:3px;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--tint);font-size:13px;text-align:left}
 .me-card{display:flex;gap:12px;align-items:center}
 .me-card canvas{width:80px;height:80px;flex:none}
@@ -689,7 +696,7 @@ body.pololo nav button.dot::after{top:4px;right:calc(50% - 15px);width:7px;heigh
   <section class="section" id="s-tienda">
     <div class="balance">
       <div><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3d6e1">Tus frutillas</div><div class="n" id="sBal">0</div>
-        <div style="font-size:12px;color:#f3d6e1;margin-top:2px">Tu nivel: <b style="color:var(--gold-l)" id="sLvl">1</b></div></div>
+        <div style="font-size:12px;color:#f3d6e1;margin-top:2px" id="sLvl"></div></div>
       <div style="font-size:44px">🍓</div>
     </div>
     <div class="card" style="text-align:center">
@@ -700,13 +707,18 @@ body.pololo nav button.dot::after{top:4px;right:calc(50% - 15px);width:7px;heigh
       <div class="spin-res" id="spinRes"></div>
     </div>
     <div class="card" style="padding:14px 16px">
-      <h2>🎁 Tienda de premios</h2>
-      <div class="sub" style="margin:0">Para cada premio necesitás las frutillas <b>y</b> haber llegado a cierto nivel en <b>Atrapa frutillas</b>. Cuando canjeás, te doy un QR para reclamarlo 💗</div>
+      <h2>🎁 Canjes</h2>
+      <div class="sub" style="margin:0" id="shopInfo"></div>
     </div>
     <div class="shop" id="shop"></div>
     <div class="card" style="margin-top:14px">
-      <h2>🎟️ Mis vales</h2>
-      <div class="sub">Tocá un vale para ver su QR y reclamarlo</div>
+      <h2>📬 Pedidos</h2>
+      <div class="sub">Los tuyos y los que te pidieron. Cada paso dice a quién le toca.</div>
+      <div id="orders"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>🎟️ Vales anteriores</h2>
+      <div class="sub">Los vales con QR de antes siguen valiendo. Tocá uno para verlo</div>
       <div id="vales"></div>
     </div>
   </section>
@@ -811,7 +823,7 @@ body.pololo nav button.dot::after{top:4px;right:calc(50% - 15px);width:7px;heigh
       <button class="btn btn-ink" id="bkRestore" style="width:100%;margin-top:8px">♻️ Restaurar desde el código</button>
       <div class="msg" id="bkMsg" style="font-size:13px"></div>
     </div>
-  <div class="about"><div style="font-size:30px">🍓</div><b id="abT">Mi Fragolina</b><span id="abS">Hecha con mucho amor por Giovanni, solo para vos 💗</span><small>versión 2.5.1 · diciembre 2026</small></div>
+  <div class="about"><div style="font-size:30px">🍓</div><b id="abT">Mi Fragolina</b><span id="abS">Hecha con mucho amor por Giovanni, solo para vos 💗</span><small>versión 2.6 · diciembre 2026</small></div>
   <button class="btn btn-ink" id="setClose" style="width:100%;margin-top:12px">Listo</button>
 </div></div>
 <div id="splash"><canvas id="spMochi"></canvas><div class="sp-t">Mi <span>Fragolina</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
@@ -3130,7 +3142,9 @@ const def={vibra:true,water:{goal:8,history:{},rewarded:{}},notes:[],game:{best:
   spin:{last:'',days:0,won:0},colors:['rosa'],cumple:'',games:{jump:{best:0,plays:0},memo:{best:0,plays:0},fly:{best:0,plays:0}},
   wardrobe:{owned:[],equipped:{}},advent:{},anniv:{},sound:true,recCache:[],season:{id:'',best:{},sent:{}},prizes:[],
   /* 2.5: dueño del celular (solo con confirmación), pendientes con su cuenta, experiencia, tema del modo pololo, marcas fuera de la copa */
-  wardrobeP:{owned:[],equipped:{}},owner:'',deviceId:'',bindAt:0,outbox:[],outSeq:0,xp:{owner:'',total:0,at:0},xpAll:{},peer:{},themeG:'dorado',seasonLate:[],match:null,profSent:''};
+  wardrobeP:{owned:[],equipped:{}},
+  /* entrega 2: saldo confirmado en la base, migración, catálogo y pedidos (copias locales de lo que dice la base) */
+  wallet:{owner:'',balance:0,reserved:0,migrated:false,at:0},mig:null,cat:[],orders:[],owner:'',deviceId:'',bindAt:0,outbox:[],outSeq:0,xp:{owner:'',total:0,at:0},xpAll:{},peer:{},themeG:'dorado',seasonLate:[],match:null,profSent:''};
 let mem=null;
 /* Mezcla lo guardado con los valores por defecto: nunca borra nada de lo que ya tenía, solo agrega lo nuevo */
 function merge(d,b){if(Array.isArray(b))return Array.isArray(d)?d:b.slice();
@@ -3197,8 +3211,9 @@ function renderReward(){const k=dkey(NOW()),done=!!S.water.rewarded[k],st=streak
            : `Cumplí la meta y ganá <b>+${W_REWARD} 🍓</b> · Racha: <b>${st} ${st===1?'día':'días'}</b> 🔥<br><small>${st>0?'¡Cumplí hoy para que no se corte! · ':''}7 días seguidos = +${W_STREAK_BONUS} 🍓 extra</small>`;}
 $('wPlus').onclick=()=>{const k=dkey(NOW());const now=(S.water.history[k]||0)+1;S.water.history[k]=now;
   if(now>=S.water.goal&&S.water.goal>=W_MIN_GOAL&&!S.water.rewarded[k]){
-    S.water.rewarded[k]=true;S.game.total+=W_REWARD;try{SFX.win()}catch(e){}let msg=`👑 ¡Meta cumplida! +${W_REWARD} 🍓`;
-    const st=streak();if(st%7===0){S.game.total+=W_STREAK_BONUS;msg=`🔥 ¡${st} días seguidos! +${W_REWARD+W_STREAK_BONUS} 🍓`;}
+    S.water.rewarded[k]=true;try{SFX.win()}catch(e){}let msg=`👑 ¡Meta cumplida! +${W_REWARD} 🍓`,amt=W_REWARD;
+    const st=streak();if(st%7===0){amt+=W_STREAK_BONUS;msg=`🔥 ¡${st} días seguidos! +${W_REWARD+W_STREAK_BONUS} 🍓`;}
+    earn('water:'+k,amt);
     toast(msg);updHud();}
   else if(now===S.water.goal)toast('👑 ¡Meta del día cumplida!');
   save();renderWater();};
@@ -3227,21 +3242,7 @@ $('mNo').onclick=()=>{$('modal').classList.add('hidden');delId=null;};
 $('mYes').onclick=()=>{S.notes=S.notes.filter(o=>o.id!==delId);save();renderNotes();$('modal').classList.add('hidden');delId=null;};
 
 /* ---------- TIENDA ---------- */
-/* [emoji, nombre, precio en frutillas, nivel mínimo alcanzado, color] */
-const ITEMS=[
-  ['💋','Vale por besos',300,2,'#fde2ec'],
-  ['📸','Foto del pololo',500,3,'#e3d7f6'],
-  ['🍫','Chocolate sorpresa',700,3,'#ffe1cf'],
-  ['🎬','Noche de peli (vos elegís)',900,4,'#cdeee0'],
-  ['☕','Desayuno en la cama',1200,4,'#fff4cc'],
-  ['🧽','Yo lavo los platos 1 semana',1500,5,'#fde2ec'],
-  ['💆‍♀️','Masajito de 20 min',1800,5,'#e3d7f6'],
-  ['🏆','Vale por "gané la discusión"',2500,6,'#fff4cc'],
-  ['🍣','Cena a elección',3000,6,'#ffe1cf'],
-  ['🙊','Un "sí" sin preguntas',4000,7,'#cdeee0'],
-  ['💐','Ramo de flores',5000,8,'#fde2ec'],
-  ['🎁','Regalo misterioso',8000,10,'#e3d7f6'],
-  ['🧸','Nuevo hijo (peluche nuevo)',15000,12,'#fff4cc']];
+/* Los canjes ahora viven en la base (fragolina_catalog, con ids estables) y no piden nivel: ver supabase-entrega2.sql */
 function sha256(t){const K=[],H=[];let p=2;const fr=x=>(x-Math.floor(x))*4294967296|0;
   for(let n=0;n<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d===0){ok=0;break;}if(ok){if(n<8)H[n]=fr(Math.pow(p,1/2));K[n++]=fr(Math.cbrt(p));}}
   const b=unescape(encodeURIComponent(t)),w=[],l=b.length*8;for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
@@ -3254,26 +3255,39 @@ function sha256(t){const K=[],H=[];let p=2;const fr=x=>(x-Math.floor(x))*4294967
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');}
 const PIN_SALT='5d0ab8b81c98d6a3', PIN_HASH='29a4622cc61de04603b02df3b01089d5b50bb4f52cc1c3d1f467a18d1c453637'; // PIN del pololo, guardado cifrado
 function renderShop(){
-  const bal=S.game.total, bl=Math.max(S.game.bestLevel||1,myLevel());
-  $('sBal').textContent=bal.toLocaleString('es'); $('sLvl').textContent=bl; const s=$('shop'); s.innerHTML='';
-  ITEMS.forEach((it,idx)=>{const [e,t,c,lv,bg]=it;const d=document.createElement('div');d.className='item'+(idx===ITEMS.length-1?' vip':'');d.style.background=['var(--tint)','var(--lav)','var(--peach)'][idx%3];
-    const p=Math.min(100,Math.round(bal/c*100)), lvOk=bl>=lv, can=lvOk&&bal>=c;
-    d.innerHTML=`${idx===ITEMS.length-1?'<div class="ribbon">✦ Premio máximo ✦</div>':''}<div class="e">${e}</div><div class="t">${t}</div><div class="c">🍓 ${c.toLocaleString('es')}</div>
-      <div class="need ${bal>=c?'ok':''}"><span>🍓 Frutillas</span><span>${Math.min(bal,c).toLocaleString('es')} / ${c.toLocaleString('es')}</span></div>
-      <div class="prog"><i style="width:${p}%"></i></div>
-      <div class="need ${lvOk?'ok':''}"><span>${lvOk?'✓':'🔒'} Nivel</span><span>${Math.min(bl,lv)} / ${lv}</span></div>`;
-    const b=document.createElement('button');b.className='buy'+(can?'':' off');
-    b.textContent=can?'Canjear':!lvOk?'Nivel '+lv+' 🔒':'Faltan '+(c-bal).toLocaleString('es');
-    b.onclick=()=>{if(!can){toast(!lvOk?`Primero llegá al nivel ${lv} 🎮`:`Te faltan ${(c-bal).toLocaleString('es')} 🍓`);return;}askBuy(it);};
-    d.appendChild(b);s.appendChild(d);});
-  renderVales();
-}
+  const bal=S.game.total;$('sBal').textContent=Math.floor(bal).toLocaleString('es');
+  const pend=migrated()?pendingEarn():0;
+  $('sLvl').innerHTML=migrated()?`Reservadas: <b>${(S.wallet.reserved||0).toLocaleString('es')}</b>`+(pend?` · +${pend.toLocaleString('es')} por sincronizar`:''):'Todavía sin confirmar';
+  const s=$('shop'),info=$('shopInfo');s.innerHTML='';
+  if(!S.owner||sbRole!==S.owner){info.innerHTML='Entrá con tu cuenta en <b>Juego</b> para ver tus canjes.';renderOrders();renderVales();return;}
+  if(!migrated()){
+    info.innerHTML=migBusy()?'Falta un paso: confirmá tus frutillas. Mientras tanto, las compras están en pausa y lo que ganes queda guardado.'
+      :'Para canjear, primero confirmá tus frutillas en tu cuenta. Se hace una sola vez y no se pierde nada.';
+    const b=document.createElement('button');b.className='btn btn-rose';b.style.gridColumn='1/-1';
+    b.textContent=S.mig&&S.mig.status==='preparada'?'🍓 Terminar de confirmar':'🍓 Confirmar mis frutillas';
+    b.onclick=()=>S.mig&&S.mig.status==='preparada'?migAsk():migStart();s.appendChild(b);renderOrders();renderVales();return;}
+  info.innerHTML=`Pedí un canje y ${esc(WHO[S.owner==='giova'?'ari':'giova'])} lo acepta. Las frutillas se reservan al pedir y vuelven si se rechaza o se cancela antes de aceptar.`;
+  (S.cat||[]).forEach((it,idx)=>{const d=document.createElement('div');d.className='item';d.style.background=['var(--tint)','var(--lav)','var(--peach)'][idx%3];
+    const can=bal>=it.price;
+    d.innerHTML=`<div class="e">${esc(it.emoji)}</div><div class="t">${esc(it.title)}</div><div class="c">🍓 ${it.price.toLocaleString('es')}${it.per_unit?' c/u':''}</div>`;
+    if(it.info){const ib=document.createElement('button');ib.className='info-btn';ib.setAttribute('aria-label','Más información');ib.textContent='ⓘ';
+      ib.onclick=()=>ask(`<div style="font-size:34px">${esc(it.emoji)}</div><b>${esc(it.title)}</b><br><small>${esc(it.info)}</small>`,'Entendido',()=>{});d.appendChild(ib);}
+    const b=document.createElement('button');b.className='buy'+(can?'':' off');b.textContent=can?'Pedir':'Faltan '+(it.price-bal).toLocaleString('es');
+    b.onclick=()=>{if(!can){toast(`Te faltan ${(it.price-bal).toLocaleString('es')} 🍓`);return;}askOrder(it);};d.appendChild(b);s.appendChild(d);});
+  renderOrders();renderVales();}
+function renderOrders(){const l=$('orders');if(!l)return;l.innerHTML='';const mine=(S.orders||[]).filter(o=>[o.buyer,o.seller].includes(S.owner));
+  const open=mine.filter(o=>['solicitado','aceptado','realizado'].includes(o.status)),closed=mine.filter(o=>!open.includes(o)).slice(0,12);
+  if(!mine.length){l.innerHTML='<div class="empty" style="padding:8px">Todavía no hay pedidos 🍓</div>';return;}
+  [...open,...closed].forEach(o=>{const v=orderView(o),r=document.createElement('div');r.className='order'+(open.includes(o)?'':' done');
+    r.innerHTML=`<span class="ve">${esc(o.emoji)}</span><div class="vt"><b>${esc(o.title)}${o.qty>1?' ×'+o.qty:''}</b>
+      <small>${o.buyer===S.owner?'Lo pediste vos':esc(WHO[o.buyer])+' te lo pidió'} · 🍓 ${o.total.toLocaleString('es')}${o.status==='completado'&&o.seller===S.owner?` · +${o.bonus} para vos`:''}</small>
+      <small class="who">${esc(v.who)}${v.old?' · ¿Siguen con esto?':''}</small></div>`;
+    if(v.b.length){const bx=document.createElement('div');bx.className='o-btns';v.b.forEach(([ac,t,msg])=>{const b=document.createElement('button');b.className='small-btn';b.textContent=t;
+      b.onclick=()=>{b.disabled=true;orderAct(o,ac,msg);};bx.appendChild(b);});r.appendChild(bx);}
+    l.appendChild(r);});}
 function ask(html,yesTxt,onYes){$('askTxt').innerHTML=html;$('askYes').textContent=yesTxt;$('ask').classList.remove('hidden');
   $('askYes').onclick=()=>{$('ask').classList.add('hidden');onYes();};}
 $('askNo').onclick=()=>$('ask').classList.add('hidden');
-function askBuy([e,t,c]){ask(`<div style="font-size:40px">${e}</div>¿Canjear <b>${t}</b><br>por <b>${c.toLocaleString('es')} 🍓</b>?`,'Sí, canjear',()=>{
-  if(S.game.total<c)return; S.game.total-=c;
-  const v={id:Date.now(),code:newCode(),e,t,c,d:Date.now(),used:false};S.vales.unshift(v);save();try{SFX.win()}catch(e){}updHud();renderShop();showVale(v,true);});}
 function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return 'FRG-'+s.slice(0,3)+'-'+s.slice(3);}
 const fmt=ms=>{const d=new Date(ms);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();};
 function renderVales(){const l=$('vales');l.innerHTML='';
@@ -3304,7 +3318,9 @@ function confetti(){const box=$('vBox');const col=['#e07a9e','#d4af37','#cdeee0'
 $('vClose').onclick=()=>{$('vale').classList.add('hidden');curVale=null;};
 $('vUse').onclick=()=>{$('pin').value='';$('pinErr').textContent='';$('pinBox').classList.remove('hidden');setTimeout(()=>$('pin').focus(),50);};
 $('pinNo').onclick=()=>$('pinBox').classList.add('hidden');
-$('pinOk').onclick=()=>{if(sha256(PIN_SALT+$('pin').value)!==PIN_HASH){$('pinErr').textContent='PIN incorrecto 🙈';return;}
+$('pinOk').onclick=async()=>{if(sha256(PIN_SALT+$('pin').value)!==PIN_HASH){$('pinErr').textContent='PIN incorrecto 🙈';return;}
+  if(migrated()){let r;try{r=await sb.rpc('fragolina_legacy_use',{p_hash:sha256(curVale.code)});}catch(e){r={error:{message:'sin conexión'}};}
+    if(r.error){$('pinErr').textContent=r.error.code?'🙈 '+r.error.message:'📶 Hace falta conexión para marcarlo';return;}}
   curVale.used=true;curVale.usedAt=Date.now();save();$('pinBox').classList.add('hidden');showVale(curVale,false);renderVales();toast('💗 Vale canjeado');};
 
 /* ---------- SONIDOS ---------- */
@@ -3600,7 +3616,14 @@ function drawParts(){parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.l/.7);ctx.fi
 function bigText(t,sub,a){const y=Math.max(86,H*.12);ctx.save();ctx.globalAlpha=Math.min(1,a)*.95;ctx.textAlign='center';ctx.font='800 24px "Playfair Display",serif';
   const w=Math.min(W-30,ctx.measureText(t).width+44),h=sub?54:38;ctx.fillStyle='rgba(255,255,255,.82)';ctx.beginPath();ctx.roundRect?ctx.roundRect(W/2-w/2,y-26,w,h,18):ctx.rect(W/2-w/2,y-26,w,h);ctx.fill();
   ctx.fillStyle='#c85a82';ctx.fillText(t,W/2,y);if(sub){ctx.font='700 12px Quicksand,sans-serif';ctx.fillStyle='#a8842a';ctx.fillText(sub,W/2,y+18);}ctx.restore();}
-function addFresas(n,caught){S.game.total+=n;if(caught)S.game.caught=(S.game.caught||0)+caught;}
+/* Ganancias: cada una con una identidad estable (op). Suma al instante en el celular y queda pendiente hasta que la base la confirma.
+   La base la acredita una sola vez por op: repetirla (reintento, recarga, copia restaurada) no suma de nuevo. */
+function earn(op,amount){S.game.total+=amount;enqueue('earn','earn:'+op,{op,amount},S.owner);}
+/* Frutillas de partidas: se manda el total acumulado de la partida y la base acredita solo la diferencia */
+function addFresas(n,caught){S.game.total+=n;if(caught)S.game.caught=(S.game.caught||0)+caught;
+  const m=S.match;if(!m)return;m.fres=(m.fres||0)+n;const id='fres:'+m.id;let e=S.outbox.find(x=>x.id===id);
+  if(!e){enqueue('fres',id,{match:m.id,game:m.game,total:0,sent:0},m.owner);e=S.outbox.find(x=>x.id===id);}
+  e.data.total=m.fres;if(e.st==='ok')e.st='pend';}
 
 /* ---------- JUEGO 1: ATRAPA FRUTILLAS ---------- */
 const LEVEL_SECS=20;
@@ -4008,9 +4031,13 @@ function renderWardrobe(){
     d.appendChild(cvs);const nm=document.createElement('div');nm.className='wn';nm.textContent=a.n;d.appendChild(nm);const b=document.createElement('button');
     if(own){b.className='own';b.textContent=on?'Quitar':'Ponérselo';b.onclick=()=>{if(on)delete eq[a.cat];else eq[a.cat]=a.id;save();SFX.tap();renderGames();};}
     else if(a.x&&!isXmas()){b.className='off';b.textContent='🔒 En diciembre';b.onclick=()=>toast('🎄 Se compra solo en diciembre');}
-    else{b.textContent='🍓 '+a.p.toLocaleString('es');if(S.game.total<a.p)b.className='off';
-      b.onclick=()=>{if(S.game.total<a.p){toast(`Te faltan ${(a.p-S.game.total).toLocaleString('es')} 🍓`);return;}
-        ask(`<div style="font-size:34px">🎀</div>¿Comprar <b>${a.n}</b><br>para Mochita por <b>${a.p.toLocaleString('es')} 🍓</b>?`,'Sí, comprar',()=>{if(S.game.total<a.p)return;S.game.total-=a.p;W0.owned.push(a.id);eq[a.cat]=a.id;save();SFX.win();toast(`🎀 ¡A Mochita le encanta!`);renderGames();updHud();});};}
+    else{b.textContent='🍓 '+a.p.toLocaleString('es');if(!canBuy()||S.wallet.balance<a.p)b.className='off';
+      b.onclick=()=>{if(!canBuy()){toast(migBusy()?'Terminá de confirmar tus frutillas 🍓':'Para comprar, entrá con tu cuenta y confirmá tus frutillas (en Premios)');return;}
+        if(S.wallet.balance<a.p){toast(`Te faltan ${(a.p-S.wallet.balance).toLocaleString('es')} 🍓`);return;}
+        ask(`<div style="font-size:34px">🎀</div>¿Comprar <b>${a.n}</b><br>para Mochita por <b>${a.p.toLocaleString('es')} 🍓</b>?`,'Sí, comprar',async()=>{
+          const op=a._op||(a._op='acc:'+uuid());let r;try{r=await sb.rpc('fragolina_buy_acc',{p_op:op,p_item:a.id});}catch(e){r={error:{message:'sin conexión'}};}
+          if(r.error){toast(r.error.code?'🙈 '+r.error.message:'📶 Sin conexión: probá de nuevo (no se cobra dos veces)');return;}
+          delete a._op;if(!W0.owned.includes(a.id))W0.owned.push(a.id);eq[a.cat]=a.id;await walletSync(true);save();SFX.win();toast(`🎀 ¡A Mochita le encanta!`);renderGames();updHud();});};}
     d.appendChild(b);g.appendChild(d);});}
 $('sndBtn').onclick=toggleSound;
 $('rulesOk').onclick=()=>$('rules').classList.add('hidden');$('rules').onclick=e=>{if(e.target.id==='rules')$('rules').classList.add('hidden');};
@@ -4045,12 +4072,12 @@ async function recSync(){
        Se acredita leyendo fragolina_prizes (no la respuesta del cobro), así un cobro cuya respuesta se perdió se recupera después. */
     await sb.rpc('fragolina_claim');
     const pz=await sb.from('fragolina_prizes').select('season,amount').eq('player',sbRole);
-    if(!pz.error)(pz.data||[]).forEach(p=>{if(p.amount>0&&!S.prizes.includes(p.season)){S.prizes.push(p.season);addFresas(p.amount,0);updHud();SFX.win();
+    if(!pz.error)(pz.data||[]).forEach(p=>{if(p.amount>0&&!S.prizes.includes(p.season)){S.prizes.push(p.season);if(!migrated())S.game.total+=p.amount;updHud();SFX.win();
       toast(p.amount>=1000?`🏆 ¡Ganaste ${seasonName(p.season)}! +${p.amount} 🍓`:`🤝 Empate en ${seasonName(p.season)}: +${p.amount} 🍓`);}});
-    queueProfile();await outSync();
+    queueProfile();await walletSync();await outSync();if(migrated())await sb.rpc('fragolina_prize_credit');await walletSync(true);
     const xt=await sb.rpc('fragolina_xp_totals');
     if(!xt.error&&Array.isArray(xt.data)){S.xpAll={at:Date.now()};xt.data.forEach(r=>{S.xpAll[r.player]=Number(r.xp)||0;});S.xp={owner:sbRole,total:S.xpAll[sbRole]||0,at:Date.now()};}
-    save();recState=pr.ok<pr.todo||sendable(S.outbox,sbRole,S.owner).length?'pend':'ok';renderMe();
+    save();recState=pr.ok<pr.todo||sendable(S.outbox,sbRole,S.owner).filter(e=>!isMoney(e)||moneyReady(e)).length?'pend':'ok';renderMe();renderShop();updHud();
   }catch(e){
     /* sesión vencida: pide entrar de nuevo; cualquier otra cosa se trata como "sin conexión" */
     if(e&&(e.status===401||/jwt|refresh token/i.test(e.message||''))){try{await sb.auth.signOut({scope:'local'});}catch(_){}sbRole=null;recState='login';}
@@ -4089,13 +4116,19 @@ function askUnbind(){if(!S.owner||sbRole!==S.owner)return;const n=S.outbox.filte
   ask(`<div style="font-size:34px">🔓</div>¿Desvincular este celular de <b>${esc(WHO[S.owner])}</b>?<br><small>No se borra nada.${n?` Tus ${n} pendientes quedan guardados a tu nombre y se envían cuando vuelvas a vincularlo con tu cuenta.`:''}</small>`,
     'Sí, desvincular',()=>{S.owner='';S.bindAt=0;if(save())location.reload();});}
 const OUTRPC={xp:d=>['fragolina_xp',{p_match:d.match,p_game:d.game,p_score:d.score,p_secs:d.secs}],
+  earn:d=>['fragolina_earn',{p_op:d.op,p_amount:d.amount}],fres:d=>['fragolina_match_fres',{p_match:d.match,p_game:d.game,p_total:d.total}],
   bind:d=>['fragolina_bind',{p_bind:d.bind,p_device:d.device,p_summary:d.summary}],
   profile:d=>['fragolina_set_profile',{p_character:d.c,p_highlights:d.h,p_ach_count:d.n}]};
 /* Manda los pendientes de la cuenta de la sesión, de a uno y en orden. Sin conexión: se detiene y reintenta después.
    Si la base rechaza uno (datos no válidos), queda visible en Ajustes con su motivo y se puede reintentar: nunca se borra. */
+/* Las ganancias anteriores al corte de la migración ya están en el saldo inicial: nunca se mandan (quedan "incluidas") */
+const isMoney=e=>e.kind==='earn'||e.kind==='fres';
+const moneyReady=e=>migrated()&&S.mig&&S.mig.status==='confirmada'&&e.seq>(S.mig.cutoff||0);
 async function outSync(){for(const e of sendable(S.outbox,sbRole,S.owner)){const f=OUTRPC[e.kind];if(!f){e.st='rej';e.why='Tipo desconocido';continue;}
+    if(isMoney(e)&&!moneyReady(e))continue;
     let r;try{const[fn,args]=f(e.data);r=await sb.rpc(fn,args);}catch(x){r={error:{message:String(x&&x.message||x),code:''}};}
-    if(!r.error){e.st='ok';e.done=Date.now();if(e.kind==='profile')S.profSent=JSON.stringify(e.data);}
+    if(!r.error){e.st='ok';e.done=Date.now();if(e.kind==='profile')S.profSent=JSON.stringify(e.data);if(e.kind==='fres')e.data.sent=e.data.total;
+      if(isMoney(e)&&Number.isFinite(r.data))S.wallet.balance=r.data;}
     else if(r.error.code==='P0001'||r.error.code==='22P02'){e.st='rej';e.why=String(r.error.message||'').slice(0,120);}
     else break;
     save();}
@@ -4108,6 +4141,98 @@ function queueProfile(){if(!S.owner)return;const d=profileData(),k=JSON.stringif
   if(S.outbox.some(e=>e.kind==='profile'&&e.st==='pend'&&e.owner===S.owner&&JSON.stringify(e.data)===k))return;
   /* un perfil nuevo reemplaza al pendiente anterior (es el mismo dato, más nuevo; no es una ganancia) */
   S.outbox=S.outbox.filter(e=>!(e.kind==='profile'&&e.st==='pend'&&e.owner===S.owner));enqueue('profile','profile:'+uuid(),d,S.owner);}
+/* ---------- SALDO CONFIRMADO Y MIGRACIÓN ---------- */
+const migrated=()=>!!(S.wallet&&S.wallet.migrated&&S.wallet.owner===S.owner&&S.owner);
+const migBusy=()=>!!(S.mig&&(S.mig.status==='preparando'||S.mig.status==='preparada'));
+/* Frutillas ganadas que la base todavía no confirmó */
+function pendingEarn(){return S.outbox.filter(e=>isMoney(e)&&e.st==='pend'&&e.owner===S.owner&&(!S.mig||S.mig.status!=='confirmada'||e.seq>(S.mig.cutoff||0)))
+  .reduce((n,e)=>n+(e.kind==='earn'?e.data.amount:Math.max(0,e.data.total-(e.data.sent||0))),0);}
+/* Trae de la base: saldo, reservas, catálogo propio, pedidos de los dos, vales antiguos e inventario */
+async function walletSync(full){if(!sbRole||S.owner!==sbRole)return;
+  const w=await sb.rpc('fragolina_wallet_status');if(w.error)return;const d=w.data||{};
+  S.wallet={owner:sbRole,balance:+d.balance||0,reserved:+d.reserved||0,migrated:!!d.migrated,at:Date.now(),prepared:d.prepared||null};
+  if(!S.wallet.migrated)return;
+  /* Migrada en otro celular o restaurada una copia vieja: todo lo pendiente de acá se manda (la base descarta lo repetido) */
+  if(!S.mig||S.mig.status!=='confirmada'){S.mig={id:(S.mig&&S.mig.id)||null,status:'confirmada',cutoff:S.mig&&S.mig.status==='preparada'?S.mig.cutoff:0,at:Date.now()};}
+  S.game.total=S.wallet.balance+pendingEarn();
+  if(!full)return;
+  const[c,o,lv,inv]=await Promise.all([sb.from('fragolina_catalog').select('id,buyer,emoji,title,price,per_unit,max_qty,info,sort,active').eq('buyer',sbRole),
+    sb.from('fragolina_orders').select('*'),sb.from('fragolina_legacy_vales').select('code_hash,used_at'),sb.from('fragolina_inventory').select('item_id').eq('player',sbRole)]);
+  if(!c.error)S.cat=(c.data||[]).filter(x=>x.active).sort((a,b)=>a.sort-b.sort);
+  if(!o.error)S.orders=(o.data||[]).sort((a,b)=>a.created_at<b.created_at?1:-1);
+  /* Un vale antiguo usado en la base queda usado acá, aunque se haya restaurado una copia vieja */
+  if(!lv.error){const used=new Set((lv.data||[]).filter(v=>v.used_at).map(v=>v.code_hash));S.vales.forEach(v=>{if(!v.used&&used.has(sha256(v.code))){v.used=true;v.usedAt=v.usedAt||Date.now();}});}
+  if(!inv.error){const ids=(inv.data||[]).map(x=>x.item_id);S.wardrobe.owned=ids.filter(i=>ACCBY[i]);S.wardrobeP.owned=ids.filter(i=>ACCPBY[i]);}
+  S.game.total=S.wallet.balance+pendingEarn();}
+/* Foto del celular en el momento del corte: saldo, marcas de todo lo ya cobrado, vales (código cifrado), accesorios y partidas abiertas.
+   Se arma UNA vez y se reenvía igual en cada reintento. Las notas no se suben. */
+function migSnapshot(cutoff){const mk=new Set();
+  Object.keys(S.water.rewarded||{}).forEach(k=>{if(S.water.rewarded[k])mk.add('water:'+k);});
+  if(S.spin&&S.spin.last)mk.add('spin:'+S.spin.last);
+  Object.keys(S.ach||{}).forEach(id=>mk.add('ach:'+id));
+  Object.entries(S.advent||{}).forEach(([y,l])=>(l||[]).forEach(d=>mk.add(`adv:${y}:12:${String(d).padStart(2,'0')}`)));
+  Object.keys(S.anniv||{}).forEach(k=>{if(/^[ac]\d{4}$/.test(k))mk.add(`anniv:${k[0]}:${k.slice(1)}`);});
+  (S.prizes||[]).forEach(se=>mk.add('prize:'+se));
+  const matches=[];
+  S.outbox.forEach(e=>{if(e.seq>cutoff)return;if(e.kind==='earn')mk.add(e.data.op);if(e.kind==='fres')matches.push({m:e.data.match,g:e.data.game,f:e.data.total});});
+  return{balance:Math.max(0,Math.floor(S.game.total||0)),markers:[...mk].filter(x=>/^[a-z]+:[A-Za-z0-9:_.-]{1,70}$/.test(x)),
+    vales:S.vales.map(v=>({h:sha256(v.code),e:v.e,t:v.t,c:v.c,d:v.d,u:v.used?(v.usedAt||v.d):null})),
+    inventory:[...S.wardrobe.owned,...S.wardrobeP.owned],matches,
+    summary:{frutillas:Math.floor(S.game.total||0),vales:S.vales.length,vales_usados:S.vales.filter(v=>v.used).length,accesorios:S.wardrobe.owned.length,logros:Object.keys(S.ach).length}};}
+/* Paso 1: preparar. Desde acá hasta confirmar, las compras quedan bloqueadas y lo que se gane queda pendiente. */
+async function migStart(){if(!sbRole||S.owner!==sbRole||migrated())return;
+  if(!S.mig||S.mig.status==='confirmada'){
+    try{if(!localStorage.getItem(KEY+'_antes_migrar'))localStorage.setItem(KEY+'_antes_migrar',JSON.stringify(S));}catch(e){toast('⚠️ No se pudo guardar la copia previa');return;}
+    const cutoff=S.outSeq||0;S.mig={id:uuid(),status:'preparando',cutoff,at:Date.now(),snapshot:migSnapshot(cutoff)};if(!save())return;}
+  let r;try{await sbLoad();r=await sb.rpc('fragolina_migrate_prepare',{p_id:S.mig.id,p_device:S.deviceId||uuid(),p_snapshot:S.mig.snapshot});}catch(e){r={error:{message:'sin conexión'}};}
+  if(r.error){toast('📶 No se pudo preparar: '+(r.error.code?r.error.message:'sin conexión'));renderShop();return;}
+  S.mig.status='preparada';save();renderShop();migAsk();}
+/* Paso 2: confirmar, con el resumen que recibió la base */
+function migAsk(){if(!S.mig||S.mig.status!=='preparada')return;const m=S.mig.snapshot.summary,n=v=>Number(v).toLocaleString('es');
+  ask(`<div style="font-size:34px">🍓</div><b>¿Confirmás tus frutillas?</b><br><small>Se pasan a tu cuenta de <b>${esc(WHO[S.owner])}</b>, una sola vez:</small>
+    <span class="bind-sum"><span>🍓 ${n(m.frutillas)} frutillas</span><span>🎟️ ${n(m.vales)} vales (${n(m.vales_usados)} usados)</span><span>🎀 ${n(m.accesorios)} accesorios</span><span>🏅 ${n(m.logros)} logros ya cobrados</span></span>
+    <small>Hasta que confirmes, las compras quedan en pausa. Lo que ganes mientras tanto se suma después.</small>`,'Sí, confirmar',migConfirm);}
+async function migConfirm(){let r;try{r=await sb.rpc('fragolina_migrate_confirm',{p_id:S.mig.id});}catch(e){r={error:{message:'sin conexión'}};}
+  if(r.error){toast('📶 No se pudo confirmar. Probá de nuevo: no se va a sumar dos veces');renderShop();return;}
+  const cut=S.mig.cutoff;S.outbox.forEach(e=>{if(isMoney(e)&&e.seq<=cut&&e.st==='pend')e.st='incl';});
+  S.mig.status='confirmada';S.mig.done=Date.now();delete S.mig.snapshot;
+  S.wallet={owner:S.owner,balance:+(r.data&&r.data.balance)||0,reserved:0,migrated:true,at:Date.now()};
+  await walletSync(true);await outSync();await walletSync(true);save();SFX.win();toast('✅ ¡Tus frutillas quedaron confirmadas!');renderShop();updHud();}
+
+/* ---------- CANJES ---------- */
+const ST_TXT={solicitado:'Solicitado',aceptado:'Aceptado: falta realizarlo',realizado:'Realizado: falta confirmar que lo recibió',completado:'Completado ✓',rechazado:'Rechazado',cancelado:'Cancelado'};
+const canBuy=()=>sbRole&&S.owner===sbRole&&migrated()&&!migBusy();
+let lastReq=null;   /* doble toque o reintento del mismo pedido: mismo id, la base no lo duplica */
+function askOrder(it){if(!canBuy()){toast(migBusy()?'Terminá de confirmar tus frutillas 🍓':'Entrá con tu cuenta y confirmá tus frutillas');return;}
+  let q=1;const tot=()=>it.price*q;
+  const draw=()=>{$('askTxt').innerHTML=`<div style="font-size:40px">${esc(it.emoji)}</div><b>${esc(it.title)}</b>`+
+    (it.per_unit?`<div class="qty"><button type="button" id="qMinus">−</button><b id="qN">${q}</b><button type="button" id="qPlus">+</button></div><small>${it.price} 🍓 c/u</small>`:'')+
+    `<br>Total: <b>${tot().toLocaleString('es')} 🍓</b><br><small>Se reservan ahora y ${esc(WHO[S.owner==='giova'?'ari':'giova'])} lo acepta o lo rechaza. Si lo rechaza o lo cancelás antes, vuelven.</small>`;
+    if(it.per_unit){$('qMinus').onclick=()=>{q=Math.max(1,q-1);draw();};$('qPlus').onclick=()=>{q=Math.min(it.max_qty,q+1);draw();};}};
+  ask('','Sí, pedir',async()=>{if(S.wallet.balance<tot()){toast(`Te faltan ${(tot()-S.wallet.balance).toLocaleString('es')} 🍓`);return;}
+    const id=lastReq&&lastReq.item===it.id&&lastReq.q===q&&!lastReq.ok?lastReq.id:uuid();lastReq={item:it.id,q,id,ok:false};
+    let r;try{r=await sb.rpc('fragolina_order_request',{p_id:id,p_item:it.id,p_qty:q});}catch(e){r={error:{message:'sin conexión'}};}
+    if(r.error){toast(r.error.code?'🙈 '+r.error.message:'📶 Sin conexión: tocá de nuevo para reintentar (no se duplica)');return;}
+    lastReq.ok=true;SFX.win();toast('🎟️ ¡Pedido enviado!');await walletSync(true);save();renderShop();updHud();});
+  draw();}
+async function orderAct(o,ac,msg){let r;try{r=await sb.rpc('fragolina_order_act',{p_id:o.id,p_action:ac});}catch(e){r={error:{message:'sin conexión'}};}
+  if(r.error){toast(r.error.code?'🙈 '+r.error.message:'📶 Sin conexión: probá de nuevo');}else{toast(msg);if(ac==='received'||ac==='done')SFX.win();}
+  await walletSync(true);save();renderShop();updHud();}
+/* Quién tiene que actuar y qué botones ve cada uno */
+function orderView(o){const me=S.owner,buyer=o.buyer===me,other=WHO[buyer?o.seller:o.buyer],b=[];let who='';
+  const days=Math.floor((Date.now()-Date.parse(o.created_at))/864e5);
+  if(o.status==='solicitado'){who=buyer?`Esperando que ${other} acepte`:'Te toca: aceptar o rechazar';
+    if(buyer)b.push(['cancel','Cancelar','🗑️ Pedido cancelado']);else b.push(['accept','Aceptar','✅ Aceptado'],['reject','Rechazar','Rechazado']);}
+  else if(o.status==='aceptado'||o.status==='realizado'){
+    if(o.status==='aceptado'){who=buyer?`Esperando que ${other} lo realice`:'Te toca: realizarlo';if(!buyer)b.push(['done','Realizado','✨ ¡Marcado como realizado!']);}
+    else{who=buyer?'Te toca: confirmar que lo recibiste':`Esperando que ${other} confirme`;if(buyer)b.push(['received','Recibido','💗 ¡Canje completado!']);}
+    if(o.cancel_by===me)b.push(['cancel_withdraw','No cancelar','Listo']);
+    else if(o.cancel_by)b.push(['cancel_request','Aceptar cancelación','Cancelado de común acuerdo']);
+    else b.push(['cancel_request','Pedir cancelar','Le pedimos cancelar']);
+    if(o.cancel_by)who=(o.cancel_by===me?`Pediste cancelar: falta que ${other} acepte`:`${other} pidió cancelar`);}
+  else who=ST_TXT[o.status];
+  return{who:who+(['solicitado','aceptado','realizado'].includes(o.status)&&days>=1?` · hace ${days} ${days===1?'día':'días'}`:''),b,old:days>=7&&['solicitado','aceptado','realizado'].includes(o.status)};}
+
 /* Experiencia: la confirmada por la base + la de partidas que todavía no llegaron */
 const myXpPend=()=>pendingXp(S.outbox,S.owner);
 const myXp=()=>(S.xp&&S.xp.owner===S.owner&&S.owner?S.xp.total:0)+myXpPend();
@@ -4238,8 +4363,9 @@ $('spin').onclick=()=>{if(spinning||S.spin.last===dkey(NOW()))return;spinning=tr
   const target=360-(i+.5)*seg+jitter; wheelRot=wheelRot-(wheelRot%360)+360*6+target;
   // guardar el premio ANTES de que termine la animación, así no se pierde si sale de la app
   const s=SEG[i];let txt;
-  if(s.f){const ph=PHRASES[Math.floor(Math.random()*PHRASES.length)];S.game.total+=5;txt=`💌 +5 🍓<span class="phrase">"${ph}"</span>`;}
-  else{S.game.total+=s.v;S.spin.won=(S.spin.won||0)+s.v;txt=s.v>=100?`🎉 ¡JACKPOT! +${s.v} 🍓`:`¡Ganaste +${s.v} 🍓!`;}
+  const sk='spin:'+dkey(NOW());
+  if(s.f){const ph=PHRASES[Math.floor(Math.random()*PHRASES.length)];earn(sk,5);txt=`💌 +5 🍓<span class="phrase">"${ph}"</span>`;}
+  else{earn(sk,s.v);S.spin.won=(S.spin.won||0)+s.v;txt=s.v>=100?`🎉 ¡JACKPOT! +${s.v} 🍓`:`¡Ganaste +${s.v} 🍓!`;}
   S.spin.last=dkey(NOW());S.spin.days=(S.spin.days||0)+1;S.spin.lastTxt=txt;if(s.v>=100)S.spin.jackpot=true;save();
   $('wheel').style.transform=`rotate(${wheelRot}deg)`;
   setTimeout(()=>{spinning=false;try{s.v>0?SFX.win():SFX.pop()}catch(e){}$('spinRes').innerHTML=txt;$('sBal').textContent=S.game.total.toLocaleString('es');updHud();renderShop();renderSpin();
@@ -4265,7 +4391,7 @@ const ACH=[
  ['lv10','🌟','Nivel 10','Llegá al nivel 10',()=>S.game.bestLevel||1,10,200],
  ['lv15','💫','Leyenda','Llegá al nivel 15',()=>S.game.bestLevel||1,15,500],
  ['jugar50','🎮','Gamer','Jugá 50 partidas',()=>S.game.plays||0,50,100],
- ['canje1','🎟️','Primer canje','Canjeá tu primer premio',()=>S.vales.length,1,50],
+ ['canje1','🎟️','Primer canje','Canjeá tu primer premio',()=>S.vales.length+(S.orders||[]).filter(o=>o.buyer===S.owner&&o.status==='completado').length,1,50],
  ['ruleta30','🎰','Fiel a la ruleta','Girá la ruleta 30 días',()=>S.spin.days||0,30,200],
  ['jackpot','🍀',gx('Suertuda','Suertudo'),'Sacá 100 en la ruleta',()=>S.spin.jackpot?1:0,1,50],
  ['colores','🌈',gx('Camaleona','Camaleón'),'Probá 4 colores distintos',()=>S.colors.length,4,30],
@@ -4279,7 +4405,7 @@ const ACH=[
  ['aniv','💍','Un año juntos','Abrí la sorpresa del aniversario',()=>Object.keys(S.anniv||{}).filter(k=>k[0]==='a').length,1,100]];
 let achBusy=false;
 function checkAch(){if(achBusy||!S.ach)return;achBusy=true;const news=[];
-  try{ACH.forEach(([id,e,n,d,f,goal,rw])=>{if(!S.ach[id]&&f()>=goal){S.ach[id]=Date.now();S.game.total+=rw;news.push(`${e} Logro: ${n} +${rw} 🍓`);}});}catch(e){}
+  try{ACH.forEach(([id,e,n,d,f,goal,rw])=>{if(!S.ach[id]&&f()>=goal){S.ach[id]=Date.now();earn('ach:'+id,rw);news.push(`${e} Logro: ${n} +${rw} 🍓`);}});}catch(e){}
   achBusy=false;
   news.forEach((t,i)=>setTimeout(()=>{toast(t);try{SFX.level()}catch(e){}if(typeof updHud==='function')updHud();},900+i*2000));}
 let ACHF='todos';
@@ -4297,11 +4423,13 @@ const ago=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/6e4));return m<1?'r
 /* Se actualiza al abrirlo. Sin conexión muestra lo último que se vio, con la fecha. Cada uno solo puede modificar su propio perfil. */
 async function openProfile(p){if(!WHO[p])return;$('prof').classList.remove('hidden');$('pfOk').focus();showProfile(p,S.peer[p],'Actualizando…');
   let st='';try{if(!hasSession()||!sbRole||S.owner!==sbRole)throw 0;await sbLoad();
+    const wl=await sb.from('fragolina_wallet').select('player,balance,migrated_at').eq('player',p);
     const[xt,pf,rc,pz]=await Promise.all([sb.rpc('fragolina_xp_totals'),sb.from('fragolina_profiles').select('player,character,highlights,ach_count,updated_at').eq('player',p),
       sb.from('fragolina_records').select('season,game,player,score').eq('player',p),sb.from('fragolina_prizes').select('season,player,amount').eq('player',p)]);
     if(xt.error||pf.error||rc.error||pz.error)throw 0;
     const row=(xt.data||[]).find(r=>r.player===p);
-    S.peer[p]={xp:row?Number(row.xp)||0:0,prof:(pf.data||[])[0]||null,rec:rc.data||[],prizes:pz.data||[],at:Date.now()};save();
+    const wr=!wl.error&&(wl.data||[])[0];
+    S.peer[p]={bal:wr&&wr.migrated_at?wr.balance:null,xp:row?Number(row.xp)||0:0,prof:(pf.data||[])[0]||null,rec:rc.data||[],prizes:pz.data||[],at:Date.now()};save();
   }catch(e){st=S.peer[p]?`📶 Sin conexión: datos de ${ago(S.peer[p].at)}`:(S.owner&&sbRole===S.owner?'📶 Sin conexión y todavía sin datos guardados':'Entrá con tu cuenta en Juego para ver los perfiles');}
   showProfile(p,S.peer[p],st);}
 /* En un perfil, los nombres siguen a su dueño (Panchito / Mochita, logros en femenino o masculino), no a quién lo mira */
@@ -4314,7 +4442,7 @@ function showProfile(p,d,st){const mine=p===S.owner,ch=p==='giova'?'pololo':'moc
   $('pfName').textContent=WHO[p];$('pfLvl').textContent=`Nivel ${L.level} · ${rankOf(L.level)}`;$('pfBar').style.width=Math.round(L.into/L.step*100)+'%';
   const rows=(d.rec||[]).filter(r=>r.season===cur),hl=((d.prof&&d.prof.highlights)||[]).map(id=>ACH.find(a=>a[0]===id)).filter(Boolean);
   const won=(d.prizes||[]).filter(x=>x.amount>=1000).length,tie=(d.prizes||[]).filter(x=>x.amount===500).length;
-  $('pfBody').innerHTML=`<div class="pf-t">🏆 Copa de ${esc(seasonName(cur).split(' ')[0])}</div><div class="pf-g">`+
+  $('pfBody').innerHTML=(d.bal!=null?`<div class="pf-t">🍓 Frutillas confirmadas</div><div class="pf-s">${Number(d.bal).toLocaleString('es')}</div>`:'')+`<div class="pf-t">🏆 Copa de ${esc(seasonName(cur).split(' ')[0])}</div><div class="pf-g">`+
     REC_GAMES.map(([g,ic,t,u])=>{const r=rows.find(x=>x.game===g);return`<span>${ic} ${esc(gname(t))}</span><b>${r?Number(r.score).toLocaleString('es')+esc(u):'Sin jugar'}</b>`;}).join('')+`</div>`+
     (mine?`<div class="pf-t">📱 Récords en este celular</div><div class="pf-g">`+REC_GAMES.map(([g,ic,t,u])=>{const v=myBest(g),ok=g==='memo'?v>=8:v>0;
       return`<span>${ic} ${esc(gname(t))}</span><b>${ok?Number(v).toLocaleString('es')+esc(u):'Sin marca'}</b>`;}).join('')+`</div>`:'')+
@@ -4372,7 +4500,7 @@ function parseCode(t){t=(t||'').trim().replace(/\s+/g,'');if(!t.startsWith(BK_PR
   if(!list(d.notes,n=>obj(n)&&typeof n.t==='string')||!list(d.vales,v=>obj(v)&&txt(v.e)&&txt(v.t)&&txt(v.code)))throw 0;
   if(obj(d.spin))delete d.spin.lastTxt;/* es solo el cartel de la ruleta de hoy */
   const who=x=>x===undefined||x===''||x==='giova'||x==='ari';
-  if(!who(d.owner)||!list(d.outbox,e=>obj(e)&&typeof e.id==='string'&&e.id.length<=80&&['xp','bind','profile'].includes(e.kind)&&who(e.owner)&&['pend','ok','rej'].includes(e.st)&&obj(e.data)))throw 0;
+  if(!who(d.owner)||!list(d.outbox,e=>obj(e)&&typeof e.id==='string'&&e.id.length<=80&&['xp','bind','profile','earn','fres'].includes(e.kind)&&who(e.owner)&&['pend','ok','rej','incl'].includes(e.st)&&obj(e.data)))throw 0;
   return d;}
 $('bkCopy').onclick=async()=>{save();const code=exportCode();$('bkText').value=code;let ok=false;
   try{await navigator.clipboard.writeText(code);ok=true;}catch(e){}
@@ -4421,7 +4549,7 @@ function renderAdvent(){const box=$('advent');if(!box)return;if(!isXmas()){box.c
     b.onclick=()=>openAdv(d);g.appendChild(b);}}
 function openAdv(d){const day=NOW().getDate(),op=advList(),it=ADV[d-1];
   if(d>day){toast(`🔒 Esta cajita se abre el ${d} de diciembre`);return;}
-  if(!op.includes(d)){op.push(d);S.game.total+=it.f||0;save();SFX.win();confettiOn(document.body);updHud();}
+  if(!op.includes(d)){op.push(d);earn(`adv:${NOW().getFullYear()}:12:${String(d).padStart(2,'0')}`,it.f||0);save();SFX.win();confettiOn(document.body);updHud();}
   $('advDay').textContent=`${d} de diciembre`;$('advIc').textContent=it.m?'💌':'🍓';$('advMsg').textContent=it.m||'¡Sorpresa de frutillas!';
   $('advF').textContent=it.f?`+${it.f} 🍓`:'';$('advModal').classList.remove('hidden');renderAdvent();}
 $('advOk').onclick=()=>$('advModal').classList.add('hidden');
@@ -4434,7 +4562,7 @@ function renderAnniv(){const box=$('anniv');if(!box)return;if(!isAnniv()){box.cl
   $('anTitle').textContent=bday?'🎂 ¡Feliz cumpleaños, Fragolina!':`💍 ¡Feliz ${yrs===1?'primer':yrs+'°'} aniversario!`;
   $('anSub').textContent=bday?'Hoy es tu día y Mochita preparó algo para vos':`${yrs===1?'Un año':yrs+' años'} juntos ✨ desde el 14/02/2026`;
   $('anBtn').textContent=done?'💌 Volver a leer':(bday?'🎁 Abrir regalo de cumple':'🎁 Abrir sorpresa');
-  $('anBtn').onclick=()=>{if(!S.anniv[key]){S.anniv[key]=Date.now();S.game.total+=bday?180:365;save();SFX.win();confettiOn(document.body);updHud();}
+  $('anBtn').onclick=()=>{if(!S.anniv[key]){S.anniv[key]=Date.now();earn(`anniv:${bday?'c':'a'}:${y}`,bday?180:365);save();SFX.win();confettiOn(document.body);updHud();}
     $('advDay').textContent=bday?'18 de febrero':'14 de febrero';$('advIc').textContent=bday?'🎂':'💍';$('advMsg').textContent=bday?BDAY_LETTER:ANNIV_LETTER;
     $('advF').textContent=done?'':`+${bday?180:365} 🍓`;$('advModal').classList.remove('hidden');renderAnniv();};}
 
@@ -4471,7 +4599,7 @@ let curTab='inicio';
 function go(t){const from=TAB_ORDER.indexOf(curTab),to=TAB_ORDER.indexOf(t);document.body.dataset.dir=to>=from?'r':'l';curTab=t;
   const navT=t==='agua'?'inicio':t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===navT));
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='s-'+t));document.body.dataset.tab=t;
-  if(t==='inicio')renderInicio();if(t==='juego'){renderGames();recSync();}if(t==='tienda'){renderShop();renderSpin();}if(t==='color'){renderAch();renderAdvent();renderMe();}if(t==='agua')renderWater();
+  if(t==='inicio')renderInicio();if(t==='juego'){renderGames();recSync();}if(t==='tienda'){renderShop();renderSpin();recSync();}if(t==='color'){renderAch();renderAdvent();renderMe();}if(t==='agua')renderWater();
   window.scrollTo(0,0);mochiLoop();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
 $('backHome').onclick=()=>go('inicio');
@@ -4516,7 +4644,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)mochiLoop(
 
 /* Ajustes */
 function renderSettings(){$('setSnd').classList.toggle('on',!!S.sound);$('setVib').classList.toggle('on',S.vibra!==false);renderAcct();}
-const KLBL={xp:'partida',bind:'vínculo',profile:'perfil'};
+const KLBL={xp:'partida',bind:'vínculo',profile:'perfil',earn:'ganancia',fres:'frutillas de partida'};
 function renderAcct(){const o=S.owner,box=S.outbox||[],mine=box.filter(e=>e.owner===o&&o),pend=mine.filter(e=>e.st==='pend').length,rej=mine.filter(e=>e.st==='rej');
   const others={};box.filter(e=>e.st!=='ok'&&e.owner!==o).forEach(e=>{const k=e.owner||'';others[k]=(others[k]||0)+1;});
   $('acctCard').innerHTML=`<h2>📱 Este celular</h2><div class="sub">${o?`Vinculado a <b>${esc(WHO[o])}</b> desde el ${fmt(S.bindAt)}`:'Sin vincular. Se vincula entrando con tu cuenta en Juego.'}</div>`+
